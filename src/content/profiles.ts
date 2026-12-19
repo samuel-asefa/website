@@ -24,6 +24,7 @@ export const profileGroups: (ProfileGroup & { emoji: string })[] = [
     emoji: '💻',
     profiles: [
       { label: 'GitHub', href: 'https://github.com/samuel-asefa' },
+      { label: 'Stack Overflow', href: 'https://stackoverflow.com/users/32101111/samuel-asefa' },
       { label: 'Devpost', href: 'https://devpost.com/samuelasefa20' },
       { label: 'LeetCode', href: 'https://leetcode.com/SamuelAsefa' },
       { label: 'Codewars', href: 'https://www.codewars.com/users/samuel-asefa' },
@@ -76,9 +77,9 @@ export const profileGroups: (ProfileGroup & { emoji: string })[] = [
     emoji: '🎥',
     profiles: [
       { label: 'YouTube', href: 'https://www.youtube.com/@samuel-asefa' },
-      { label: 'X', href: 'https://x.com/sammy_asefa' },
       { label: 'Instagram', href: 'https://www.instagram.com/sammy.asefa' },
       { label: 'TikTok', href: 'https://www.tiktok.com/@sammy.asefa' },
+      { label: 'X', href: 'https://x.com/sammy_asefa' },
     ],
   },
   {
