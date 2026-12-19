@@ -76,6 +76,7 @@ export const profileGroups: (ProfileGroup & { emoji: string })[] = [
     emoji: '🎥',
     profiles: [
       { label: 'YouTube', href: 'https://www.youtube.com/@samuel-asefa' },
+      { label: 'X', href: 'https://x.com/sammy_asefa' },
       { label: 'Instagram', href: 'https://www.instagram.com/sammy.asefa' },
       { label: 'TikTok', href: 'https://www.tiktok.com/@sammy.asefa' },
     ],
