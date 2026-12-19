@@ -17,6 +17,7 @@ export const profileGroups: (ProfileGroup & { emoji: string })[] = [
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/samuelasefa' },
       { label: 'Linktree', href: 'https://linktr.ee/samuelasefa' },
       { label: 'Medium', href: 'https://medium.com/@samuel-asefa' },
+      { label: 'Gravatar', href: 'https://gravatar.com/sammyasefa' },
     ],
   },
   {
