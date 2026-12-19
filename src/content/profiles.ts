@@ -24,10 +24,10 @@ export const profileGroups: (ProfileGroup & { emoji: string })[] = [
     emoji: '💻',
     profiles: [
       { label: 'GitHub', href: 'https://github.com/samuel-asefa' },
-      { label: 'Stack Overflow', href: 'https://stackoverflow.com/users/32101111/samuel-asefa' },
       { label: 'Devpost', href: 'https://devpost.com/samuelasefa20' },
       { label: 'LeetCode', href: 'https://leetcode.com/SamuelAsefa' },
       { label: 'Codewars', href: 'https://www.codewars.com/users/samuel-asefa' },
+      { label: 'Stack Overflow', href: 'https://stackoverflow.com/users/32101111/samuel-asefa' },
     ],
   },
   {
@@ -37,6 +37,7 @@ export const profileGroups: (ProfileGroup & { emoji: string })[] = [
       { label: 'ORCID', href: 'https://orcid.org/0009-0009-2279-3148' },
       { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Samuel-Asefa' },
       { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=IPMvevIAAAAJ&hl=en' },
+      { label: 'OpenReview', href: 'https://openreview.net/profile?id=~Samuel_Asefa1' },
       { label: 'Cambridge Open Engage', href: 'https://www.cambridge.org/engage/coe/search-dashboard?authors=Samuel%20Asefa' },
     ],
   },
