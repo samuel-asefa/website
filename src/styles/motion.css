@@ -1,0 +1,410 @@
+/* Movement. Hover details come first, then what moves with the page as it scrolls.
+   One-time movements for icons are in src/scripts/moves.ts. */
+
+/* ── Parts that move ──────────────────────────────────────── */
+svg [data-move] {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.icon--brand {
+  overflow: visible;
+}
+
+/* Holes in a mark show whatever is behind it. */
+.i-gap {
+  fill: var(--behind, #fff);
+}
+
+.i-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+svg .i-flap {
+  transform-origin: 50% 0;
+}
+
+.site-footer {
+  --behind: var(--ink);
+}
+
+/* ── Name in the header and footer ────────────────────────────
+   A drum with one way of writing the name on each side (scripts/name-roll.ts). The faces turn
+   around an axis behind the text, so one rolls in from the top as the other rolls out below. */
+.roll {
+  position: relative;
+  display: inline-block;
+  line-height: 1.3;
+}
+
+.roll-face {
+  display: block;
+  transform-origin: 50% 50% -0.65em;
+  backface-visibility: hidden;
+  white-space: nowrap;
+}
+
+.roll-face.is-away {
+  visibility: hidden;
+}
+
+.roll-face + .roll-face {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
+.roll-amharic {
+  font-family: 'Noto Sans Ethiopic', Kefa, Ebrima, Nyala, sans-serif;
+  letter-spacing: 0;
+}
+
+.roll-code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.444;
+}
+
+/* A footer link in the color of its page. */
+.roll-lit {
+  color: var(--lit);
+}
+
+/* ── Numbers that turn up to their value ──────────────────────
+   Each digit is a wheel behind a window the size of the last digit (scripts/numbers.ts). */
+.reel {
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+  mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  vertical-align: bottom;
+}
+
+.reel-wheel {
+  position: absolute;
+  inset: 0 0 auto;
+  text-align: center;
+}
+
+.reel-wheel span {
+  display: block;
+}
+
+/* ── Underlines ───────────────────────────────────────────────
+   Drawn by the browser under each line of text, so they never run through a second line. */
+.project-title-link,
+.panel-link,
+.study h3 a,
+.xp h3 a,
+.teach h3 a,
+.impact-card h3 a,
+.highlight-list a,
+.roles-org span,
+.pd-breadcrumb a,
+.contact-links strong,
+.tile-title {
+  text-decoration: underline transparent;
+  text-decoration-thickness: max(1.5px, 0.06em);
+  text-underline-offset: 0.16em;
+  transition: text-decoration-color 0.2s;
+}
+
+:is(
+  .project-title-link,
+  .panel-link,
+  .study h3 a,
+  .xp h3 a,
+  .teach h3 a,
+  .impact-card h3 a,
+  .highlight-list a,
+  .pd-breadcrumb a
+):is(:hover, :focus-visible),
+.roles-org:hover span,
+.contact-links a:hover strong,
+.tile:hover .tile-title {
+  text-decoration-color: currentColor;
+}
+
+/* ── Profile links on the About page ──────────────────────── */
+.social-links-list a {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  margin-left: -0.6rem;
+  padding: 0.3rem 0.6rem;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.social-links-list a::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--site);
+  clip-path: inset(0 100% 0 0 round 6px);
+  transition: clip-path 0.38s var(--ease);
+}
+
+.social-links-list .icon {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-left: 0.35rem;
+  vertical-align: -0.12em;
+  opacity: 0.35;
+  transition: opacity 0.2s;
+}
+
+.social-links-list a:is(:hover, :focus-visible) {
+  color: var(--on-site);
+}
+
+.social-links-list a:is(:hover, :focus-visible)::before {
+  clip-path: inset(0 0 0 0 round 6px);
+}
+
+.social-links-list a:is(:hover, :focus-visible) .icon {
+  opacity: 1;
+}
+
+/* ── Footer and contact ───────────────────────────────────── */
+.footer-social .icon {
+  color: var(--muted);
+  transition: color 0.2s, transform 0.35s var(--spring);
+}
+
+.footer-social a:is(:hover, :focus-visible) .icon {
+  color: var(--lit);
+  transform: scale(1.2);
+}
+
+.contact-links .icon {
+  transition: color 0.2s;
+}
+
+.contact-links a:hover .icon {
+  color: #0b62b8;
+}
+
+.copy-icons {
+  display: grid;
+}
+
+.copy-icons .icon {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s, scale 0.3s var(--spring);
+}
+
+.copy-icons .icon:last-child path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.35s var(--ease) 0.1s;
+}
+
+.is-copied .copy-icons .icon:first-child {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.is-copied .copy-icons .icon:last-child path {
+  stroke-dashoffset: 0;
+}
+
+/* ── Rows and lists ───────────────────────────────────────── */
+.roles-row {
+  transition: opacity 0.25s;
+}
+
+@media (hover: hover) {
+  .roles-list:has(.roles-org:hover) .roles-row:not(:has(.roles-org:hover)) {
+    opacity: 0.38;
+  }
+}
+
+.role-bar {
+  transition:
+    opacity 0.3s,
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.roles-org {
+  transition: opacity 0.3s;
+}
+
+.role-on {
+  transition: opacity 0.3s;
+}
+
+/* The name goes over to the year, and from one year to the next the red part slides along with it. */
+.role-name {
+  transition: transform 0.35s var(--ease);
+}
+
+.role-bar.is-on .role-on {
+  transition:
+    opacity 0.3s,
+    clip-path 0.35s var(--ease);
+}
+
+.xp-logo {
+  transition: transform 0.45s var(--spring);
+}
+
+.xp:hover .xp-logo {
+  transform: scale(1.05);
+}
+
+.social-category h3 span {
+  display: inline-block;
+  width: fit-content;
+  transition: scale 0.35s var(--spring);
+}
+
+.social-category:hover h3 span {
+  scale: 1.15;
+}
+
+/* One part of each course's picture moves and stays there until the pointer leaves. */
+.course-icon .mv {
+  transform: var(--r, none);
+  transform-origin: var(--o, 50% 50%);
+  transition: transform 0.55s var(--spring);
+}
+
+.course:hover .course-icon .mv {
+  transform: var(--m);
+}
+
+/* The first time the chart comes into view, each role grows out of the year it started. */
+@media (prefers-reduced-motion: no-preference) {
+  .roles-list.will-grow .role-bar {
+    clip-path: inset(0 100% 0 0 round 6px);
+  }
+
+  .roles-list.will-grow .is-grown .role-bar {
+    clip-path: inset(0 0 0 0 round 6px);
+    transition:
+      clip-path 0.9s var(--ease),
+      opacity 0.3s,
+      background-color 0.3s,
+      color 0.3s;
+  }
+}
+
+.media-link .media {
+  transition: transform 0.6s var(--ease);
+}
+
+.media-link[data-lightbox]:hover .media {
+  transform: scale(1.015);
+}
+
+/* ── Other moments ────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* The subject at the top of each page stands up when the page opens. */
+  .hero-pair .cutout,
+  .about-me {
+    animation: stand-up 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) 0.1s backwards;
+  }
+
+  .hero-pair--awards .cutout {
+    animation-name: hang-down;
+  }
+
+  .edu-panel.is-fresh .score {
+    animation: stamp 0.45s var(--spring) backwards;
+  }
+
+  .edu-panel.is-fresh .course:nth-child(2) .score { animation-delay: 0.05s; }
+  .edu-panel.is-fresh .course:nth-child(3) .score { animation-delay: 0.1s; }
+  .edu-panel.is-fresh .course:nth-child(4) .score { animation-delay: 0.15s; }
+  .edu-panel.is-fresh .course:nth-child(5) .score { animation-delay: 0.2s; }
+  .edu-panel.is-fresh .course:nth-child(6) .score { animation-delay: 0.25s; }
+  .edu-panel.is-fresh .course:nth-child(n + 7) .score { animation-delay: 0.3s; }
+
+  /* The contribution calendar fills in week by week. */
+  .gh-cell {
+    animation: fill-in 0.35s ease-out calc(var(--w) * 14ms) backwards;
+  }
+
+  .image-modal[aria-hidden='false'] {
+    animation: viewer 0.25s ease-out;
+  }
+
+  .image-modal[aria-hidden='false'] .modal-media-wrap {
+    animation: viewer-media 0.4s var(--ease);
+  }
+}
+
+@keyframes hang-down {
+  from { transform: translateY(-40%); }
+}
+
+@keyframes stand-up {
+  from { transform: translateY(22%); }
+}
+
+@keyframes stamp {
+  from { transform: scale(0.3); opacity: 0; }
+}
+
+@keyframes fill-in {
+  from { opacity: 0; }
+}
+
+@keyframes viewer {
+  from { opacity: 0; }
+}
+
+@keyframes viewer-media {
+  from { transform: scale(0.95); }
+}
+
+/* ── Moving with the page ─────────────────────────────────── */
+.wide-photo-frame {
+  overflow: clip;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wide-photo .media {
+      animation: pan linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes pan {
+  from { transform: scale(1.12) translateY(-5%); }
+  to { transform: scale(1.12) translateY(5%); }
+}
+
+/* ── Between pages ────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .is-filtering::view-transition-old(root),
+  .is-filtering::view-transition-new(root) {
+    animation-duration: 0.2s;
+  }
+}
+
+@media print {
+  *,
+  *::before {
+    animation: none !important;
+  }
+
+  .role-bar {
+    clip-path: none !important;
+  }
+}

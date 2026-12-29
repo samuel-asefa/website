@@ -4,6 +4,8 @@ export interface Skill {
   icon: string;
   /** Wide wordmark (like LaTeX): gets a wider slot so it isn't shrunk to fit a square. */
   wide?: boolean;
+  /** Evens out how large the logo looks, since some are short and wide or have empty space around them. */
+  scale?: number;
 }
 
 export const skills: { title: string; items: Skill[] }[] = [
@@ -12,25 +14,25 @@ export const skills: { title: string; items: Skill[] }[] = [
     items: [
       { name: 'HTML', icon: '/images/skills/html.png' },
       { name: 'CSS', icon: '/images/skills/css.png' },
-      { name: 'JavaScript', icon: '/images/skills/javascript.png' },
-      { name: 'TypeScript', icon: '/images/skills/typescript.svg' },
-      { name: 'Python', icon: '/images/skills/python.png' },
+      { name: 'JavaScript', icon: '/images/skills/javascript.png', scale: 0.92 },
+      { name: 'TypeScript', icon: '/images/skills/typescript.svg', scale: 0.92 },
+      { name: 'Python', icon: '/images/skills/python.png', scale: 0.95 },
       { name: 'Java', icon: '/images/skills/java.png' },
-      { name: 'C++', icon: '/images/skills/cpp.png' },
-      { name: 'C#', icon: '/images/skills/csharp.png' },
-      { name: 'Swift', icon: '/images/skills/swift.png' },
-      { name: 'Go', icon: '/images/skills/go.png' },
+      { name: 'C++', icon: '/images/skills/cpp.png', scale: 1.18 },
+      { name: 'C#', icon: '/images/skills/csharp.png', scale: 1.06 },
+      { name: 'Swift', icon: '/images/skills/swift.png', scale: 0.94 },
+      { name: 'Go', icon: '/images/skills/go.png', scale: 1.3 },
       { name: 'LaTeX', icon: '/images/skills/latex.png', wide: true },
     ],
   },
   {
     title: 'Frameworks & Libraries',
     items: [
-      { name: 'React', icon: '/images/skills/react.png' },
-      { name: 'Node.js', icon: '/images/skills/node.png' },
-      { name: 'Tailwind', icon: '/images/skills/tailwind.png' },
-      { name: 'Flask', icon: '/images/skills/flask.png' },
-      { name: 'Pandas', icon: '/images/skills/pandas.png' },
+      { name: 'React', icon: '/images/skills/react.png', scale: 1.08 },
+      { name: 'Node.js', icon: '/images/skills/node.png', scale: 1.02 },
+      { name: 'Tailwind', icon: '/images/skills/tailwind.png', scale: 1.18 },
+      { name: 'Flask', icon: '/images/skills/flask.png', scale: 1.06 },
+      { name: 'Pandas', icon: '/images/skills/pandas.png', scale: 1.1 },
       { name: 'Flutter', icon: '/images/skills/flutter.png' },
       { name: 'Unity', icon: '/images/skills/unity.png' },
     ],
@@ -39,15 +41,15 @@ export const skills: { title: string; items: Skill[] }[] = [
     title: 'Tools & Technologies',
     items: [
       { name: 'Firebase', icon: '/images/skills/firebase.png' },
-      { name: 'Arduino', icon: '/images/skills/arduino.png' },
-      { name: 'VEX V5', icon: '/images/skills/vexicon.png' },
-      { name: 'Android Studio', icon: '/images/skills/androidstudio.png' },
-      { name: 'Fusion 360', icon: '/images/skills/fusion.png' },
-      { name: 'Inventor', icon: '/images/skills/inventor.png' },
+      { name: 'Arduino', icon: '/images/skills/arduino.png', scale: 1.28 },
+      { name: 'VEX V5', icon: '/images/skills/vexicon.png', scale: 1.42 },
+      { name: 'Android Studio', icon: '/images/skills/androidstudio.png', scale: 1.32 },
+      { name: 'Fusion 360', icon: '/images/skills/fusion.png', scale: 0.94 },
+      { name: 'Inventor', icon: '/images/skills/inventor.png', scale: 0.94 },
       { name: 'Onshape', icon: '/images/skills/onshape.png' },
-      { name: 'Blender', icon: '/images/skills/blender.png' },
-      { name: 'COMSOL', icon: '/images/skills/comsol.png' },
-      { name: '3D Printing', icon: '/images/skills/3dprint.png' },
+      { name: 'Blender', icon: '/images/skills/blender.png', scale: 1.1 },
+      { name: 'COMSOL', icon: '/images/skills/comsol.png', scale: 1.18 },
+      { name: '3D Printing', icon: '/images/skills/3d-printing.svg', scale: 1.08 },
     ],
   },
 ];

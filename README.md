@@ -2,19 +2,17 @@
 
 Personal site of Samuel Asefa: robotics, software, research, and teaching.
 
-The site keeps its original design (dark theme, Outfit, sky-blue accent, glass cards, bento grid, animated circuit background) and its original page addresses. Underneath, every page is now rendered to static HTML at build time from typed content files, so the text is in the page itself (good for search and for visitors without JavaScript), and JavaScript adds the interactive parts.
+Every page is rendered to static HTML at build time from typed content files, so the text is in the page itself (good for search and for visitors without JavaScript), and JavaScript adds the interactive parts.
 
-## What's new compared with the previous version
+## Design
 
-- **Project detail pages** at `/projects/<slug>.html` for 11 projects: overview, role and team, key numbers with their conditions, publications with honest status, sections (context, design, process, results, reflection), figures with captions, resources, related projects.
-- **Homepage**: featured projects, an interactive RoboRoute demo, a recognition strip, and the Skills & Technologies section the Explore card linked to (it didn't exist before). The typed-text line under the title now works.
-- **Projects page**: corrected and expanded descriptions, research status labels (preprint, accepted talk), a key metric per project, Details buttons, image galleries, counts on the filters, and linkable filters (`/projects.html?category=research`).
-- **Awards**: Individual / Team badges and filters, links to related projects, accessible image and PDF viewer.
-- **Education**: school header, keyboard-accessible tabs (linkable with `#ap-scores`), GPA labelled as the average of yearly GPAs.
-- **About**: expanded bio, a Teaching & Community section, the same photo carousel (Swiper now installed from npm at a pinned version and loaded only on this page).
-- **Experience**: links from each role to related project pages.
-- **Contact**: copy-email button, validation, and a clear note that the form opens a draft in your email app (nothing is sent by the site).
-- **Fixes**: one configured site address for canonical/Open Graph tags (the old `samuelasefa.com` canonical didn't resolve), a broken GitHub link, responsive WebP images (the old pages loaded multi-megabyte originals), a sitemap and robots.txt, keyboard and screen-reader support for the menu, modal, tabs, and filters, reduced-motion support, and card grids that fit 320 px phones.
+The site is built around cutouts of real photos, mostly the robots, rockets, and hardware on it, set on flat blocks of color.
+
+- **Color fields**: each page and project has one (`sky`, `yellow`, `red`, `green`, `orange`, `navy`, `ink`, `mist`). They're the `.field-*` classes in `src/styles/base.css`, which also set the text, link, and button colors that stay readable on each. The browser theme color for each field is in `THEME` in `src/render/layout.ts`, so change both together.
+- **Homepage group photo**: the `LINEUP` list in `src/render/pages/home.ts`. Order, labels, links, and pictures all come from there; sizes and positions are the `.lineup-*` rules in `src/styles/home.css` (one set for wide screens, one for phones).
+- **Page banners**: each one pairs a photo with a cutout, built by `heroPair()` in `src/render/components.ts`. Sizes and crops are the `.hero-pair--*` rules in `src/styles/components.css`.
+- **Type**: Hubot Sans for headings and Mona Sans for text, both variable fonts self-hosted from `public/fonts/` with their licenses. Hubot's slashed zero and serifed capital I are swapped for Mona's plain ones (`plain-glyphs.woff2`). Nothing loads from a font or icon service.
+- **Icons**: inline SVG from `src/config/icons.ts`. Parts marked `data-move` have their own small movement on hover.
 
 ## Local development
 
@@ -26,6 +24,7 @@ npm run preview    # serves dist/ like a static host
 npm run check      # checks dist/: titles, descriptions, canonicals, share images, alt text, internal links and #anchors
 npm run check -- --external   # also requests every outbound link
 npm run media      # regenerates responsive images after adding or changing an image
+npm run documents  # redraws the pages of the PDFs for the document viewer (macOS)
 ```
 
 Node 18.18 or newer.
@@ -35,33 +34,51 @@ Node 18.18 or newer.
 - Output is static files in `dist/`. On Vercel the Vite defaults work: build `npm run build`, output `dist`.
 - The production address is set once in `src/config/site.ts` (`https://samuelasefa.vercel.app`). Override with `SITE_ORIGIN=https://example.com npm run build`, e.g. after connecting a custom domain.
 - Page addresses are unchanged: `/`, `/about.html`, `/experience.html`, `/education.html`, `/awards.html`, `/projects.html`, `/contact.html`. New: `/projects/<slug>.html` and `/404.html` (Vercel serves it for unknown paths).
-- Fonts and icons load from Google Fonts (Outfit) and cdnjs (Font Awesome 6.4.0), as before.
+- Fonts and icons are part of the site, so there's no third-party stylesheet to load.
 
 ## How it's put together
 
 ```
 src/
-  style.css               the original stylesheet, unchanged
-  styles/main.css         imports style.css + additions.css
-  styles/additions.css    styles for new features and fixes, using the original variables
+  styles/main.css         imports the stylesheets below
+    base.css              font, colors, header, footer, buttons, page transitions
+    components.css        page headers, filters, project cards, figures, image viewer
+    home.css  pages.css  project.css  documents.css  carousel.css
+    motion.css            hover details and scroll movement
   config/site.ts          site address, name, email, verification tag
+  config/icons.ts         inline SVG icons
+  config/course-icons.ts  a picture for each class and AP exam
+  config/marks.ts         the small level and subject pictures on the Awards page
   content/                everything the site says (typed data)
     projects.ts           projects and their detail-page sections
-    experience.ts  awards.ts  education.ts  profiles.ts  skills.ts
+    experience.ts  awards.ts  education.ts  teaching.ts  profiles.ts  skills.ts
+    mentors.ts            the research mentors and their preview cards
     types.ts              the content model
     media-manifest.json   generated by `npm run media`
-  render/                 build-time templates producing the original markup
-    layout.ts             <head>, header/nav, background, footer
-    components.ts         section headers, project/featured cards, badges, figures
+    documents.json        generated by `npm run documents`
+  render/                 build-time templates
+    layout.ts             <head>, header/nav, closing band, footer
+    components.ts         page headers, project cards, figures, links
     pages/*.ts            one file per page
     routes.ts             every page address
   scripts/                browser code; site.ts loads each module only where it's used
-    site.ts               loader, cursor, menu, header, smooth scroll, back-to-top, fade-ins
-    background.ts  typed.ts  modal.ts  filters.ts  tabs.ts  carousel.ts
-    route-sketch.ts  route-geometry.ts  github.ts  contact.ts
+    site.ts               menu, header, smooth scroll, page transitions
+    moves.ts              one-time movements for icons
+    drum.ts               the turning motion behind the name and the footer links
+    name-roll.ts          the name in the header and footer
+    numbers.ts            the teaching numbers that turn up once
+    documents.ts          the PDF viewer
+    rocket.ts             the back-to-top rocket
+    mentors.ts            shows a mentor's preview card
+    wave.ts               DexArm's wave
+    lineup.ts  facts.ts  modal.ts  filters.ts  tabs.ts  carousel.ts
+    route-sketch.ts  route-geometry.ts  github.ts  contact.ts  role-years.ts
 build/pages-plugin.ts     Vite plugin: renders the routes, writes sitemap.xml and robots.txt
 scripts/media.mjs         image derivatives
 scripts/check-site.mjs    post-build checks
+scripts/cutout.swift      cuts the subject out of a photo (macOS)
+scripts/documents.mjs     draws PDF pages for the viewer, using scripts/pdf-pages.swift (macOS)
+public/fonts/             Hubot Sans, Mona Sans, and their licenses
 public/images/            original media, by section (see Media conventions)
 public/media/             generated WebP versions and share images
 docs/                     local-only notes (git-ignored)
@@ -71,8 +88,14 @@ docs/                     local-only notes (git-ignored)
 
 All copy lives in `src/content/*.ts`; templates never need to change for content edits. Text fields accept a little inline HTML (`<a>`, `<em>`, `<strong>`, `<code>`). Leave a field out rather than guessing; every template treats optional fields as optional.
 
-- Numbers go in `facts` with the condition that makes them true, e.g. `{ value: '66.2%', label: 'lower RMSE than a standard EKF', condition: 'severe degradation, in simulation' }`. The first fact appears as the metric pill on project cards.
+- Numbers go in `facts` with the condition that makes them true, e.g. `{ value: '66.2%', label: 'lower RMSE than a standard EKF', condition: 'severe degradation, in simulation' }`. The first fact appears on the project's card.
 - Awards and recognition carry a `scope`: `individual` or `team` (shared with teammates or co-authors).
+- Each award also has a `level` (`international`, `national`, `state`, or `school`, for how far the competition or program reaches) and a `topic` (what it's for). The Awards page groups awards by year in two columns, and each one shows its level and topic with a small picture. The pictures are all solid one-color shapes from `src/config/marks.ts` (a globe, the United States, New Jersey, a school building, and one for each topic), so draw any new one the same way. The topic names are in `src/render/pages/awards.ts`. The counts at the top of the page and the homepage highlights use `level` too.
+- Each group in `src/content/teaching.ts` can have two `home` pictures: its homepage card shows the first and slides to the second on hover.
+- On the Experience page, pointing at a school year (or focusing or tapping it) turns that year's part of each role red. The bars come from the `dates` and `roles` in `src/content/experience.ts`, so new roles work without extra code.
+- Every class in `src/content/education.ts` has an `icon` from `src/config/course-icons.ts`. They’re drawn in a 64 px box in the site’s colors, and the part marked `mv` moves a little on hover (`--m`) and stays there. Self-studied AP exams are listed under the year they were taken and marked as self-studied, or as self-studying until they have a score.
+- Research mentors are in `src/content/mentors.ts`: a photo, a picture of their school, and one line about them for the card that shows when you hover their name.
+- A skill in `src/content/skills.ts` can have a `scale` when its logo looks bigger or smaller than the ones next to it.
 - Research uses `publications` with a `status` (`preprint`, `peer-reviewed`, `conference-talk-accepted`, …) and a plain-language `statusNote`.
 
 ## Adding a project
@@ -82,7 +105,7 @@ All copy lives in `src/content/*.ts`; templates never need to change for content
    - `depth: 'entry'`: a card on the Projects page that links straight to the project's first link.
    - `depth: 'overview'` or `'case-study'`: a card plus its own page at `/projects/<slug>.html`. Add whichever `sections` you can support; missing ones are skipped.
 3. To control where it appears on the Projects page, add its slug to `ORDER` in `src/render/pages/projects.ts` (otherwise it goes last in its category).
-4. To feature it on the homepage, give it `featured: <position>` (the featured grid is designed for three).
+4. To feature it on the homepage, add it to `FEATURED` in `src/render/pages/home.ts`. The layout there is built for seven, with RoboRoute and Sciolytics as the two full-width panels (`wide`).
 5. Run `npm run media`.
 
 ## Media conventions
@@ -97,6 +120,10 @@ All copy lives in `src/content/*.ts`; templates never need to change for content
     experience/        square organization logos for the Experience page (256px)
     schools/           university seals for research mentors
     education/         school logo
+    cutouts/           transparent cutouts used on the color fields
+    heroes/            the photos in the page banners
+    mentors/           photos of the research mentors and their schools
+    teaching/          the pictures on the homepage teaching cards
     site/              profile photo and footer icons
     archive/           files the site doesn't use (kept, not deleted)
   ```
@@ -104,6 +131,7 @@ All copy lives in `src/content/*.ts`; templates never need to change for content
   Images shown on several pages live with the project they come from (the ARC team photo is in `projects/rocketry-airbrakes/`). File names must stay unique across folders, because generated files in `public/media/` are named after the file alone.
 - Originals are never modified. `npm run media` writes WebP versions at 160, 480, 800, 1200, 1800, and 2400 px (never upscaled, EXIF rotation applied, transparency kept) and a 1200×630 JPEG for link previews, and records dimensions and a placeholder colour.
 - Use `photo()`, `figure()`, or `screenshot()` from `src/content/media.ts`. Figures (charts) are never cropped and sit on a white mat; captions say what the image shows.
+- The pictures for the flow prediction and sensor fusion studies (`cutout-flow-field.webp` and `cutout-robot-paths.webp`) are 3D renders of the studies’ own data: a flow field the model predicted, and one simulated run with the true, dead reckoning, and fused paths. The thermoelectric one (`cutout-cookstove-setup.webp`) is a 3D drawing of the setup in the same style (stove, exhaust, thermoelectric module, heater, and sorbent bed), and it doesn’t show any results. `floats: true` keeps a cutout like that whole inside its banner.
 - A project's `gallery` holds extra images that appear only in the image viewer, right after the cover (for example, an early prototype).
 - Every image on a project page can be enlarged; the modal links to the original file (or, for originals over 8 MB, to the largest web version).
 - **Videos**: browsers don't reliably play `.mov`. Convert clips to H.264 MP4 with a poster frame and put both in `public/media/video/`, then add a `video` block to the project (optionally with `beside` to show it next to a photo), or a `videos` block to show several clips side by side. With ffmpeg:
@@ -117,8 +145,19 @@ All copy lives in `src/content/*.ts`; templates never need to change for content
 
 ## Interaction notes
 
-- **Background, orbs, cursor, loader**: same as before. The canvas now handles resizes and high-DPI screens, pauses in background tabs, and draws one still frame with reduced motion. The cursor ring only appears with a mouse/trackpad. The loader hides itself even if JavaScript fails.
-- **Image modal**: the original look, now a proper dialog: focus moves into it and stays there, Escape or a backdrop click closes it, arrow keys switch images, and focus returns to what opened it.
-- **RoboRoute demo**: drag waypoints, use arrow keys on a focused waypoint (Shift = 6 in), or type coordinates. It computes distances, headings, turns, and the same `setPose`/`moveToPose` lines RoboRoute exports, and says plainly that it doesn't simulate a robot.
-- **GitHub section**: the same three cards and calendar; cached for 30 minutes; if GitHub rate-limits or fails, it says so instead of showing numbers.
-- Content never depends on JavaScript: fade-ins are added by script only for elements below the fold, and everything is visible without them.
+- **Hover**: pointed-at things get a little bigger and stay there until you leave. Nothing rocks back and forth or moves on its own, so keep new details that calm.
+- **Group photo**: hovering, focusing, or tapping something pops up its label, and clicking (or tapping again) opens its project. Hover areas follow the outlines of the bigger cutouts, so update the `clip-path` rules in `src/styles/home.css` if one of those pictures changes.
+- **Small movements**: add `data-move="name"` to a part of an icon and it plays when its link or button is hovered or focused. The names are in `src/scripts/moves.ts`.
+- **Profile links**: each profile in `src/content/profiles.ts` has a `color`, which fills in behind the link on hover. The text turns black or white, whichever reads better on it.
+- **Name**: hovering the name in the header or footer rolls it over to the next version in `FACES` (`src/scripts/name-roll.ts`), and it always rolls back on to plain English. They’re all me introducing myself, so keep new ones to that. Each one has to read clearly at the size of the header. To add one, add it to `FACES`, and give it a `.roll-*` rule in `src/styles/motion.css` if it needs its own type.
+- **Footer links**: they turn over into the color of the page they lead to (`LIT` in `src/render/layout.ts`), and the profile links do the same in the brand’s color (`SOCIAL`).
+- **DexArm’s wave**: it waves when it first comes into view, and once more each time you hover it or the button next to it. A wave always finishes before another one can start.
+- **Mentor cards**: hovering a mentor’s name or their school’s seal, or tabbing to the name, shows a small preview. On touch screens the first tap shows it and the second opens their profile.
+- **Back to top**: the button is a photo of our rocket. It lights, climbs off the top of the screen on a trail of smoke that then drifts away, and comes back from the bottom the next time it’s needed. It only ever moves up, and fades out where it is when you scroll back up yourself (`src/scripts/rocket.ts`).
+- **Page transitions**: a project's picture carries over to its page in browsers that support cross-page view transitions. Others just load the page.
+- With reduced motion turned on, all of these go straight to the end state.
+- **Image modal**: a proper dialog: focus moves into it and stays there, Escape or a backdrop click closes it, arrow keys switch images, and focus returns to what opened it.
+- **Document viewer**: links to the PDFs in `src/content` open in a window that takes the color of the page, with page thumbnails, page keys (arrows, Page Up/Down, Home, End), zoom (drag a zoomed page to move it around), working links, and a download button. The picture on the page grows into the first page. Holding a modifier key, or having JavaScript off, opens the PDF itself.
+- **RoboRoute demo** (a `demo` block, not on any page right now): drag waypoints, use arrow keys on a focused waypoint (Shift = 6 in), or type coordinates. It computes distances, headings, turns, and the same `setPose`/`moveToPose` lines RoboRoute exports, and says plainly that it doesn't simulate a robot.
+- **GitHub section**: contribution calendar and stats from GitHub, cached for 30 minutes. Hovering or tapping a day shows its count and date, and the arrow keys go through the days once the calendar is focused; if GitHub rate-limits or fails, it says so instead of showing numbers.
+- Content never depends on JavaScript. Everything is visible without it.

@@ -1,0 +1,756 @@
+/* Fonts, colors, the header and footer, and the pieces every page shares. */
+
+/* Hubot Sans for headings and numbers, Mona Sans for reading text. Both are self-hosted
+   (SIL Open Font License, public/fonts/OFL-*.txt). */
+@font-face {
+  font-family: 'Hubot Sans';
+  src: url('/fonts/hubot-sans-latin.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2010-2044, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: 'Hubot Sans';
+  src: url('/fonts/hubot-sans-symbols.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+2070-208F, U+2190-2194, U+2248, U+2260-2265;
+}
+
+/* Hubot's zero is slashed and its capital I has serifs, so those two come from Mona Sans. */
+@font-face {
+  font-family: 'Hubot Sans';
+  src: url('/fonts/plain-glyphs.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+0030, U+0049;
+}
+
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('/fonts/mona-sans-latin.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2010-2044, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('/fonts/mona-sans-symbols.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+2070-208F, U+2190-2194, U+2248, U+2260-2265;
+}
+
+:root {
+  --sky: #2f93e0;
+  --yellow: #ffb526;
+  --red: #cf2a1e;
+  --green: #0b7a53;
+  --orange: #ff8433;
+  --navy: #0e3f7e;
+  --ink: #0a1a2f;
+  --mist: #e6f1fb;
+  --paper: #fff;
+
+  /* Text and lines on white. Colored areas replace these below. */
+  --fg: var(--ink);
+  --muted: #44566c;
+  --link: #0b62b8;
+  --line: #d3dee9;
+  --btn: var(--ink);
+  --btn-fg: #fff;
+
+  --display: 'Hubot Sans', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Mona Sans', 'Helvetica Neue', Arial, sans-serif;
+  --head-width: 92%;
+  --gutter: clamp(1.15rem, 4vw, 3.5rem);
+  --wrap: 80rem;
+  --radius: 10px;
+  --gap: clamp(1rem, 1.8vw, 1.5rem);
+  --section: clamp(4rem, 8.5vw, 7.5rem);
+  --header-h: 4.75rem;
+  --spring: cubic-bezier(0.2, 1.25, 0.35, 1);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: light;
+}
+
+/* A field sets its colors; .site-header, .hero, .page-hero and colored blocks paint with them. */
+.field-sky { --f-bg: var(--sky); --f-fg: var(--ink); --f-muted: #0d2543; --f-line: rgb(10 26 47 / 0.28); --f-btn: var(--ink); --f-btn-fg: #fff; }
+.field-yellow { --f-bg: var(--yellow); --f-fg: var(--ink); --f-muted: #33301f; --f-line: rgb(10 26 47 / 0.25); --f-btn: var(--ink); --f-btn-fg: #fff; }
+.field-orange { --f-bg: var(--orange); --f-fg: var(--ink); --f-muted: #2f2013; --f-line: rgb(10 26 47 / 0.28); --f-btn: var(--ink); --f-btn-fg: #fff; }
+.field-mist { --f-bg: var(--mist); --f-fg: var(--ink); --f-muted: #3b4d63; --f-line: #c3d6e8; --f-btn: var(--ink); --f-btn-fg: #fff; }
+.field-red { --f-bg: var(--red); --f-fg: #fff; --f-muted: #fff; --f-line: rgb(255 255 255 / 0.38); --f-btn: #fff; --f-btn-fg: var(--ink); }
+.field-green { --f-bg: var(--green); --f-fg: #fff; --f-muted: #ecfaf4; --f-line: rgb(255 255 255 / 0.34); --f-btn: #fff; --f-btn-fg: var(--ink); }
+.field-navy { --f-bg: var(--navy); --f-fg: #fff; --f-muted: #d5e2f6; --f-line: rgb(255 255 255 / 0.24); --f-btn: #fff; --f-btn-fg: var(--ink); }
+.field-ink { --f-bg: var(--ink); --f-fg: #fff; --f-muted: #bccadb; --f-line: rgb(255 255 255 / 0.2); --f-btn: #fff; --f-btn-fg: var(--ink); }
+
+[class*='field-']:not(.field-page),
+.site-header,
+.hero,
+.page-hero {
+  --fg: var(--f-fg);
+  --muted: var(--f-muted);
+  --link: var(--f-fg);
+  --line: var(--f-line);
+  --btn: var(--f-btn);
+  --btn-fg: var(--f-btn-fg);
+  background-color: var(--f-bg);
+  color: var(--fg);
+}
+
+/* ── Elements ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+  background: var(--paper);
+  color: var(--fg);
+  font: 400 1.0625rem/1.58 var(--text);
+  font-stretch: 92%;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 680;
+  font-family: var(--display);
+  font-stretch: var(--head-width);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  word-spacing: 0.05em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 5.7vw, 4.9rem);
+  line-height: 1;
+  letter-spacing: -0.028em;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  letter-spacing: -0.024em;
+}
+
+h3 {
+  font-size: 1.32rem;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+ul,
+ol,
+dl,
+dd {
+  padding: 0;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+#main:focus,
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+[hidden],
+.hidden {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Layout ───────────────────────────────────────────────── */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 2rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+.section-head h2 {
+  margin-right: auto;
+}
+
+.section-intro {
+  order: 3;
+  flex: 0 0 100%;
+  padding-right: max(0px, 100% - 44rem);
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+/* ── Buttons, links, icons ────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.3rem;
+  border-radius: 8px;
+  background: var(--btn);
+  color: var(--btn-fg);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.3s var(--spring), background-color 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--light {
+  background: #fff;
+  color: var(--ink);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.75rem;
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--line);
+  transition: text-decoration-color 0.2s;
+}
+
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+.icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--brand {
+  fill: currentColor;
+  stroke: none;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 200;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.site-header {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+.site-header.scrolled,
+.menu-open .site-header {
+  --fg: var(--ink);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 0 #d3dee9;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  height: var(--header-h);
+}
+
+.logo {
+  color: inherit;
+  font-size: 1.28rem;
+  font-weight: 700;
+  font-family: var(--display);
+  font-stretch: var(--head-width);
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.9rem);
+}
+
+.nav-link {
+  position: relative;
+  display: block;
+  padding-block: 0.6rem;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.3rem;
+  height: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Each line wipes in from the left and leaves to the right. */
+.nav-link:is(:hover, :focus-visible, .active)::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.hamburger {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --header-h: 4rem;
+  }
+
+  .hamburger {
+    display: grid;
+    place-content: center;
+    gap: 8px;
+    width: 3rem;
+    height: 3rem;
+    margin-right: -0.65rem;
+  }
+
+  .hamburger span {
+    width: 26px;
+    height: 3px;
+    background: currentColor;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .hamburger.active span:first-child {
+    transform: translateY(5.5px) rotate(45deg);
+  }
+
+  .hamburger.active span:last-child {
+    transform: translateY(-5.5px) rotate(-45deg);
+  }
+
+  .nav-links {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    gap: 0;
+    padding: 0.25rem var(--gutter) 1.5rem;
+    background: #fff;
+    box-shadow: 0 24px 40px rgb(10 26 47 / 0.16);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.75rem);
+    transition: opacity 0.2s, transform 0.3s var(--ease), visibility 0.2s;
+  }
+
+  .nav-links.active {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav-link {
+    padding-block: 0.7rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: var(--display);
+    font-stretch: var(--head-width);
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .nav-link.active {
+    color: #0b62b8;
+  }
+
+  .menu-open,
+  .menu-open body {
+    overflow: hidden;
+  }
+}
+
+/* ── Goodbye band and footer ──────────────────────────────── */
+.closing {
+  overflow: clip;
+}
+
+.closing-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem clamp(2rem, 8vw, 8rem);
+}
+
+.closing-text {
+  align-self: center;
+  max-width: 38rem;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.closing-text > p {
+  margin: 1rem 0 1.75rem;
+  font-size: 1.25rem;
+}
+
+.closing-hand {
+  display: block;
+  padding-inline: 1rem;
+}
+
+.wave-hand {
+  width: auto;
+  max-width: none;
+  height: clamp(15rem, 27vw, 23rem);
+  margin-bottom: -2.5rem;
+  transform-origin: 50% 100%;
+}
+
+/* One wave when it first comes into view, and a shorter one each time it's hovered (scripts/wave.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  .wave-hand.is-hello {
+    animation: hello 2.2s ease-in-out 0.25s;
+  }
+
+  .wave-hand.is-waving {
+    animation: wave 1.35s linear;
+  }
+}
+
+@keyframes hello {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: 7deg; }
+  50% { rotate: -5deg; }
+  75% { rotate: 4deg; }
+}
+
+/* Leans over, comes back across, and settles, slowing down at each end like an arm does. */
+@keyframes wave {
+  0% { rotate: 0deg; animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1); }
+  34% { rotate: 9deg; animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1); }
+  70% { rotate: -5deg; animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+  100% { rotate: 0deg; }
+}
+
+.site-footer {
+  padding-block: clamp(3rem, 4.6vw, 4rem) 1.5rem;
+}
+
+/* The link columns spread across the right half, so they line up with the page's own columns. */
+.footer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.25rem clamp(2rem, 5.6vw, 4.5rem);
+}
+
+.footer-name {
+  font-size: clamp(2.1rem, 2.9vw, 2.6rem);
+  font-weight: 700;
+  font-family: var(--display);
+  font-stretch: var(--head-width);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.footer-me > p:last-child {
+  max-width: 24rem;
+  margin-top: 0.85rem;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer-links ul {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+}
+
+.footer-links li {
+  display: flex;
+}
+
+.footer-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-block: 0.25rem;
+  text-decoration: none;
+}
+
+.footer-social .icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.footer-legal {
+  margin-top: clamp(2rem, 3.4vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* The rocket in the corner flies back to the top. It pops up from below the screen and leaves
+   off the top (scripts/rocket.ts). Only the rocket moves; the button around it stays put. */
+.back-to-top {
+  position: fixed;
+  z-index: 40;
+  right: clamp(0.5rem, 1.4vw, 1.5rem);
+  bottom: 1.25rem;
+  width: 3rem;
+  height: 10rem;
+  visibility: hidden;
+  transition: visibility 0s 0.25s;
+}
+
+.back-to-top.show {
+  visibility: visible;
+  transition: none;
+}
+
+/* Over the header until the rocket has left and its smoke has cleared. */
+.back-to-top.has-smoke {
+  z-index: 60;
+}
+
+/* It only ever moves up. To leave, it fades where it is, and goes back under the screen once it can't be seen. */
+.back-to-top .rocket {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  margin-left: calc(var(--rocket-w) / -2);
+  --rocket-w: 1.284rem;
+  transform: translateY(calc(100% + 2rem));
+  opacity: 0;
+  transition: opacity 0.2s, transform 0s 0.25s;
+  filter: drop-shadow(0 1px 2px rgb(10 26 47 / 0.35));
+}
+
+.back-to-top.show .rocket {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.7s cubic-bezier(0.2, 1.25, 0.35, 1);
+}
+
+/* scripts/rocket.ts flies it from here. */
+.back-to-top.is-launching .rocket {
+  transition: none;
+}
+
+.rocket-trail {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  max-width: none;
+  visibility: visible;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .back-to-top.show:not(.is-launching):hover .rocket {
+    transform: translateY(-0.7rem);
+    transition: transform 0.5s var(--ease);
+  }
+}
+
+@media (max-width: 700px) {
+  .closing-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .closing-text {
+    padding-bottom: 1.5rem;
+  }
+
+  .closing-hand {
+    justify-self: end;
+  }
+
+  .footer-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Leaves room for the rocket. */
+  .footer-links {
+    padding-right: 0.9rem;
+  }
+
+  .back-to-top {
+    right: 0;
+    bottom: 1rem;
+    height: 7.5rem;
+  }
+
+  /* Against the edge of the screen, clear of the text. */
+  .back-to-top .rocket {
+    right: 0.15rem;
+    left: auto;
+    margin: 0;
+  }
+}
+
+/* ── Moving between pages ────────────────────────────────────
+   Turned on by the small <style> in layout.ts, so it's known before this file loads. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) {
+    animation-duration: 0.45s;
+    animation-timing-function: var(--ease);
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.25s;
+  }
+
+  .page-hero-art .art .cutout {
+    view-transition-name: project-object;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .site-header,
+  .back-to-top,
+  .closing {
+    display: none;
+  }
+}

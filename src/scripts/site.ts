@@ -1,46 +1,14 @@
 /**
- * Site entry. Restores the original site's behaviour (loader, cursor,
- * mobile menu, header, smooth in-page scrolling, back-to-top, fade-ins,
- * animated background) with accessibility and performance fixes, and
- * loads each feature module only on pages that use it.
+ * Site entry: mobile menu, header, in-page scrolling, back-to-top, and page
+ * transitions. Each feature module loads only on pages that use it.
  */
 import { NARROW_MEDIA } from '../config/breakpoints';
+import { initLinkRoll } from './drum';
+import { initMoves } from './moves';
+import { initNameRoll } from './name-roll';
+import { initRocket } from './rocket';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = window.matchMedia('(pointer: fine)').matches;
-
-/* ── Loading screen ─────────────────────────────────────── */
-const loader = document.getElementById('loading-screen');
-if (loader) {
-  let hidden = false;
-  const hide = () => {
-    if (hidden) return;
-    hidden = true;
-    loader.style.opacity = '0';
-    loader.style.pointerEvents = 'none';
-    window.setTimeout(() => (loader.style.display = 'none'), 400);
-  };
-  if (document.readyState === 'complete') window.setTimeout(hide, 150);
-  else window.addEventListener('load', () => window.setTimeout(hide, 150));
-  window.setTimeout(hide, 700);
-}
-
-/* ── Custom cursor (mouse/trackpad only; the native cursor stays) ── */
-const cursor = document.getElementById('cursor');
-if (cursor && finePointer && !reduceMotion) {
-  document.addEventListener('mousemove', (e) => {
-    cursor.style.left = `${e.clientX}px`;
-    cursor.style.top = `${e.clientY}px`;
-  });
-  // Keep the small fact emojis sharp beneath the cursor's hover blur.
-  const interactive = 'a, button:not(.fact-trigger), input, textarea, .project-card, .skill-item, .bento-card';
-  document.addEventListener('mouseover', (e) => {
-    const on = (e.target as Element | null)?.closest(interactive);
-    cursor.classList.toggle('cursor-hover', Boolean(on));
-  });
-} else {
-  cursor?.remove();
-}
 
 /* ── Mobile menu ────────────────────────────────────────── */
 const hamburger = document.querySelector<HTMLButtonElement>('.hamburger');
@@ -51,6 +19,7 @@ if (hamburger && navLinks) {
     navLinks.classList.toggle('active', open);
     hamburger.setAttribute('aria-expanded', String(open));
     hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.documentElement.classList.toggle('menu-open', open);
   };
   hamburger.addEventListener('click', () => setOpen(!navLinks.classList.contains('active')));
   navLinks.addEventListener('click', (e) => {
@@ -67,9 +36,8 @@ if (hamburger && navLinks) {
   });
 }
 
-/* ── Header shadow, back-to-top, and Home/Explore highlight ── */
+/* ── Header shadow, Home/Explore highlight, back-to-top, and the name ── */
 const header = document.getElementById('header');
-const backToTop = document.querySelector<HTMLButtonElement>('.back-to-top');
 const homeLink = document.querySelector<HTMLAnchorElement>('.nav-link[href="/"]');
 const exploreLink = document.querySelector<HTMLAnchorElement>('.nav-link[href="/#explore"]');
 const explore = document.getElementById('explore');
@@ -77,8 +45,7 @@ let ticking = false;
 const onScroll = () => {
   ticking = false;
   const y = window.scrollY;
-  header?.classList.toggle('scrolled', y > 50);
-  backToTop?.classList.toggle('show', y > 300);
+  header?.classList.toggle('scrolled', y > 24);
   if (explore && homeLink && exploreLink) {
     const inExplore = y + 120 >= explore.offsetTop && y + 120 < explore.offsetTop + explore.offsetHeight;
     exploreLink.classList.toggle('active', inExplore);
@@ -92,10 +59,11 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 onScroll();
-backToTop?.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-  document.querySelector<HTMLElement>('.logo')?.focus({ preventScroll: true });
-});
+
+const backToTop = document.querySelector<HTMLButtonElement>('.back-to-top');
+if (backToTop) initRocket(backToTop, reduceMotion);
+document.querySelectorAll<HTMLElement>('.logo .roll, .footer-name .roll').forEach((el) => initNameRoll(el, reduceMotion));
+document.querySelectorAll<HTMLAnchorElement>('.footer-links a').forEach((a) => initLinkRoll(a, reduceMotion));
 
 /* ── Smooth scrolling for same-page links ───────────────── */
 document.addEventListener('click', (e) => {
@@ -114,27 +82,41 @@ document.addEventListener('click', (e) => {
   target.focus({ preventScroll: true });
 });
 
-/* ── Fade-in on scroll (added by JS, so content shows without it) ── */
-if (!reduceMotion && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
+/* ── Project pictures carry over into the project page ─────
+   With cross-page view transitions, the cutout on the clicked card and the one at the
+   top of the project page share a name, so the browser moves one into the other. */
+document.addEventListener('click', (e) => {
+  const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="/projects/"]');
+  if (!a || reduceMotion || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const art = a.closest('.panel, .project-card, .study, .lineup-item')?.querySelector<HTMLElement>('.cutout');
+  art?.style.setProperty('view-transition-name', 'project-object');
+});
+window.addEventListener('pageshow', () => {
+  document.querySelectorAll<HTMLElement>('.cutout[style*="view-transition-name"]').forEach((el) => el.style.removeProperty('view-transition-name'));
+});
+
+/* ── Small movements ─────────────────────────────────────── */
+if (!reduceMotion) {
+  initMoves();
+
+  const roles = document.querySelector<HTMLElement>('.roles-list');
+  if (roles && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        e.target.classList.add('is-grown');
       }
-    },
-    { threshold: 0.08 },
-  );
-  const selector =
-    '.section-header, .bento-card, .featured-card, .project-card, .experience-card, .award-card, .course-year-group, .skills-category, .social-category, .impact-card, .pd-card, .github-graph, .demo-card, .school-card';
-  document.querySelectorAll(selector).forEach((el) => {
-    const r = el.getBoundingClientRect();
-    if (r.top < window.innerHeight && r.bottom > 0) return; // already on screen: leave as is
-    el.classList.add('fade-in');
-    io.observe(el);
-  });
+    }, { threshold: 0.6 });
+    roles.classList.add('will-grow');
+    roles.querySelectorAll('.roles-row').forEach((row) => io.observe(row));
+  }
+
+  const numbers = document.querySelectorAll<HTMLElement>('[data-reel]');
+  if (numbers.length && 'IntersectionObserver' in window) void import('./numbers').then((m) => m.initNumbers([...numbers]));
+
+  const hands = document.querySelectorAll<HTMLElement>('.wave-hand');
+  if (hands.length && 'IntersectionObserver' in window) void import('./wave').then((m) => m.initWave([...hands]));
 }
 
 /* ── Feature modules ─────────────────────────────────────── */
@@ -152,15 +134,11 @@ const whenNear = (el: Element, load: () => void): void => {
   io.observe(el);
 };
 
-const bg = document.getElementById('circuit-background');
-if (bg) {
-  const start = () => void import('./background').then((m) => m.initBackground(bg, reduceMotion));
-  if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 1500 });
-  else globalThis.setTimeout(start, 300);
-}
+const mentors = document.querySelectorAll<HTMLAnchorElement>('.mentor-name');
+if (mentors.length) void import('./mentors').then((m) => m.initMentors([...mentors]));
 
-const typed = document.querySelector<HTMLElement>('[data-typed]');
-if (typed && !reduceMotion) void import('./typed').then((m) => m.initTyped(typed));
+const lineup = document.querySelector<HTMLElement>('[data-lineup]');
+if (lineup) void import('./lineup').then((m) => m.initLineup(lineup));
 
 /* ── Phone versions of screenshots ──────────────────────
    <picture> swaps the image on phones; keep the alt text matching the one on screen. */
@@ -176,13 +154,20 @@ if (narrowImgs.length) {
   narrowScreen.addEventListener('change', syncAlts);
 }
 
-if (document.querySelector('[data-modal-open], [data-lightbox], [data-modal-src], [data-modal-pdf]')) {
+if (document.querySelector('[data-modal-open], [data-lightbox], [data-modal-src]')) {
   void import('./modal').then((m) => m.initModal());
 }
 
-if (document.querySelector('[data-filter], [data-award-filter]')) {
-  void import('./filters').then((m) => m.initFilters());
+if (document.querySelector('a[href^="/"][href$=".pdf"]')) {
+  void import('./documents').then((m) => m.initDocuments(reduceMotion));
 }
+
+if (document.querySelector('[data-filter], [data-award-filter]')) {
+  void import('./filters').then((m) => m.initFilters(reduceMotion));
+}
+
+const roleTable = document.querySelector<HTMLElement>('.roles-table');
+if (roleTable) void import('./role-years').then((m) => m.initRoleYears(roleTable));
 
 const tabs = document.querySelector<HTMLElement>('[role="tablist"]');
 if (tabs) void import('./tabs').then((m) => m.initTabs(tabs));

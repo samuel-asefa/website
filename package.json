@@ -10,6 +10,7 @@
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "media": "node scripts/media.mjs",
+    "documents": "node scripts/documents.mjs",
     "check": "node scripts/check-site.mjs"
   },
   "devDependencies": {

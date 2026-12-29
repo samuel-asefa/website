@@ -242,6 +242,246 @@
     "mtime": 1778988162014.0671,
     "bytes": 2160768
   },
+  "/images/cutouts/cutout-banquetbot.webp": {
+    "w": 1079,
+    "h": 1390,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      800,
+      1079
+    ],
+    "base": "/media/cutout-banquetbot-webp",
+    "share": "/media/share/cutout-banquetbot-webp.jpg",
+    "mtime": 1798500332461.453,
+    "bytes": 304028
+  },
+  "/images/cutouts/cutout-basketbot.webp": {
+    "w": 1263,
+    "h": 1427,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1263
+    ],
+    "base": "/media/cutout-basketbot-webp",
+    "share": "/media/share/cutout-basketbot-webp.jpg",
+    "mtime": 1798500332807.6125,
+    "bytes": 538310
+  },
+  "/images/cutouts/cutout-breadboard.webp": {
+    "w": 1554,
+    "h": 1626,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1554
+    ],
+    "base": "/media/cutout-breadboard-webp",
+    "share": "/media/share/cutout-breadboard-webp.jpg",
+    "mtime": 1798500333245.8286,
+    "bytes": 397158
+  },
+  "/images/cutouts/cutout-cookstove-setup.webp": {
+    "w": 2263,
+    "h": 1177,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2263
+    ],
+    "base": "/media/cutout-cookstove-setup-webp",
+    "share": "/media/share/cutout-cookstove-setup-webp.jpg",
+    "mtime": 1798516283343.8037,
+    "bytes": 141144
+  },
+  "/images/cutouts/cutout-fin-can.webp": {
+    "w": 1257,
+    "h": 1013,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1257
+    ],
+    "base": "/media/cutout-fin-can-webp",
+    "share": "/media/share/cutout-fin-can-webp.jpg",
+    "mtime": 1798500332079.5881,
+    "bytes": 71386
+  },
+  "/images/cutouts/cutout-flow-field.webp": {
+    "w": 1608,
+    "h": 890,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1608
+    ],
+    "base": "/media/cutout-flow-field-webp",
+    "share": "/media/share/cutout-flow-field-webp.jpg",
+    "mtime": 1798514106317.202,
+    "bytes": 58998
+  },
+  "/images/cutouts/cutout-medal.webp": {
+    "w": 778,
+    "h": 862,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      778
+    ],
+    "base": "/media/cutout-medal-webp",
+    "share": "/media/share/cutout-medal-webp.jpg",
+    "mtime": 1798500331880.3494,
+    "bytes": 171994
+  },
+  "/images/cutouts/cutout-payload.webp": {
+    "w": 753,
+    "h": 1476,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      753
+    ],
+    "base": "/media/cutout-payload-webp",
+    "share": "/media/share/cutout-payload-webp.jpg",
+    "mtime": 1798500331426.5278,
+    "bytes": 182292
+  },
+  "/images/cutouts/cutout-prosthetic-arm.webp": {
+    "w": 483,
+    "h": 1353,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      483
+    ],
+    "base": "/media/cutout-prosthetic-arm-webp",
+    "share": "/media/share/cutout-prosthetic-arm-webp.jpg",
+    "mtime": 1798504982550.5723,
+    "bytes": 54126
+  },
+  "/images/cutouts/cutout-robot-paths.webp": {
+    "w": 1587,
+    "h": 1070,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1587
+    ],
+    "base": "/media/cutout-robot-paths-webp",
+    "share": "/media/share/cutout-robot-paths-webp.jpg",
+    "mtime": 1798514107854.3499,
+    "bytes": 107528
+  },
+  "/images/cutouts/cutout-robot-push-back.webp": {
+    "w": 1791,
+    "h": 1845,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1791
+    ],
+    "base": "/media/cutout-robot-push-back-webp",
+    "share": "/media/share/cutout-robot-push-back-webp.jpg",
+    "mtime": 1798500330880.635,
+    "bytes": 485406
+  },
+  "/images/cutouts/cutout-robot-tour-bot.webp": {
+    "w": 398,
+    "h": 415,
+    "color": "#080808",
+    "widths": [
+      160,
+      398
+    ],
+    "base": "/media/cutout-robot-tour-bot-webp",
+    "share": "/media/share/cutout-robot-tour-bot-webp.jpg",
+    "mtime": 1798500331769.9631,
+    "bytes": 30174
+  },
+  "/images/cutouts/cutout-robot-v2.webp": {
+    "w": 1595,
+    "h": 1779,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1595
+    ],
+    "base": "/media/cutout-robot-v2-webp",
+    "share": "/media/share/cutout-robot-v2-webp.jpg",
+    "mtime": 1798500331264.2368,
+    "bytes": 480224
+  },
+  "/images/cutouts/cutout-rocket.webp": {
+    "w": 258,
+    "h": 2010,
+    "color": "#080808",
+    "widths": [
+      160,
+      258
+    ],
+    "base": "/media/cutout-rocket-webp",
+    "share": "/media/share/cutout-rocket-webp.jpg",
+    "mtime": 1798501393717.795,
+    "bytes": 43420
+  },
+  "/images/cutouts/cutout-samuel-arc.webp": {
+    "w": 439,
+    "h": 470,
+    "color": "#383848",
+    "widths": [
+      160,
+      439
+    ],
+    "base": "/media/cutout-samuel-arc-webp",
+    "share": "/media/share/cutout-samuel-arc-webp.jpg",
+    "mtime": 1798502822414.7322,
+    "bytes": 25580
+  },
+  "/images/cutouts/cutout-samuel-mit.webp": {
+    "w": 827,
+    "h": 1500,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      800,
+      827
+    ],
+    "base": "/media/cutout-samuel-mit-webp",
+    "share": "/media/share/cutout-samuel-mit-webp.jpg",
+    "mtime": 1798515673959.1196,
+    "bytes": 112290
+  },
   "/images/education/sbhs-logo.png": {
     "w": 1080,
     "h": 1181,
@@ -386,6 +626,154 @@
     "share": "/media/share/xstem-png.jpg",
     "mtime": 1793991424126.4026,
     "bytes": 36938
+  },
+  "/images/heroes/aerospace-friends.jpg": {
+    "w": 1550,
+    "h": 1550,
+    "color": "#e8e8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1550
+    ],
+    "base": "/media/aerospace-friends-jpg",
+    "share": "/media/share/aerospace-friends-jpg.jpg",
+    "mtime": 1798522081926.6797,
+    "bytes": 497382
+  },
+  "/images/heroes/arc-finals-launch-pad.jpg": {
+    "w": 1800,
+    "h": 1671,
+    "color": "#c8d8e8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800
+    ],
+    "base": "/media/arc-finals-launch-pad-jpg",
+    "share": "/media/share/arc-finals-launch-pad-jpg.jpg",
+    "mtime": 1798506724478.1968,
+    "bytes": 589241
+  },
+  "/images/heroes/robozone-teaching.jpg": {
+    "w": 1600,
+    "h": 1200,
+    "color": "#d8c8a8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "base": "/media/robozone-teaching-jpg",
+    "share": "/media/share/robozone-teaching-jpg.jpg",
+    "mtime": 1798506724432.165,
+    "bytes": 332865
+  },
+  "/images/heroes/sbhs-building.jpg": {
+    "w": 1000,
+    "h": 600,
+    "color": "#4898f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1000
+    ],
+    "base": "/media/sbhs-building-jpg",
+    "share": "/media/share/sbhs-building-jpg.jpg",
+    "mtime": 1798506724424.2224,
+    "bytes": 115374
+  },
+  "/images/mentors/arav-pyati-campus.jpg": {
+    "w": 840,
+    "h": 271,
+    "color": "#88b8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      840
+    ],
+    "base": "/media/arav-pyati-campus-jpg",
+    "share": "/media/share/arav-pyati-campus-jpg.jpg",
+    "mtime": 1798514282355.0005,
+    "bytes": 53654
+  },
+  "/images/mentors/arav-pyati.png": {
+    "w": 320,
+    "h": 320,
+    "color": "#080808",
+    "widths": [
+      160,
+      320
+    ],
+    "base": "/media/arav-pyati-png",
+    "share": "/media/share/arav-pyati-png.jpg",
+    "mtime": 1798514282352.6323,
+    "bytes": 104953
+  },
+  "/images/mentors/irenov-joel-campus.jpg": {
+    "w": 840,
+    "h": 271,
+    "color": "#f8d8b8",
+    "widths": [
+      160,
+      480,
+      800,
+      840
+    ],
+    "base": "/media/irenov-joel-campus-jpg",
+    "share": "/media/share/irenov-joel-campus-jpg.jpg",
+    "mtime": 1798514282313.0835,
+    "bytes": 27860
+  },
+  "/images/mentors/irenov-joel.png": {
+    "w": 320,
+    "h": 320,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      320
+    ],
+    "base": "/media/irenov-joel-png",
+    "share": "/media/share/irenov-joel-png.jpg",
+    "mtime": 1798514282311.0757,
+    "bytes": 136129
+  },
+  "/images/mentors/rishabh-jitender-campus.jpg": {
+    "w": 1248,
+    "h": 384,
+    "color": "#3868a8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1248
+    ],
+    "base": "/media/rishabh-jitender-campus-jpg",
+    "share": "/media/share/rishabh-jitender-campus-jpg.jpg",
+    "mtime": 1798522493436.746,
+    "bytes": 243928
+  },
+  "/images/mentors/rishabh-jitender.png": {
+    "w": 360,
+    "h": 360,
+    "color": "#787878",
+    "widths": [
+      160,
+      360
+    ],
+    "base": "/media/rishabh-jitender-png",
+    "share": "/media/share/rishabh-jitender-png.jpg",
+    "mtime": 1798515673960.9688,
+    "bytes": 109812
   },
   "/images/projects/adaptive-sensor-fusion/fig_camera_failure_confidence.png": {
     "w": 2551,
@@ -737,9 +1125,9 @@
     "mtime": 1794064560000,
     "bytes": 197290
   },
-  "/images/projects/circuitspace/circuit-space.png": {
-    "w": 3456,
-    "h": 1824,
+  "/images/projects/circuitspace/circuitspace-workspace.png": {
+    "w": 2880,
+    "h": 1800,
     "color": "#181818",
     "widths": [
       160,
@@ -749,10 +1137,10 @@
       1800,
       2400
     ],
-    "base": "/media/circuit-space-png",
-    "share": "/media/share/circuit-space-png.jpg",
-    "mtime": 1788104504876.1648,
-    "bytes": 627084
+    "base": "/media/circuitspace-workspace-png",
+    "share": "/media/share/circuitspace-workspace-png.jpg",
+    "mtime": 1798507419162.115,
+    "bytes": 283981
   },
   "/images/projects/cookstove-thermoelectric-regeneration/teg-comsol-temperature-field.png": {
     "w": 903,
@@ -982,10 +1370,10 @@
     "mtime": 1766470030241.5466,
     "bytes": 693688
   },
-  "/images/projects/mathify/mathify.png": {
-    "w": 3418,
-    "h": 1760,
-    "color": "#080808",
+  "/images/projects/mathify/mathify-question.png": {
+    "w": 2880,
+    "h": 1800,
+    "color": "#f8f8f8",
     "widths": [
       160,
       480,
@@ -994,10 +1382,10 @@
       1800,
       2400
     ],
-    "base": "/media/mathify-png",
-    "share": "/media/share/mathify-png.jpg",
-    "mtime": 1766466264919.492,
-    "bytes": 217641
+    "base": "/media/mathify-question-png",
+    "share": "/media/share/mathify-question-png.jpg",
+    "mtime": 1798507419730.529,
+    "bytes": 482703
   },
   "/images/projects/ndvi-payload/TechRise1.jpg": {
     "w": 1536,
@@ -1197,20 +1585,22 @@
     "mtime": 1766459790566.0784,
     "bytes": 3468404
   },
-  "/images/projects/roboroute/roboroute.png": {
-    "w": 1136,
-    "h": 568,
+  "/images/projects/roboroute/roboroute-editor.png": {
+    "w": 2880,
+    "h": 1800,
     "color": "#383838",
     "widths": [
       160,
       480,
       800,
-      1136
+      1200,
+      1800,
+      2400
     ],
-    "base": "/media/roboroute-png",
-    "share": "/media/share/roboroute-png.jpg",
-    "mtime": 1750114006537.3438,
-    "bytes": 305300
+    "base": "/media/roboroute-editor-png",
+    "share": "/media/share/roboroute-editor-png.jpg",
+    "mtime": 1798507418986.0403,
+    "bytes": 962099
   },
   "/images/projects/robot-tour/robot-tour.jpg": {
     "w": 880,
@@ -1358,7 +1748,7 @@
     "mtime": 1793507592048.2974,
     "bytes": 242970
   },
-  "/images/projects/rocketry-airbrakes/ThisYearTeamAndRocket.jpeg": {
+  "/images/projects/rocketry-airbrakes/aerospace-team-2026.jpg": {
     "w": 5712,
     "h": 4284,
     "color": "#080808",
@@ -1370,10 +1760,10 @@
       1800,
       2400
     ],
-    "base": "/media/thisyearteamandrocket-jpeg",
-    "share": "/media/share/thisyearteamandrocket-jpeg.jpg",
-    "mtime": 1793506820215.577,
-    "bytes": 4752353
+    "base": "/media/aerospace-team-2026-jpg",
+    "share": "/media/share/aerospace-team-2026-jpg.jpg",
+    "mtime": 1798522081932.7566,
+    "bytes": 3678814
   },
   "/images/projects/rocketry-airbrakes/arc.jpg": {
     "w": 3840,
@@ -1392,41 +1782,7 @@
     "mtime": 1778988405771.3154,
     "bytes": 6619981
   },
-  "/images/projects/sciolytics/sciolytics.png": {
-    "w": 3454,
-    "h": 1832,
-    "color": "#080818",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1800,
-      2400
-    ],
-    "base": "/media/sciolytics-png",
-    "share": "/media/share/sciolytics-png.jpg",
-    "mtime": 1783647519959.8176,
-    "bytes": 829310
-  },
-  "/images/projects/studently/studently-landing.jpg": {
-    "w": 2880,
-    "h": 1800,
-    "color": "#081818",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1800,
-      2400
-    ],
-    "base": "/media/studently-landing-jpg",
-    "share": "/media/share/studently-landing-jpg.jpg",
-    "mtime": 1794097017341.4875,
-    "bytes": 891865
-  },
-  "/images/projects/studently/studently-today.jpg": {
+  "/images/projects/sciolytics/sciolytics-event-guides.png": {
     "w": 2880,
     "h": 1800,
     "color": "#f8f8f8",
@@ -1438,10 +1794,61 @@
       1800,
       2400
     ],
-    "base": "/media/studently-today-jpg",
-    "share": "/media/share/studently-today-jpg.jpg",
-    "mtime": 1794097017342.1594,
-    "bytes": 599036
+    "base": "/media/sciolytics-event-guides-png",
+    "share": "/media/share/sciolytics-event-guides-png.jpg",
+    "mtime": 1798507418187.8047,
+    "bytes": 1818828
+  },
+  "/images/projects/sciolytics/sciolytics-home.png": {
+    "w": 2880,
+    "h": 1800,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/sciolytics-home-png",
+    "share": "/media/share/sciolytics-home-png.jpg",
+    "mtime": 1798507416584.0515,
+    "bytes": 1367646
+  },
+  "/images/projects/studently/studently-home.png": {
+    "w": 2880,
+    "h": 1800,
+    "color": "#181818",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/studently-home-png",
+    "share": "/media/share/studently-home-png.jpg",
+    "mtime": 1798507418356.915,
+    "bytes": 231921
+  },
+  "/images/projects/studently/studently-today-view.png": {
+    "w": 2880,
+    "h": 1800,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/studently-today-view-png",
+    "share": "/media/share/studently-today-view-png.jpg",
+    "mtime": 1798507418573.2922,
+    "bytes": 336713
   },
   "/images/projects/surroundscanner/surroundscanner.png": {
     "w": 2532,
@@ -1502,20 +1909,6 @@
     "mtime": 1794013837609.692,
     "bytes": 140818
   },
-  "/images/site/medium.png": {
-    "w": 600,
-    "h": 600,
-    "color": "#f8f8f8",
-    "widths": [
-      160,
-      480,
-      600
-    ],
-    "base": "/media/medium-png",
-    "share": "/media/share/medium-png.jpg",
-    "mtime": 1782051579159.6519,
-    "bytes": 16694
-  },
   "/images/site/samuel-asefa.jpg": {
     "w": 460,
     "h": 460,
@@ -1528,20 +1921,6 @@
     "share": "/media/share/samuel-asefa-jpg.jpg",
     "mtime": 1765697602011.4548,
     "bytes": 23650
-  },
-  "/images/skills/3dprint.png": {
-    "w": 512,
-    "h": 512,
-    "color": "#080808",
-    "widths": [
-      160,
-      480,
-      512
-    ],
-    "base": "/media/3dprint-png",
-    "share": "/media/share/3dprint-png.jpg",
-    "mtime": 1750114006526.5273,
-    "bytes": 18423
   },
   "/images/skills/androidstudio.png": {
     "w": 1200,
@@ -1917,5 +2296,133 @@
     "share": "/media/share/vexicon-png.jpg",
     "mtime": 1750114006539.3743,
     "bytes": 17975
+  },
+  "/images/teaching/robozone-plant-project.jpg": {
+    "w": 1600,
+    "h": 900,
+    "color": "#c8c8a8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "base": "/media/robozone-plant-project-jpg",
+    "share": "/media/share/robozone-plant-project-jpg.jpg",
+    "mtime": 1798522081929.6365,
+    "bytes": 307611
+  },
+  "/images/teaching/robozone-workshop-table.jpg": {
+    "w": 1600,
+    "h": 900,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "base": "/media/robozone-workshop-table-jpg",
+    "share": "/media/share/robozone-workshop-table-jpg.jpg",
+    "mtime": 1798509430176.432,
+    "bytes": 325461
+  },
+  "/images/teaching/schoolhouse-electric-field-work-session.png": {
+    "w": 1600,
+    "h": 900,
+    "color": "#c8c8c8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "base": "/media/schoolhouse-electric-field-work-session-png",
+    "share": "/media/share/schoolhouse-electric-field-work-session-png.jpg",
+    "mtime": 1798512801614.5283,
+    "bytes": 284745
+  },
+  "/images/teaching/schoolhouse-lenzs-law-session.png": {
+    "w": 1600,
+    "h": 900,
+    "color": "#a8c8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "base": "/media/schoolhouse-lenzs-law-session-png",
+    "share": "/media/share/schoolhouse-lenzs-law-session-png.jpg",
+    "mtime": 1798509430291.8442,
+    "bytes": 450812
+  },
+  "/images/teaching/turbotutors-founders.jpg": {
+    "w": 1600,
+    "h": 900,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "base": "/media/turbotutors-founders-jpg",
+    "share": "/media/share/turbotutors-founders-jpg.jpg",
+    "mtime": 1798506558394.1106,
+    "bytes": 230779
+  },
+  "/images/teaching/turbotutors-gravitation-slide.jpg": {
+    "w": 1278,
+    "h": 718,
+    "color": "#f8d868",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1278
+    ],
+    "base": "/media/turbotutors-gravitation-slide-jpg",
+    "share": "/media/share/turbotutors-gravitation-slide-jpg.jpg",
+    "mtime": 1798506662697.5557,
+    "bytes": 173790
+  },
+  "/images/teaching/workshop-gear-ratios-slide.jpg": {
+    "w": 1600,
+    "h": 900,
+    "color": "#e8f8e8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "base": "/media/workshop-gear-ratios-slide-jpg",
+    "share": "/media/share/workshop-gear-ratios-slide-jpg.jpg",
+    "mtime": 1798506558313.3147,
+    "bytes": 192076
+  },
+  "/images/teaching/workshop-gearbox-slide.jpg": {
+    "w": 1600,
+    "h": 900,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "base": "/media/workshop-gearbox-slide-jpg",
+    "share": "/media/share/workshop-gearbox-slide-jpg.jpg",
+    "mtime": 1798506558295.7798,
+    "bytes": 171424
   }
 }

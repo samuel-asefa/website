@@ -48,3 +48,6 @@ export const summarize = (html: string, max = 200): string => {
   if (out.trim()) return out.trim();
   return text.slice(0, text.lastIndexOf(' ', max - 1)) + '…';
 };
+
+/** The site uses plain hyphens everywhere, including ranges such as "2025-26". */
+export const plainDashes = (html: string): string => html.replace(/[\u2013\u2014]/g, '-');

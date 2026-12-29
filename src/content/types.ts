@@ -6,6 +6,8 @@
  * treats optional fields as optional and omits the matching UI.
  */
 
+import type { CourseIcon } from '../config/course-icons';
+
 /** Trusted, author-written HTML (inline tags such as <a>, <em>, <strong>). */
 export type Html = string;
 
@@ -44,6 +46,19 @@ export interface Video {
   /** Describes what happens in the clip, for screen readers and captions. */
   label: string;
   caption?: Html;
+}
+
+/** Flat backdrop colors, taken from the things photographed on them. Defined in src/styles/base.css. */
+export type Field = 'sky' | 'yellow' | 'red' | 'green' | 'orange' | 'navy' | 'ink' | 'mist';
+
+/** A subject lifted out of a photo or CAD view (public/images/cutouts), shown on a backdrop. */
+export interface Cutout {
+  src: string;
+  alt: string;
+  /** Height as a share of the card's picture area (default 0.86). */
+  scale?: number;
+  /** Keeps all of it inside the banner on the project's page instead of standing it on the bottom edge. */
+  floats?: boolean;
 }
 
 export type Category = 'hardware' | 'software' | 'research';
@@ -143,12 +158,14 @@ export interface Project {
   role?: string;
   team?: string;
   /** Research mentor, shown with their school's logo on the card and project page. */
-  mentor?: { name: string; href?: string; school: string; logo: string };
+  mentor?: Mentor;
   /** Time commitment, e.g. "2–4 hours a week". */
   commitment?: string;
   collaborators?: string[];
-  /** Homepage selection order. Absent → not on the homepage. */
-  featured?: number;
+  /** Backdrop color for the card and the top of the project page (default: mist). */
+  field?: Field;
+  /** Shown on the backdrop instead of the cover. The cover still leads the image viewer. */
+  cutout?: Cutout;
   cover?: Media;
   /** More images that appear only in the image viewer, right after the cover (e.g. an early prototype). */
   gallery?: Media[];
@@ -181,19 +198,54 @@ export interface ExperienceItem {
   projects?: string[];
 }
 
+/** How far a competition or program reaches. */
+export type AwardLevel = 'international' | 'national' | 'state' | 'school';
+
+/** What an award is for. The names are in src/render/pages/awards.ts. */
+export type AwardTopic =
+  | 'academics'
+  | 'aerospace'
+  | 'assistive'
+  | 'computing'
+  | 'cybersecurity'
+  | 'environment'
+  | 'geography'
+  | 'math'
+  | 'physics'
+  | 'research'
+  | 'robotics'
+  | 'service';
+
 export interface Award {
   title: string;
+  level: AwardLevel;
+  topic: AwardTopic;
   issuer: string;
   date?: string;
   scope: RecognitionScope;
   description: Html[];
-  media?: { title: string; src?: string; href?: string }[];
+  /** `name` is the title of a PDF in the document viewer, when it's different from the link. */
+  media?: { title: string; src?: string; href?: string; name?: string }[];
   project?: string;
 }
 
+/** A research mentor. Hovering their name shows a small card with these (src/scripts/mentors.ts). */
+export interface Mentor {
+  name: string;
+  /** Their LinkedIn profile. */
+  href: string;
+  school: string;
+  logo: string;
+  /** One sentence about them, from their own profile. */
+  line: string;
+  photo: string;
+  /** Picture of their campus along the top of the card. */
+  campus: string;
+}
+
 export interface Course {
-  /** One subject emoji shown beside the name (decorative; hidden from screen readers). */
-  emoji?: string;
+  /** The picture beside the name, from src/config/course-icons.ts (hidden from screen readers). */
+  icon: CourseIcon;
   name: string;
   /** Shorter name for the course card when the card is too narrow for the full one. */
   short?: string;
@@ -205,17 +257,17 @@ export interface Course {
   /** Advanced CS Academy course (school designation). */
   csAcademy?: boolean;
   summer?: boolean;
-  /** Self-studied AP exam, not a class on my schedule. Shown on the AP Scores tab only. */
+  /** Self-studied AP exam, not a class on my schedule. Marked as self-studied on both tabs. */
   selfStudy?: boolean;
   apScore?: ApScore;
   /**
    * The AP exam(s) actually taken for this class, when that isn't simply the class's
    * own exam: two exams (AP Physics C: Mechanics and E&M), or a different exam (the BC
    * exam taken in the AB class). The AP Scores tab lists each exam; the course list
-   * keeps one card with a labelled badge per exam. `emoji` overrides the course's on the
+   * keeps one card with a labelled badge per exam. `icon` overrides the course's on the
    * AP Scores tab.
    */
-  apExams?: { name: string; short: string; emoji?: string; apScore: ApScore }[];
+  apExams?: { name: string; short: string; icon?: CourseIcon; apScore: ApScore }[];
 }
 
 export type ApScore = 1 | 2 | 3 | 4 | 5 | 'in-progress';
@@ -231,6 +283,8 @@ export interface Profile {
   label: string;
   href: string;
   handle?: string;
+  /** The site's own color, shown behind the link on hover. */
+  color?: string;
 }
 
 export interface ProfileGroup {

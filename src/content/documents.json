@@ -1,0 +1,305 @@
+{
+ "/images/awards/Proposal.pdf": {
+  "base": "/media/documents/proposal",
+  "bytes": 12625424,
+  "pages": [
+   {
+    "links": [],
+    "ratio": 0.7727
+   },
+   {
+    "links": [
+     {
+      "box": [
+       0.1176,
+       0.1752,
+       0.1114,
+       0.0183
+      ],
+      "page": 3
+     },
+     {
+      "box": [
+       0.1176,
+       0.2174,
+       0.1772,
+       0.0183
+      ],
+      "page": 3
+     },
+     {
+      "box": [
+       0.1176,
+       0.2596,
+       0.1865,
+       0.0183
+      ],
+      "page": 4
+     },
+     {
+      "box": [
+       0.1176,
+       0.3017,
+       0.2552,
+       0.0183
+      ],
+      "page": 5
+     },
+     {
+      "box": [
+       0.1176,
+       0.3439,
+       0.1953,
+       0.0183
+      ],
+      "page": 8
+     },
+     {
+      "box": [
+       0.1176,
+       0.3861,
+       0.2021,
+       0.0183
+      ],
+      "page": 10
+     },
+     {
+      "box": [
+       0.1176,
+       0.4282,
+       0.1036,
+       0.0183
+      ],
+      "page": 11
+     },
+     {
+      "box": [
+       0.1176,
+       0.4704,
+       0.1049,
+       0.0183
+      ],
+      "page": 12
+     },
+     {
+      "box": [
+       0.1176,
+       0.7023,
+       0.095,
+       0.0183
+      ],
+      "href": "https://robozonenj.org/"
+     }
+    ],
+    "ratio": 0.7727
+   },
+   {
+    "links": [
+     {
+      "box": [
+       0.1176,
+       0.5336,
+       0.1785,
+       0.0183
+      ],
+      "href": "http://roboticscareer.org"
+     }
+    ],
+    "ratio": 0.7727
+   },
+   {
+    "links": [],
+    "ratio": 0.7727
+   },
+   {
+    "links": [
+     {
+      "box": [
+       0.6747,
+       0.3492,
+       0.06,
+       0.0168
+      ],
+      "href": "https://link.springer.com/article/10.1007/s40436-013-0014-5#rightslink"
+     }
+    ],
+    "ratio": 0.7727
+   },
+   {
+    "links": [
+     {
+      "box": [
+       0.5001,
+       0.0909,
+       0.1785,
+       0.0183
+      ],
+      "href": "http://roboticscareer.org"
+     }
+    ],
+    "ratio": 0.7727
+   },
+   {
+    "links": [],
+    "ratio": 0.7727
+   },
+   {
+    "links": [
+     {
+      "box": [
+       0.2353,
+       0.5969,
+       0.1785,
+       0.0183
+      ],
+      "href": "http://roboticscareer.org"
+     }
+    ],
+    "ratio": 0.7727
+   },
+   {
+    "links": [],
+    "ratio": 0.7727
+   },
+   {
+    "links": [],
+    "ratio": 0.7727
+   },
+   {
+    "links": [
+     {
+      "box": [
+       0.4684,
+       0.6812,
+       0.1785,
+       0.0183
+      ],
+      "href": "http://roboticscareer.org"
+     }
+    ],
+    "ratio": 0.7727
+   },
+   {
+    "links": [
+     {
+      "box": [
+       0.2353,
+       0.1606,
+       0.2071,
+       0.0183
+      ],
+      "href": "https://www.iaqg.org/"
+     },
+     {
+      "box": [
+       0.2353,
+       0.2431,
+       0.1855,
+       0.0183
+      ],
+      "href": "https://www.ifr.org/"
+     },
+     {
+      "box": [
+       0.2353,
+       0.2981,
+       0.2208,
+       0.0183
+      ],
+      "href": "https://www.kuka.com/"
+     },
+     {
+      "box": [
+       0.2353,
+       0.3531,
+       0.2145,
+       0.0183
+      ],
+      "href": "https://www.osha.gov/"
+     },
+     {
+      "box": [
+       0.2353,
+       0.4081,
+       0.2051,
+       0.0183
+      ],
+      "href": "https://www.aiaa.org/"
+     },
+     {
+      "box": [
+       0.2353,
+       0.4906,
+       0.3035,
+       0.0183
+      ],
+      "href": "https://www.fanucamerica.com/"
+     },
+     {
+      "box": [
+       0.4728,
+       0.5456,
+       0.3011,
+       0.0183
+      ],
+      "href": "https://www.roboticscareer.org/"
+     },
+     {
+      "box": [
+       0.2353,
+       0.6281,
+       0.4018,
+       0.0183
+      ],
+      "href": "https://doi.org/10.1007/s40436-013-0014-5"
+     }
+    ],
+    "ratio": 0.7727
+   }
+  ]
+ },
+ "/images/awards/apscholar.pdf": {
+  "base": "/media/documents/apscholar",
+  "bytes": 284127,
+  "pages": [
+   {
+    "links": [],
+    "ratio": 1.2941
+   }
+  ]
+ },
+ "/images/projects/cookstove-thermoelectric-regeneration/thermoelectric-mit-urtc-presentation.pdf": {
+  "base": "/media/documents/thermoelectric-mit-urtc-presentation",
+  "bytes": 2610356,
+  "pages": [
+   {
+    "links": [],
+    "ratio": 1.7778
+   },
+   {
+    "links": [],
+    "ratio": 1.7778
+   },
+   {
+    "links": [],
+    "ratio": 1.7778
+   },
+   {
+    "links": [],
+    "ratio": 1.7778
+   },
+   {
+    "links": [],
+    "ratio": 1.7778
+   },
+   {
+    "links": [],
+    "ratio": 1.7778
+   },
+   {
+    "links": [],
+    "ratio": 1.7778
+   }
+  ]
+ }
+}

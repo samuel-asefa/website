@@ -1,8 +1,8 @@
 /**
  * Filters on the Projects page (by category, as on the original site) and
- * the Awards page (by individual/team). Buttons expose aria-pressed,
+ * the Awards page (by level, or by individual/team). Buttons expose aria-pressed,
  * results are announced, and the choice is kept in the URL
- * (?category=research, ?type=team) so filtered views can be linked.
+ * (?category=research, ?level=national, ?type=team) so filtered views can be linked.
  */
 const setParam = (key: string, value: string) => {
   const url = new URL(location.href);
@@ -11,7 +11,32 @@ const setParam = (key: string, value: string) => {
   history.replaceState(null, '', url);
 };
 
-export const initFilters = (): void => {
+/** Cards glide to their new places when the filter changes, where the browser can do that. */
+const glide = (selector: string, still: boolean, update: () => void): void => {
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> } };
+  if (still || document.hidden || !doc.startViewTransition) return update();
+  const cards = Array.from(document.querySelectorAll<HTMLElement>(selector));
+  const name = (): void =>
+    cards.forEach((c, i) => {
+      const box = c.getBoundingClientRect();
+      const seen = box.height > 0 && box.bottom > 0 && box.top < window.innerHeight;
+      c.style.setProperty('view-transition-name', seen ? `card-${i}` : 'none');
+    });
+  name();
+  document.documentElement.classList.add('is-filtering');
+  const done = (): void => {
+    cards.forEach((c) => c.style.removeProperty('view-transition-name'));
+    document.documentElement.classList.remove('is-filtering');
+  };
+  const change = doc.startViewTransition(() => {
+    update();
+    name();
+  });
+  change.ready.catch(() => undefined); // the browser may skip the animation, but the filter still applies
+  void change.finished.then(done, done);
+};
+
+export const initFilters = (still: boolean): void => {
   /* Projects: show/hide whole category blocks (original behaviour). */
   const projectBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
   if (projectBtns.length) {
@@ -36,7 +61,7 @@ export const initFilters = (): void => {
       b.addEventListener('click', () => {
         const f = b.dataset.filter ?? 'all';
         setParam('category', f);
-        apply(f, true);
+        glide('.project-card', still, () => apply(f, true));
       }),
     );
     const initial = new URLSearchParams(location.search).get('category');
@@ -56,20 +81,39 @@ export const initFilters = (): void => {
       });
       let shown = 0;
       cards.forEach((c) => {
-        const match = f === 'all' || c.dataset.scope === f;
+        const match = f === 'all' || c.dataset.scope === f || c.dataset.level === f;
         c.hidden = !match;
         if (match) shown++;
       });
+      document.querySelectorAll<HTMLElement>('[data-award-year]').forEach((y) => {
+        y.hidden = !y.querySelector('.award-card:not([hidden])');
+      });
       if (announce && status) status.textContent = `Showing ${shown} ${f === 'all' ? '' : `${f} `}award${shown === 1 ? '' : 's'}.`;
     };
-    awardBtns.forEach((b) =>
-      b.addEventListener('click', () => {
-        const f = b.dataset.awardFilter ?? 'all';
-        setParam('type', f);
+    const choose = (f: string): void => {
+      const isScope = f === 'individual' || f === 'team';
+      setParam('type', isScope ? f : 'all');
+      setParam('level', isScope ? 'all' : f);
+      glide('.award-card', still, () => apply(f, true));
+    };
+    awardBtns.forEach((b) => b.addEventListener('click', () => choose(b.dataset.awardFilter ?? 'all')));
+
+    // The counts at the top of the page show that level's awards.
+    document.querySelectorAll<HTMLAnchorElement>('[data-award-show]').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        const f = a.dataset.awardShow ?? 'all';
+        setParam('type', 'all');
+        setParam('level', f);
         apply(f, true);
+        awardBtns.find((b) => b.dataset.awardFilter === f)?.focus({ preventScroll: true });
+        document.getElementById('all-awards')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
       }),
     );
-    const initial = new URLSearchParams(location.search).get('type');
+
+    const params = new URLSearchParams(location.search);
+    const initial = params.get('level') ?? params.get('type');
     if (initial && awardBtns.some((b) => b.dataset.awardFilter === initial)) apply(initial, false);
   }
 };

@@ -1,0 +1,791 @@
+/* Page tops, project cards, figures, the image viewer, and small shared pieces. */
+
+/* ── Page tops ────────────────────────────────────────────── */
+.page-hero {
+  margin-top: -1px;
+  overflow: clip;
+}
+
+.page-hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  min-height: clamp(22rem, 36vw, 32rem);
+}
+
+.page-hero-text {
+  align-self: center;
+  padding-block: clamp(2rem, 4.5vw, 4.5rem);
+}
+
+.page-hero-intro {
+  max-width: 36rem;
+  margin-top: 1.35rem;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.page-hero-art {
+  align-self: stretch;
+  display: grid;
+  min-width: 0;
+}
+
+.hero-object {
+  position: relative;
+  min-height: 100%;
+}
+
+.hero-object .cutout {
+  position: absolute;
+  bottom: -3%;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  translate: -50% 0;
+  transition: transform 0.6s var(--spring);
+}
+
+.hero-object:hover .cutout {
+  transform: scale(1.025);
+}
+
+.hero-object--bot .cutout {
+  bottom: 12%;
+  height: 72%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-object--bot .cutout {
+    animation: look-around 9s ease-in-out infinite;
+  }
+}
+
+@keyframes look-around {
+  0%, 100% { transform: rotate(0); }
+  20%, 35% { transform: rotate(-70deg); }
+  55%, 80% { transform: rotate(95deg); }
+}
+
+/* A photo with an object standing in front of it. The object covers a part of the photo where
+   nothing important is, so each page sets its own side and size. */
+.page-hero-row:has(.hero-pair) {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+}
+
+.hero-pair {
+  --inset: clamp(1.75rem, 3.2vw, 3rem);
+  position: relative;
+  min-height: 100%;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: var(--inset) 0 var(--inset) auto;
+  width: var(--photo, 86%);
+  height: calc(100% - 2 * var(--inset));
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+}
+
+.hero-pair .cutout {
+  position: absolute;
+  bottom: -2%;
+  left: 0;
+  width: auto;
+  max-width: none;
+  height: var(--tall, 60%);
+  transform-origin: 50% 100%;
+  transition: transform 0.5s var(--spring);
+}
+
+.hero-pair .cutout:hover {
+  transform: scale(1.03);
+}
+
+/* Photo on the left and the object on the right. */
+.hero-pair--teaching .hero-photo,
+.hero-pair--awards .hero-photo {
+  right: auto;
+  left: 0;
+}
+
+.hero-pair--teaching .cutout,
+.hero-pair--awards .cutout {
+  right: 0;
+  left: auto;
+}
+
+.hero-pair--school {
+  --photo: 90%;
+  --focus: 50% 40%;
+}
+
+.hero-pair--school .cutout {
+  bottom: 5%;
+  left: -3%;
+}
+
+.hero-pair--teaching {
+  --focus: 30% 50%;
+  --tall: 58%;
+}
+
+.hero-pair--teaching .cutout {
+  right: -5%;
+}
+
+/* The medal hangs from the top of the page. */
+.hero-pair--awards {
+  --tall: 59%;
+  --focus: 30% 0;
+}
+
+.hero-pair--awards .cutout {
+  top: -7%;
+  right: -3%;
+  bottom: auto;
+  transform-origin: 50% 0;
+}
+
+.hero-pair--making {
+  --tall: 68%;
+}
+
+.hero-pair--making .cutout {
+  left: -3%;
+}
+
+.hero-pair--hello {
+  --photo: 62%;
+  --tall: 84%;
+  --focus: 50% 30%;
+}
+
+.hero-pair--hello .cutout {
+  left: 11%;
+}
+
+/* ── Filters and tabs ─────────────────────────────────────── */
+.filters,
+.edu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.filter-btn,
+.edu-tab-btn {
+  position: relative;
+  padding-block: 0.45rem 0.6rem;
+  color: var(--muted);
+  font-size: 1.2rem;
+  font-weight: 680;
+  font-family: var(--display);
+  font-stretch: var(--head-width);
+}
+
+.filter-btn::after,
+.edu-tab-btn::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+
+.filter-btn:hover,
+.edu-tab-btn:hover,
+.filter-btn.active,
+.edu-tab-btn.active {
+  color: var(--ink);
+}
+
+.filter-btn.active::after,
+.edu-tab-btn.active::after {
+  transform: none;
+}
+
+.filter-count {
+  margin-left: 0.15rem;
+  color: var(--muted);
+  font-weight: 400;
+  font-family: var(--text);
+  font-stretch: 92%;
+  font-size: 0.98rem;
+}
+
+/* ── Project cards ────────────────────────────────────────── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: clamp(2.5rem, 4vw, 3.5rem) var(--gap);
+}
+
+/* One card on its own: picture beside the text. */
+@media (min-width: 800px) {
+  .projects-grid:has(> .project-card:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-card:only-child {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .project-card:only-child .project-content {
+    padding-top: 0;
+  }
+
+  .project-card:only-child h3 {
+    font-size: 1.75rem;
+  }
+}
+
+.project-category:not(.hidden) ~ .project-category {
+  margin-top: var(--section);
+}
+
+.project-category > h2,
+.pd-related h2 {
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-img {
+  overflow: clip;
+  border-radius: var(--radius);
+}
+
+.project-img-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+  cursor: zoom-in;
+}
+
+.project-img-btn:focus-visible {
+  outline-offset: -6px;
+  border-radius: var(--radius);
+}
+
+.project-img .art {
+  position: absolute;
+  inset: 0;
+}
+
+.project-img .cutout {
+  position: absolute;
+  bottom: calc((1 - var(--art-scale)) * 50%);
+  left: 50%;
+  width: auto;
+  max-width: 92%;
+  height: calc(var(--art-scale) * 100%);
+  object-fit: contain;
+  translate: -50% 0;
+}
+
+.project-img .cutout,
+.project-img .media {
+  transition: transform 0.6s var(--ease);
+}
+
+.project-card:hover .cutout {
+  transform: scale(1.03);
+}
+
+.project-img .media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.project-card:hover .media {
+  transform: scale(1.04);
+}
+
+/* Screens and charts sit on the color with room around them. */
+.project-img .art--screenshot {
+  inset: 12% -30% auto 10%;
+}
+
+.project-img .art--screenshot .media {
+  height: auto;
+  border-radius: 8px;
+}
+
+.project-card:hover .art--screenshot .media {
+  transform: translate(-2.5%, -2%);
+}
+
+.project-img .art--figure,
+.project-img .art--diagram {
+  inset: 9%;
+}
+
+.project-img .art--figure .media,
+.project-img .art--diagram .media {
+  padding: 0.6rem;
+  border-radius: 6px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.img-count {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.project-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 1.15rem;
+}
+
+.project-content h3 {
+  font-size: 1.4rem;
+}
+
+.project-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-title-link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
+.project-line {
+  margin-top: 0.5rem;
+}
+
+.fact-line {
+  margin-top: 0.7rem;
+}
+
+.fact-line strong {
+  font-size: 1.18rem;
+  font-family: var(--display);
+  font-stretch: var(--head-width);
+}
+
+.project-meta,
+.tech-line {
+  margin-top: 0.7rem;
+  color: var(--muted);
+}
+
+.tech-line {
+  margin-top: 0.15rem;
+}
+
+.project-mentor {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.school-seal {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+}
+
+.project-content .project-links {
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+
+.project-content .btn {
+  min-height: 2.6rem;
+  padding: 0.45rem 1.05rem;
+}
+
+.status-label {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.scope {
+  color: inherit;
+}
+
+/* ── Figures ──────────────────────────────────────────────── */
+.fig {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.media-link {
+  display: block;
+  overflow: clip;
+  border-radius: var(--radius);
+}
+
+.media-link[data-lightbox] {
+  cursor: zoom-in;
+}
+
+.media {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background-color: var(--ph, var(--mist));
+}
+
+.media--cropped {
+  object-fit: cover;
+}
+
+.fig--figure .media,
+.fig--diagram .media {
+  padding: clamp(0.35rem, 1vw, 0.75rem);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #d3dee9;
+}
+
+.fig--screenshot .media {
+  background: transparent;
+  outline: 1px solid rgb(10 26 47 / 0.12);
+  outline-offset: -1px;
+}
+
+figcaption {
+  max-width: 46rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.fig-label {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.fig-source {
+  display: block;
+}
+
+.fig--video video {
+  width: 100%;
+  border-radius: var(--radius);
+  background: #000;
+}
+
+.media-picture {
+  display: contents;
+}
+
+/* Phone versions of screenshots: Media.narrow swaps in a tall phone screen at 600px and
+   below (NARROW_MEDIA in src/config/breakpoints.ts). */
+@media (max-width: 600px) {
+  .fig--has-narrow {
+    align-items: center;
+  }
+
+  .fig--has-narrow figcaption {
+    align-self: stretch;
+  }
+
+  .fig--has-narrow .media {
+    width: auto;
+    max-height: 72vh;
+    object-fit: contain;
+  }
+
+  .fig--has-narrow .media--cropped {
+    aspect-ratio: auto !important;
+  }
+
+  .project-img .art--screenshot:has(.media--has-narrow),
+  .panel .art--screenshot:has(.media--has-narrow) {
+    inset: 10% 24% auto;
+    width: auto;
+  }
+}
+
+/* ── Image viewer ─────────────────────────────────────────── */
+.image-modal {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: none;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1rem 0 1.25rem;
+  background: rgb(10 26 47 / 0.96);
+  color: #fff;
+  --fg: #fff;
+}
+
+.image-modal[aria-hidden='false'] {
+  display: grid;
+}
+
+.modal-media-wrap {
+  display: grid;
+  /* A fixed row, so tall pictures shrink to fit instead of running under the caption. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  padding: 0 clamp(0.75rem, 6vw, 6rem);
+}
+
+.modal-content {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 6px;
+  object-fit: contain;
+  transition: opacity 0.2s;
+}
+
+img.modal-content {
+  background: #fff;
+}
+
+.modal-content.is-loading {
+  opacity: 0.3;
+}
+
+.modal-close,
+.modal-nav {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.25rem;
+  transition: transform 0.3s var(--spring);
+}
+
+.modal-close {
+  top: 1rem;
+  right: 1rem;
+}
+
+.modal-nav {
+  top: calc(50% - 1.5rem);
+}
+
+.modal-prev {
+  left: 1rem;
+}
+
+.modal-next {
+  right: 1rem;
+}
+
+.modal-close:hover,
+.modal-nav:hover {
+  transform: scale(1.08);
+}
+
+.modal-caption {
+  max-width: 54rem;
+  padding-inline: 1.25rem;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.modal-caption a {
+  margin-left: 0.5rem;
+  color: #fff;
+}
+
+.modal-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.modal-dot {
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.modal-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0.5rem;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.45;
+}
+
+.modal-dot.active::after {
+  inset: 0.38rem;
+  opacity: 1;
+}
+
+.modal-counter:empty {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .page-hero-row {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .page-hero-text {
+    padding-bottom: 0.5rem;
+  }
+
+  .hero-object {
+    height: 74vw;
+    min-height: 0;
+  }
+
+  .page-hero-row:has(.hero-pair) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-pair {
+    --inset: 1.25rem;
+    height: 78vw;
+    min-height: 0;
+  }
+
+  .modal-nav {
+    top: auto;
+    bottom: 1rem;
+  }
+
+  .modal-dots {
+    max-width: calc(100% - 9rem);
+  }
+
+  .modal-close {
+    background: #fff;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .hero-pair--awards {
+    --tall: 38%;
+  }
+}
+
+/* ── Research mentors ─────────────────────────────────────────
+   The card that comes up with a mentor's name (scripts/mentors.ts). */
+.mentor-card {
+  position: fixed;
+  inset: auto;
+  width: 19.5rem;
+  max-width: calc(100vw - 1.5rem);
+  margin: 0;
+  padding: 0 0 1.25rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(10 26 47 / 0.1), 0 12px 32px rgb(10 26 47 / 0.22);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transform-origin: var(--from, 50%) 100%;
+  pointer-events: none;
+}
+
+.mentor-card.is-below {
+  transform: translateY(-8px) scale(0.97);
+  transform-origin: var(--from, 50%) 0;
+}
+
+.mentor-card.is-shown {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.16s, transform 0.32s var(--spring);
+}
+
+.mentor-campus {
+  display: block;
+  width: 100%;
+  height: 6rem;
+  object-fit: cover;
+}
+
+.mentor-photo {
+  display: block;
+  position: relative;
+  width: 5.25rem;
+  height: 5.25rem;
+  margin: -3.1rem 0 0 1rem;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mentor-who {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 1.15rem 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-family: var(--display);
+  font-stretch: var(--head-width);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.mentor-who .icon {
+  width: 0.9em;
+  height: 0.9em;
+  color: #0a66c2;
+}
+
+.mentor-about {
+  display: block;
+  margin: 0.3rem 1.15rem 0;
+}

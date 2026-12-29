@@ -21,6 +21,7 @@ export const initTabs = (list: HTMLElement): void => {
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => {
       select(i, false);
+      panels[i]?.classList.add('is-fresh'); // plays the entrance in motion.css
       history.replaceState(null, '', i === 0 ? location.pathname : `#${t.dataset.tab}`);
     });
     t.addEventListener('keydown', (e) => {
@@ -32,6 +33,7 @@ export const initTabs = (list: HTMLElement): void => {
       if (n < 0) return;
       e.preventDefault();
       select(n, true);
+      panels[n]?.classList.add('is-fresh');
     });
   });
 

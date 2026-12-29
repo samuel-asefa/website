@@ -1,3 +1,7 @@
-/* The original site stylesheet, plus additions for new features. */
-@import '../style.css';
-@import './additions.css';
+@import './base.css';
+@import './components.css';
+@import './home.css';
+@import './pages.css';
+@import './project.css';
+@import './documents.css';
+@import './motion.css';

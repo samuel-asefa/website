@@ -5,7 +5,18 @@ export const initFacts = (root: HTMLElement): void => {
   let hovered: HTMLElement | null = null;
   let focused: HTMLElement | null = null;
 
+  /** Slides a label sideways when centering it over its emoji would run it off the screen. */
+  const fit = (chip: HTMLElement): void => {
+    const label = chip.querySelector<HTMLElement>('.fact-label');
+    if (!label) return;
+    const box = chip.getBoundingClientRect();
+    const left = box.left + box.width / 2 - label.offsetWidth / 2;
+    const over = left + label.offsetWidth + 12 - document.documentElement.clientWidth;
+    label.style.setProperty('--shift', `${left < 12 ? 12 - left : over > 0 ? -over : 0}px`);
+  };
+
   const show = (active: HTMLElement | null): void => {
+    if (active) fit(active);
     for (const chip of chips) {
       const open = chip === active;
       chip.toggleAttribute('data-open', open);

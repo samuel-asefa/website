@@ -1,6 +1,6 @@
 import { projects } from '../../content/projects';
 import type { Category, Project } from '../../content/types';
-import { CATEGORY_LABEL, projectCard, sectionHeader } from '../components';
+import { CATEGORY_LABEL, cutout, heroPair, pageHero, projectCard } from '../components';
 import { page } from '../layout';
 
 /** Display order within each category (matches the original site, newest additions last). */
@@ -31,40 +31,43 @@ const rank = (p: Project) => {
 };
 
 const CATS: Category[] = ['software', 'hardware', 'research'];
-const CAT_ICON: Record<Category, string> = { software: 'fa-code', hardware: 'fa-microchip', research: 'fa-flask' };
 
 export const renderProjects = (): string => {
   const sorted = [...projects].sort((a, b) => rank(a) - rank(b));
   const count = (c: Category) => projects.filter((p) => p.category === c).length;
 
   const main = `
-<section id="projects" class="projects page-section">
-  ${sectionHeader({
-    title: 'My Projects',
-    level: 1,
-    intro: 'Software, hardware, and research projects I’ve worked on. Click <strong>Details</strong> on any of them for the full write-up.',
-  })}
+${pageHero({
+  title: 'My Projects',
+  className: 'projects-hero',
+  intro: '<p>These are the software, hardware, and research projects I’ve worked on, and you can click <strong>Details</strong> on any of them to read the whole story behind it.</p>',
+  art: heroPair({
+    className: 'hero-pair--making',
+    photo: { src: '/images/projects/ndvi-payload/nasa-techrise-soldering.JPG', alt: 'Soldering a board for our NASA TechRise payload at the workbench, with the iron in hand and the tools laid out behind it' },
+    object: `<a href="/projects/ndvi-payload.html" aria-label="The finished NDVI mapping payload">${cutout('/images/cutouts/cutout-payload.webp', '', { eager: true, sizes: '(min-width: 900px) 200px, 30vw' })}</a>`,
+  }),
+})}
 
-  <div class="project-filters" role="group" aria-label="Filter projects">
-    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects <span class="filter-count">${projects.length}</span></button>
+<section class="section" aria-label="All projects">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects <span class="filter-count">${projects.length}</span></button>
+      ${CATS.map(
+        (c) =>
+          `<button type="button" class="filter-btn" data-filter="${c}" aria-pressed="false">${CATEGORY_LABEL[c]} <span class="filter-count">${count(c)}</span></button>`,
+      ).join('\n      ')}
+    </div>
+    <p class="visually-hidden" role="status" aria-live="polite" data-filter-status></p>
     ${CATS.map(
-      (c) =>
-        `<button type="button" class="filter-btn" data-filter="${c}" aria-pressed="false">${CATEGORY_LABEL[c]} <span class="filter-count">${count(c)}</span></button>`,
-    ).join('\n    ')}
-  </div>
-  <p class="visually-hidden" role="status" aria-live="polite" data-filter-status></p>
-
-  <div class="projects-content">
-    ${CATS.map(
-      (c) => `<div class="project-category" data-category="${c}">
-      <h2 class="category-title"><i class="fas ${CAT_ICON[c]}" aria-hidden="true"></i> ${CATEGORY_LABEL[c]} Projects</h2>
+      (c) => `<section class="project-category" data-category="${c}" aria-labelledby="cat-${c}">
+      <h2 id="cat-${c}">${CATEGORY_LABEL[c]} Projects</h2>
       <div class="projects-grid">
         ${sorted
           .filter((p) => p.category === c)
           .map((p) => projectCard(p))
           .join('\n        ')}
       </div>
-    </div>`,
+    </section>`,
     ).join('\n    ')}
   </div>
 </section>`;
@@ -75,8 +78,9 @@ export const renderProjects = (): string => {
       description:
         'Software, hardware, and research projects by Samuel Asefa, including RoboRoute, the NDVI mapping payload, and preprints on sensor fusion and flow prediction.',
       path: '/projects.html',
-      image: '/images/projects/roboroute/roboroute.png',
+      image: '/images/projects/roboroute/roboroute-editor.png',
       nav: 'projects',
+      field: 'orange',
     },
     main,
   );

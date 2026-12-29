@@ -1,16 +1,15 @@
 /**
- * Image modal in the original style (dark overlay, close button, round
- * arrows, dots, counter), now an accessible dialog: it traps focus,
+ * Image viewer: an accessible dialog with arrows, dots, and a counter. It traps focus,
  * closes on Escape or a backdrop click, supports arrow keys, and returns
- * focus to whatever opened it. Also shows PDFs, as the Awards page did.
+ * focus to whatever opened it.
  *
  * Triggers:
  *  - [data-modal-open] inside .project-img[data-gallery] (project cards)
  *  - a[data-lightbox] (figures on project pages; grouped by data-group)
  *  - [data-modal-src] (award photos, grouped by data-group)
- *  - [data-modal-pdf] (PDF documents)
  */
 import { NARROW_MEDIA } from '../config/breakpoints';
+import { icon } from '../config/icons';
 
 interface Item {
   src: string;
@@ -24,7 +23,7 @@ interface Item {
 const narrowScreen = window.matchMedia(NARROW_MEDIA);
 const fit = (it: Item): Item => (it.narrow && narrowScreen.matches ? { ...it, ...it.narrow } : it);
 
-const FOCUSABLE = 'button:not([hidden]), a[href]:not([hidden]), iframe';
+const FOCUSABLE = 'button:not([hidden]), a[href]:not([hidden])';
 
 export const initModal = (): void => {
   const modal = document.createElement('div');
@@ -35,20 +34,18 @@ export const initModal = (): void => {
   modal.setAttribute('aria-label', 'Image viewer');
   modal.setAttribute('aria-hidden', 'true');
   modal.innerHTML = `
-    <button type="button" class="modal-close" aria-label="Close">&times;</button>
-    <button type="button" class="modal-nav modal-prev" aria-label="Previous image"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+    <button type="button" class="modal-close" aria-label="Close">${icon('close')}</button>
+    <button type="button" class="modal-nav modal-prev" aria-label="Previous image">${icon('prev')}</button>
     <div class="modal-media-wrap">
-      <img class="modal-content" alt="" style="display:none">
-      <iframe class="modal-content modal-iframe" title="Document viewer" style="display:none"></iframe>
+      <img class="modal-content" alt="">
     </div>
-    <button type="button" class="modal-nav modal-next" aria-label="Next image"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+    <button type="button" class="modal-nav modal-next" aria-label="Next image">${icon('next')}</button>
     <p class="modal-caption"><span data-caption></span><a data-original target="_blank" rel="noopener">Open original</a></p>
     <div class="modal-dots"></div>
     <div class="modal-counter" aria-live="polite"></div>`;
   document.body.append(modal);
 
   const img = modal.querySelector<HTMLImageElement>('img')!;
-  const iframe = modal.querySelector<HTMLIFrameElement>('iframe')!;
   const prev = modal.querySelector<HTMLButtonElement>('.modal-prev')!;
   const next = modal.querySelector<HTMLButtonElement>('.modal-next')!;
   const close = modal.querySelector<HTMLButtonElement>('.modal-close')!;
@@ -66,9 +63,6 @@ export const initModal = (): void => {
   const show = (i: number) => {
     index = (i + items.length) % items.length;
     const it = items[index];
-    iframe.style.display = 'none';
-    iframe.removeAttribute('src');
-    img.style.display = 'block';
     img.classList.add('is-loading');
     img.onload = () => img.classList.remove('is-loading');
     img.src = it.src;
@@ -102,27 +96,9 @@ export const initModal = (): void => {
     close.focus();
   };
 
-  const openPdf = (src: string, label: string, from: HTMLElement) => {
-    items = [];
-    opener = from;
-    dots.innerHTML = '';
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    img.style.display = 'none';
-    iframe.style.display = 'block';
-    iframe.src = src;
-    caption.textContent = label;
-    original.hidden = false;
-    original.href = src;
-    prev.hidden = next.hidden = true;
-    counter.textContent = '';
-    close.focus();
-  };
-
   const hide = () => {
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    iframe.removeAttribute('src');
     img.removeAttribute('src');
     opener?.focus();
   };
@@ -226,13 +202,6 @@ export const initModal = (): void => {
         award,
       );
       return;
-    }
-
-    // PDFs
-    const pdf = t.closest<HTMLElement>('[data-modal-pdf]');
-    if (pdf) {
-      e.preventDefault();
-      openPdf(pdf.dataset.modalPdf ?? '', pdf.dataset.caption ?? 'Document', pdf);
     }
   });
 };

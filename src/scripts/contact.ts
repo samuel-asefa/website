@@ -15,13 +15,15 @@ export const initContact = (): void => {
       let msg = 'Email address copied';
       try {
         await navigator.clipboard.writeText(copy.dataset.copy ?? SITE.email);
+        copy.classList.add('is-copied');
       } catch {
-        msg = 'Couldn’t copy. Select the address above instead.';
+        msg = 'That didn’t copy, so please select the address above';
       }
       if (label) label.textContent = msg;
       if (status) status.textContent = msg;
       window.setTimeout(() => {
         if (label) label.textContent = 'Copy email address';
+        copy.classList.remove('is-copied');
       }, 2500);
     });
   }
