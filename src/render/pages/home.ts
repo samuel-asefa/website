@@ -7,15 +7,32 @@ import type { Field, Project } from '../../content/types';
 import { awardId, button, cutout, factLine, linkButtons, mentorLine, projectArt, projectPageUrl, sectionHeader, thumb } from '../components';
 import { esc, join } from '../html';
 import { page } from '../layout';
-import { img, mediaUrl } from '../media';
+import { img, mediaInfo, mediaUrl } from '../media';
+
+/** The page's main picture, so search results show my real photo and not a cutout from the lineup. */
+const pageJsonLd = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: absoluteUrl('/'),
+  name: SITE.name,
+  primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(SITE.portrait), width: mediaInfo(SITE.portrait)!.w, height: mediaInfo(SITE.portrait)!.h },
+  mainEntity: personJsonLd(),
+});
+
+/** What search results call the site, in place of "Vercel". */
+const siteJsonLd = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: absoluteUrl('/'),
+});
 
 const personJsonLd = () => ({
-  '@context': 'https://schema.org',
   '@type': 'Person',
   name: SITE.name,
   alternateName: 'Sammy Asefa',
   url: absoluteUrl('/'),
-  image: absoluteUrl(mediaUrl('/images/site/samuel-asefa.jpg', 480)),
+  image: absoluteUrl(SITE.portrait),
   email: `mailto:${SITE.email}`,
   jobTitle: 'Student',
   affiliation: { '@type': 'EducationalOrganization', name: SITE.school },
@@ -269,10 +286,10 @@ export const renderHome = (): string => {
       description:
         'Samuel Asefa is a senior at South Brunswick High School who builds VEX robots and software like RoboRoute, does simulation-based research, and teaches robotics through RoboZone.',
       path: '/',
-      image: '/images/site/samuel-asefa.jpg',
+      image: SITE.portrait,
       imageAlt: 'Samuel Asefa',
       type: 'profile',
-      jsonLd: [personJsonLd()],
+      jsonLd: [siteJsonLd(), pageJsonLd()],
       nav: 'home',
       field: 'sky',
     },

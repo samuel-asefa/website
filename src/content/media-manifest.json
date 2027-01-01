@@ -2143,17 +2143,19 @@
     "bytes": 140818
   },
   "/images/site/samuel-asefa.jpg": {
-    "w": 460,
-    "h": 460,
+    "w": 928,
+    "h": 928,
     "color": "#282838",
     "widths": [
       160,
-      460
+      480,
+      800,
+      928
     ],
     "base": "/media/samuel-asefa-jpg",
     "share": "/media/share/samuel-asefa-jpg.jpg",
-    "mtime": 1765697602011.4548,
-    "bytes": 23650
+    "mtime": 1798815604195.596,
+    "bytes": 98945
   },
   "/images/skills/androidstudio.png": {
     "w": 1200,

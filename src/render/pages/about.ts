@@ -5,7 +5,6 @@ import { icon } from '../../config/icons';
 import { cutout, inkOn, pageHero, sectionHeader, thumb } from '../components';
 import { esc } from '../html';
 import { page } from '../layout';
-import { mediaUrl } from '../media';
 
 /** Emoji facts; each label appears on hover, focus, or tap (scripts/facts.ts). */
 const FACTS: { emoji: string; label: string }[] = [
@@ -167,7 +166,7 @@ ${pageHero({
             name: SITE.name,
             alternateName: 'Sammy Asefa',
             url: absoluteUrl('/'),
-            image: absoluteUrl(mediaUrl('/images/site/samuel-asefa.jpg', 480)),
+            image: absoluteUrl(SITE.portrait),
             affiliation: { '@type': 'EducationalOrganization', name: SITE.school },
           },
         },

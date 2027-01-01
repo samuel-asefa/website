@@ -5,7 +5,7 @@
  *   npm run media           # process new or changed images
  *   npm run media -- --force
  *
- * Scans src/content and src/render for "/images/…" references, then for each original in
+ * Scans src/content, src/render and src/config for "/images/…" references, then for each original in
  * public/images writes:
  *   public/media/<name>-<width>.webp   (160, 480, 800, 1200, 1800, 2400; never upscaled)
  *   public/media/share/<name>.jpg      (1200×630 crop for social previews)
@@ -37,7 +37,7 @@ const walk = async (dir) => {
 };
 
 const refs = new Set();
-const sources = [...(await walk(CONTENT)), ...(await walk(path.join(root, 'src/render')))];
+const sources = [...(await walk(CONTENT)), ...(await walk(path.join(root, 'src/render'))), ...(await walk(path.join(root, 'src/config')))];
 for (const file of sources) {
   const text = await readFile(file, 'utf8');
   for (const m of text.matchAll(/["'`](\/images\/[^"'`]+\.(?:jpe?g|png|webp))["'`]/gi)) refs.add(m[1]);

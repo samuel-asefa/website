@@ -20,6 +20,8 @@ export const SITE = {
     'Samuel Asefa builds VEX robots, writes software like RoboRoute, publishes simulation-based research, and teaches robotics through RoboZone.',
   /** Default share image (a real project photograph). */
   defaultShareImage: '/images/projects/push-back-robot/push-back-robot.jpeg',
+  /** My photo for search results and link previews. Square, and always on its real background. */
+  portrait: '/images/site/samuel-asefa.jpg',
   school: 'South Brunswick High School',
 } as const;
 

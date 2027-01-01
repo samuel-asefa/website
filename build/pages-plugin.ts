@@ -73,7 +73,8 @@ ${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\n\nSitemap: ${opts.origin}/sitemap.xml\n`,
+        // Cutouts look chopped on a search page's plain background, so they stay out of Google's image results.
+        source: `User-agent: *\nAllow: /\n\nUser-agent: Googlebot-Image\nAllow: /\nDisallow: /images/cutouts/\nDisallow: /media/cutout-\nDisallow: /media/share/cutout-\nDisallow: /images/archive/\n\nSitemap: ${opts.origin}/sitemap.xml\n`,
       });
     },
 

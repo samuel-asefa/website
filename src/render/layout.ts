@@ -148,7 +148,10 @@ const THEME: Record<Field, string> = {
 export const page = (meta: PageMeta, main: string): string => {
   const fullTitle = meta.title ? `Samuel Asefa - ${meta.title}` : 'Samuel Asefa';
   const canonical = absoluteUrl(meta.path);
-  const share = absoluteUrl(shareImageFor(meta.image ?? '/images/site/samuel-asefa.jpg'));
+  // My portrait is shared whole, since the wide crop would cut off the top of my head.
+  const portrait = !meta.image || meta.image === SITE.portrait;
+  const share = absoluteUrl(portrait ? SITE.portrait : shareImageFor(meta.image!));
+  const size = portrait ? mediaInfo(SITE.portrait)! : { w: 1200, h: 630 };
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -159,17 +162,17 @@ export const page = (meta: PageMeta, main: string): string => {
 <meta name="description" content="${esc(meta.description)}">
 <meta name="keywords" content="${KEYWORDS}">
 <meta name="author" content="${SITE.name}">
-${meta.noindex ? '<meta name="robots" content="noindex, follow">' : ''}
+<meta name="robots" content="${meta.noindex ? 'noindex, follow' : 'max-image-preview:large'}">
 <meta property="og:site_name" content="${SITE.name}">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(meta.description)}">
 <meta property="og:image" content="${esc(share)}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="${size.w}">
+<meta property="og:image:height" content="${size.h}">
 ${meta.imageAlt ? `<meta property="og:image:alt" content="${esc(meta.imageAlt)}">` : ''}
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:type" content="${meta.type ?? 'website'}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="${portrait ? 'summary' : 'summary_large_image'}">
 <meta name="theme-color" content="${THEME[meta.field]}">
 <link rel="canonical" href="${esc(canonical)}">
 <link rel="icon" type="image/png" href="/favicon.png">
