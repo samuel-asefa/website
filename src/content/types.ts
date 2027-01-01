@@ -208,6 +208,7 @@ export type AwardTopic =
   | 'assistive'
   | 'computing'
   | 'cybersecurity'
+  | 'engineering'
   | 'environment'
   | 'geography'
   | 'math'
@@ -219,14 +220,30 @@ export type AwardTopic =
 export interface Award {
   title: string;
   level: AwardLevel;
+  /** A second level, for awards won at more than one. */
+  alsoLevel?: AwardLevel;
   topic: AwardTopic;
   issuer: string;
   date?: string;
   scope: RecognitionScope;
+  /** One paragraph, or a list when there's more than one. */
   description: Html[];
+  /** Lines before and after the list. */
+  listIntro?: Html;
+  listEnd?: Html;
   /** `name` is the title of a PDF in the document viewer, when it's different from the link. */
   media?: { title: string; src?: string; href?: string; name?: string }[];
   project?: string;
+}
+
+/** One of the honors at the top of the Awards page. Its level comes from the award itself. */
+export interface SelectedHonor {
+  /** Title of the award in the full list, which the row links to. */
+  award: string;
+  /** What the row is called, when it's different from the award's title. */
+  name?: string;
+  line: string;
+  grades: string;
 }
 
 /** A research mentor. Hovering their name shows a small card with these (src/scripts/mentors.ts). */

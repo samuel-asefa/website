@@ -1,4 +1,35 @@
-import type { Award } from './types';
+import type { Award, SelectedHonor } from './types';
+
+/** The five honors at the top of the Awards page, in the same order as on my applications. */
+export const selectedHonors: SelectedHonor[] = [
+  {
+    award: 'USA Computing Olympiad, Gold division',
+    line: 'I advanced to Gold with a perfect score of 1000 out of 1000 in Silver.',
+    grades: '11',
+  },
+  {
+    award: 'NASA TechRise Student Challenge winner',
+    line: 'We were one of 60 winning teams in the U.S. and received $1,500 and a NASA-sponsored flight test.',
+    grades: '11',
+  },
+  {
+    award: 'American Rocketry Challenge 2025, national finalist',
+    name: 'American Rocketry Challenge, national finalist',
+    line: 'We made the top 100 out of 1,001 teams and placed 50th at the national finals.',
+    grades: '10',
+  },
+  {
+    award: 'Science Olympiad medals',
+    name: 'Science Olympiad, 10 engineering medals',
+    line: 'We won them in events including Air Trajectory, Engineering CAD, Hovercraft, and Robot Tour.',
+    grades: '9, 10, 11',
+  },
+  {
+    award: 'VEX Robotics awards',
+    line: 'We won an Excellence Award and three Amaze Awards, and made it to states three times.',
+    grades: '9, 10, 11',
+  },
+];
 
 /**
  * Awards, newest first. The page groups them by the year in `date`, and the ones without a date
@@ -149,7 +180,7 @@ export const awards: Award[] = [
     issuer: 'USA Computing Olympiad',
     date: 'Feb 2026',
     scope: 'individual',
-    description: ['I was promoted to the Gold division after getting a <strong>perfect score</strong> in the Silver division.'],
+    description: ['I was promoted to the Gold division after getting a <strong>perfect score</strong> (1000 out of 1000) in the Silver division.'],
   },
   {
     title: 'USA Computing Olympiad, Silver division',
@@ -168,7 +199,7 @@ export const awards: Award[] = [
     date: 'Jan 2026',
     scope: 'team',
     description: [
-      'NASA selected our team in the high-altitude balloon category for our proposal to map vegetation (NDVI) with machine learning, and gave us <strong>$1,500</strong> to build it.',
+      'NASA selected our team as <strong>one of 60 winners</strong> in the U.S. for our proposal to map vegetation (NDVI) with machine learning from a high-altitude balloon, and gave us <strong>$1,500</strong> to build it along with a sponsored flight test.',
     ],
     media: [
       { title: 'TechRise team', src: '/images/projects/ndvi-payload/techrise.webp' },
@@ -267,14 +298,34 @@ export const awards: Award[] = [
     topic: 'robotics',
     issuer: 'VEX Robotics',
     scope: 'team',
+    listIntro: '<strong>4 awards</strong>, including:',
     description: [
-      'Excellence Award, CCHS High Stakes Tournament',
-      'Amaze Award, SBHS Over Under Tournament',
-      'Amaze Award, SBHS Push Back Tournament',
-      'Amaze Award, Pirate Popoff Push Back Tournament',
-      'State championship qualification, three times',
+      'Excellence Award out of 36 teams, CCHS High Stakes Tournament',
+      'Amaze Award out of 38 teams, SBHS Over Under Tournament',
+      'Amaze Award out of 56 teams, SBHS Push Back Tournament',
+      'Amaze Award out of 65 teams, Pirate Popoff Push Back Tournament',
     ],
+    listEnd: 'We also qualified for states three times (about 50 of 130 teams do).',
     project: 'push-back-robot',
+  },
+  {
+    title: 'Science Olympiad medals',
+    level: 'national',
+    alsoLevel: 'state',
+    topic: 'engineering',
+    issuer: 'Science Olympiad',
+    scope: 'team',
+    listIntro: '<strong>10 awards</strong>, including:',
+    description: [
+      '<strong>1st</strong> out of 195 in Hovercraft, Mason Satellite Invitational',
+      '<strong>1st</strong> out of 22 in Air Trajectory, UCC NJ Regional Competition',
+      '<strong>2nd</strong> out of 27 in Robot Tour, NJ State Competition',
+      '<strong>2nd</strong> out of 56 in Robot Tour, Princeton University Invitational',
+      '<strong>3rd</strong> out of 50 in Engineering CAD, Yale University Invitational',
+      '<strong>5th</strong> out of 53 in Air Trajectory, Yale University Invitational',
+    ],
+    listEnd: 'We also qualified for states three times (about 27 of 82 teams do).',
+    project: 'robot-tour',
   },
   {
     title: 'Honor societies',

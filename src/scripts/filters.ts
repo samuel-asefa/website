@@ -81,7 +81,7 @@ export const initFilters = (still: boolean): void => {
       });
       let shown = 0;
       cards.forEach((c) => {
-        const match = f === 'all' || c.dataset.scope === f || c.dataset.level === f;
+        const match = f === 'all' || c.dataset.scope === f || (c.dataset.level ?? '').split(' ').includes(f);
         c.hidden = !match;
         if (match) shown++;
       });
@@ -109,6 +109,24 @@ export const initFilters = (still: boolean): void => {
         apply(f, true);
         awardBtns.find((b) => b.dataset.awardFilter === f)?.focus({ preventScroll: true });
         document.getElementById('all-awards')?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+      }),
+    );
+
+    // The selected honors scroll to their full entry, which a filter could be hiding, and mark it.
+    document.querySelectorAll<HTMLAnchorElement>('[data-award-jump]').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const card = cards.find((c) => `#${c.id}` === a.hash);
+        if (!card) return;
+        e.preventDefault();
+        setParam('type', 'all');
+        setParam('level', 'all');
+        apply('all', false);
+        cards.forEach((c) => c.classList.toggle('is-chosen', c === card));
+        history.pushState(null, '', a.hash);
+        card.tabIndex = -1;
+        card.focus({ preventScroll: true });
+        card.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
       }),
     );
 

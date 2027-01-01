@@ -1,5 +1,5 @@
 import { MARKS, type MarkName } from '../../config/marks';
-import { awards } from '../../content/awards';
+import { awards, selectedHonors } from '../../content/awards';
 import { projectBySlug } from '../../content/projects';
 import type { Award, AwardLevel, AwardTopic, RecognitionScope } from '../../content/types';
 import { SCOPE_LABEL, awardId, cutout, heroPair, pageHero, projectPageUrl, scopeBadge } from '../components';
@@ -35,6 +35,7 @@ const TOPICS: Record<AwardTopic, string> = {
   assistive: 'Assistive Tech',
   computing: 'Computer Science',
   cybersecurity: 'Cybersecurity',
+  engineering: 'Engineering',
   environment: 'Environment',
   geography: 'Geography',
   math: 'Math',
@@ -54,17 +55,29 @@ const mark = (name: MarkName): string => {
   return `<svg class="mark mark--${name}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><use href="#mark-${name}"/></svg>`;
 };
 
+const levelsOf = (a: Award) => LEVELS.filter((l) => l.id === a.level || l.id === a.alsoLevel);
+
+/** The rows at the top, with the same three things an application lists: the honor, its level, and my grade. */
+const selectedRow = (h: (typeof selectedHonors)[number]): string => {
+  const a = awards.find((x) => x.title === h.award);
+  if (!a) throw new Error(`Awards: no award called "${h.award}"`);
+  return `<li>
+        <div class="selected-what"><h3><a href="#${awardId(a.title)}" data-award-jump>${esc(h.name ?? a.title)}</a></h3><p>${esc(h.line)}</p></div>
+        <p class="selected-level">${levelsOf(a).map((l) => `<span>${mark(l.mark)}${l.name}</span>`).join('')}</p>
+        <p class="selected-grade">${/,/.test(h.grades) ? 'Grades' : 'Grade'} ${esc(h.grades)}</p>
+      </li>`;
+};
+
 const awardCard = (a: Award): string => {
   const proj = a.project ? projectBySlug(a.project) : undefined;
-  const level = LEVELS.find((l) => l.id === a.level)!;
-  return `<article class="award-card" id="${awardId(a.title)}" data-scope="${a.scope}" data-level="${a.level}">
+  return `<article class="award-card" id="${awardId(a.title)}" data-scope="${a.scope}" data-level="${levelsOf(a).map((l) => l.id).join(' ')}">
   <h3>${esc(a.title)}</h3>
   <ul class="award-marks" aria-label="Level and subject">
-    <li>${mark(level.mark)}<strong>${level.name}</strong></li>
+    ${levelsOf(a).map((l) => `<li>${mark(l.mark)}<strong>${l.name}</strong></li>`).join('')}
     <li>${mark(a.topic)}${TOPICS[a.topic]}</li>
   </ul>
   <p class="award-meta">${scopeBadge(a.scope)}<span aria-hidden="true"> · </span>${esc(a.issuer)}${a.date ? `, ${esc(a.date)}` : ''}</p>
-  ${a.description.length === 1 ? `<p>${rich(a.description[0])}</p>` : `<ul>${a.description.map((d) => `<li>${rich(d)}</li>`).join('')}</ul>`}
+  ${a.description.length === 1 ? `<p>${rich(a.description[0])}</p>` : `${a.listIntro ? `<p>${rich(a.listIntro)}</p>` : ''}<ul>${a.description.map((d) => `<li>${rich(d)}</li>`).join('')}</ul>${a.listEnd ? `<p>${rich(a.listEnd)}</p>` : ''}`}
   ${proj && proj.depth !== 'entry' ? `<p class="award-project">Related project: <a href="${projectPageUrl(proj)}">${esc(proj.title)}</a></p>` : ''}
   ${a.media?.length ? `<div class="award-media-row">${a.media.map((m) => mediaCard(a, m)).join('')}</div>` : ''}
 </article>`;
@@ -75,7 +88,7 @@ const YEARS = [...new Set(awards.map(yearOf))];
 
 export const renderAwards = (): string => {
   const scopes: RecognitionScope[] = ['individual', 'team'];
-  const atLevel = (id: AwardLevel) => awards.filter((a) => a.level === id).length;
+  const atLevel = (id: AwardLevel) => awards.filter((a) => a.level === id || a.alsoLevel === id).length;
   const filter = (id: string, name: string, n: number): string =>
     `<button type="button" class="filter-btn${id === 'all' ? ' active' : ''}" data-award-filter="${id}" aria-pressed="${id === 'all'}">${name} <span class="filter-count">${n}</span></button>`;
   const main = `
@@ -92,6 +105,15 @@ ${pageHero({
     object: cutout('/images/cutouts/cutout-medal.webp', 'Presidential Volunteer Service Award gold medal', { eager: true, sizes: '(min-width: 900px) 300px, 44vw' }),
   }),
 })}
+
+<section class="section selected" aria-labelledby="selected-title">
+  <div class="wrap">
+    <h2 id="selected-title">Selected honors</h2>
+    <ul class="selected-list">
+      ${selectedHonors.map(selectedRow).join('\n      ')}
+    </ul>
+  </div>
+</section>
 
 <section class="section awards" id="all-awards" aria-label="All awards">
   <div class="wrap">
