@@ -46,9 +46,9 @@ const LINEUP: { id: string; src: string; href: string; name: string; text: strin
   { id: 'v2', src: '/images/cutouts/cutout-robot-v2.webp', href: '/projects/push-back-robot.html', name: 'Push Back V2', text: 'The second version of our robot' },
 ];
 
-/** Big color panels, in page order. `size` picks the layout in home.css. */
-const FEATURED: { slug: string; size: 'tall' | 'side' | 'wide' | 'half' }[] = [
-  { slug: 'push-back-robot', size: 'tall' },
+/** Big color panels, in page order. `size` picks the layout in home.css; `art` swaps in a different cutout from the project's own. */
+const FEATURED: { slug: string; size: 'tall' | 'side' | 'wide' | 'half'; art?: { src: string; alt: string } }[] = [
+  { slug: 'push-back-robot', size: 'tall', art: { src: '/images/cutouts/cutout-robot-v2.webp', alt: 'Version 2 of Team 750W’s Push Back robot' } },
   { slug: 'ndvi-payload', size: 'side' },
   { slug: 'rocketry-airbrakes', size: 'side' },
   { slug: 'roboroute', size: 'wide' },
@@ -95,8 +95,9 @@ const must = (slug: string): Project => {
   return p;
 };
 
-const panel = ({ slug, size }: (typeof FEATURED)[number]): string => {
-  const p = must(slug);
+const panel = ({ slug, size, art }: (typeof FEATURED)[number]): string => {
+  const project = must(slug);
+  const p = art ? { ...project, cutout: { ...project.cutout, ...art } } : project;
   const href = projectPageUrl(p);
   const sizes = size === 'wide' ? '(min-width: 900px) 760px, 92vw' : size === 'tall' ? '(min-width: 900px) 640px, 92vw' : '(min-width: 900px) 460px, 92vw';
   return `<article class="panel panel--${size} panel--${slug} field-${p.field ?? 'mist'}">

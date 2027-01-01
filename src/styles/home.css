@@ -320,6 +320,16 @@
   translate: -50% 0;
 }
 
+/* V2 is a narrower shape than most of the robots, so it stands taller to fill the same area. */
+.panel--push-back-robot {
+  min-height: 52rem;
+}
+
+.panel--push-back-robot .cutout {
+  bottom: 0;
+  height: min(104%, 55.5vw);
+}
+
 .panel--tall:hover .cutout {
   transform: scale(1.02);
 }
@@ -507,6 +517,20 @@
   transform: translateX(-4%);
 }
 
+@media (min-width: 1381px) {
+  .panel--ndvi-payload .cutout {
+    height: 93%;
+  }
+}
+
+/* Small laptops: the payload card grows taller, so its picture is held back from the text. */
+@media (min-width: 1001px) and (max-width: 1380px) {
+  .panel--ndvi-payload .cutout {
+    left: 70%;
+    height: 82%;
+  }
+}
+
 @media (max-width: 1000px) {
   .panel--tall,
   .panel--side,
@@ -516,6 +540,14 @@
 
   .panel--tall {
     min-height: clamp(36rem, 100vw, 48rem);
+  }
+
+  .panel--push-back-robot {
+    min-height: clamp(47rem, 104vw, 51rem);
+  }
+
+  .panel--push-back-robot .cutout {
+    height: 98%;
   }
 }
 
@@ -530,6 +562,19 @@
     inset: auto;
     order: 2;
     height: 84vw;
+  }
+
+  .panel--push-back-robot {
+    min-height: 0;
+  }
+
+  .panel--push-back-robot .panel-art {
+    height: 93vw;
+  }
+
+  .panel--push-back-robot .cutout {
+    bottom: 1%;
+    height: 97.5%;
   }
 
   .panel--tall .art {
@@ -588,6 +633,12 @@
 
   .panel--half .cutout {
     height: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .panel--ndvi-payload .cutout {
+    left: 92%;
   }
 }
 
