@@ -241,7 +241,7 @@ export const renderHome = (): string => {
           ${c.items
             .map(
               (s) =>
-                `<li class="skill${s.wide ? ' skill--wide' : ''}"><img src="${esc(mediaUrl(s.icon, 160))}"${s.scale ? ` style="--size:${s.scale}"` : ''} alt="" width="${s.wide ? 60 : 40}" height="40" loading="lazy" decoding="async"><span>${esc(s.name)}</span></li>`,
+                `<li class="skill${s.wide ? ' skill--wide' : ''}"><img src="${esc(mediaUrl(s.icon, 160))}"${s.scale ? ` style="--size:${s.scale}"` : ''} alt="" width="${s.wide ? 60 : 40}" height="40" loading="lazy" decoding="async"><span>${s.full ? `<abbr title="${esc(s.full)}">${esc(s.name)}</abbr>` : esc(s.name)}</span></li>`,
             )
             .join('\n          ')}
         </ul>

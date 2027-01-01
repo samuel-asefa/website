@@ -6,6 +6,8 @@ export interface Skill {
   wide?: boolean;
   /** Evens out how large the logo looks, since some are short and wide or have empty space around them. */
   scale?: number;
+  /** What a short name stands for. */
+  full?: string;
 }
 
 export const skills: { title: string; items: Skill[] }[] = [
@@ -31,10 +33,14 @@ export const skills: { title: string; items: Skill[] }[] = [
       { name: 'React', icon: '/images/skills/react.png', scale: 1.08 },
       { name: 'Node.js', icon: '/images/skills/node.png', scale: 1.02 },
       { name: 'Tailwind', icon: '/images/skills/tailwind.png', scale: 1.18 },
+      { name: 'Three.js', icon: '/images/skills/threejs.svg', scale: 1.04 },
+      { name: 'Astro', icon: '/images/skills/astro.svg', scale: 1.02 },
       { name: 'Flask', icon: '/images/skills/flask.png', scale: 1.06 },
+      { name: 'PyTorch', icon: '/images/skills/pytorch.svg', scale: 1.04 },
       { name: 'Pandas', icon: '/images/skills/pandas.png', scale: 1.1 },
       { name: 'Flutter', icon: '/images/skills/flutter.png' },
       { name: 'Unity', icon: '/images/skills/unity.png' },
+      { name: 'PROS', icon: '/images/skills/pros.svg', scale: 1.06 },
     ],
   },
   {
@@ -47,8 +53,12 @@ export const skills: { title: string; items: Skill[] }[] = [
       { name: 'Fusion 360', icon: '/images/skills/fusion.png', scale: 0.94 },
       { name: 'Inventor', icon: '/images/skills/inventor.png', scale: 0.94 },
       { name: 'Onshape', icon: '/images/skills/onshape.png' },
+      { name: 'KiCad', icon: '/images/skills/kicad.svg', scale: 0.94 },
+      { name: 'OpenRocket', icon: '/images/skills/openrocket.svg', scale: 1.08 },
       { name: 'Blender', icon: '/images/skills/blender.png', scale: 1.1 },
       { name: 'COMSOL', icon: '/images/skills/comsol.png', scale: 1.18 },
+      { name: 'FEA', icon: '/images/skills/fea.svg', scale: 1.06, full: 'Finite Element Analysis' },
+      { name: 'CFD', icon: '/images/skills/cfd.svg', scale: 1.14, full: 'Computational Fluid Dynamics' },
       { name: '3D Printing', icon: '/images/skills/3d-printing.svg', scale: 1.08 },
     ],
   },

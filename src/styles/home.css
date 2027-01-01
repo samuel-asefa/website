@@ -946,6 +946,10 @@
   width: 4.5rem;
 }
 
+.skill abbr {
+  text-decoration: none;
+}
+
 .skill:hover img {
   transform: translateY(-5px) scale(1.12);
 }
