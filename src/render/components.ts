@@ -116,7 +116,7 @@ export const statusLabel = (p: Project): string => {
         ? 'Accepted talk · computational study'
         : pub.status === 'peer-reviewed'
           ? 'Peer reviewed'
-          : 'Conference talk';
+          : 'Conference talk · computational study';
   return `<span class="status-label">${esc(text)}</span>`;
 };
 

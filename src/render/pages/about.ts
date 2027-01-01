@@ -56,7 +56,7 @@ const PARTS: { art: string; field: string; cls: string; lead: string; html: stri
     field: 'ink',
     cls: 'thermal',
     lead: 'As for research,',
-    html: `I work on computational studies with mentors from Cornell, Georgia Tech, and UT Austin. I’m first author of a preprint on <a href="/projects/adaptive-sensor-fusion.html">adaptive sensor fusion for low-cost robots</a> and a co-author of one on <a href="/projects/hybrid-flow-reconstruction.html">flow-field prediction</a>, and my study on <a href="/projects/cookstove-thermoelectric-regeneration.html">thermoelectric filter regeneration</a> was accepted as a lightning talk at MIT URTC.`,
+    html: `I work on computational studies with mentors from Cornell, Georgia Tech, and UT Austin. I’m first author of a preprint on <a href="/projects/adaptive-sensor-fusion.html">adaptive sensor fusion for low-cost robots</a> and a co-author of one on <a href="/projects/hybrid-flow-reconstruction.html">flow-field prediction</a>, and I presented my study on <a href="/projects/cookstove-thermoelectric-regeneration.html">thermoelectric filter regeneration</a> in a lightning talk at MIT URTC.`,
   },
   {
     art: '',

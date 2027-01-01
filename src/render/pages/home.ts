@@ -92,10 +92,10 @@ const HIGHLIGHTS: { title: string; text: string; award?: string; href?: string }
   { title: 'International Computer Science Competition Final Round', text: 'I moved on from the pre-final to the last of three rounds', award: 'International Computer Science Competition, final round qualifier' },
   { title: 'American Rocketry Challenge National Finalist', text: 'We qualified in the top 100 of 1,001 entries and placed 50th at the finals', award: 'American Rocketry Challenge 2025, national finalist' },
   { title: 'National Merit Commended', text: 'My PSAT score was in the top 3.8% of about 1.3 million students', award: 'National Merit Commended Student' },
-  { title: 'MIT URTC Lightning Talk (accepted)', text: 'They accepted our study on cookstove pollution filters', award: 'MIT URTC lightning talk (accepted)' },
+  { title: 'MIT URTC Lightning Talk', text: 'I presented our study on cookstove pollution filters', award: 'MIT URTC lightning talk' },
   { title: 'VEX Excellence & Amaze Awards', text: 'I’ve won these with Team 750W, and we’ve also qualified for states three times', award: 'VEX Robotics awards' },
   { title: 'NJ Math League 11th Place', text: 'Our team was in the top 9% of the state and 2nd in Middlesex County', award: 'New Jersey Mathematics League, 11th place statewide' },
-  { title: 'LaunchSB 1st Place', text: 'We won with DexArm, our prosthetic arm, out of more than 40 teams', award: 'LaunchSB, 1st place' },
+  { title: 'LaunchSB 1st Place', text: 'We won with DexArm, our prosthetic arm, out of 39 teams', award: 'LaunchSB, 1st place' },
   { title: '3 Research Preprints', text: 'I’ve worked on papers about sensor fusion, flow prediction, and cookstove filters', href: '/projects.html?category=research' },
 ];
 

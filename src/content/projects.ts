@@ -564,7 +564,7 @@ export const projects: Project[] = [
     start: '2025-10',
     status: 'In development',
     summary:
-      'DexArm is a low-cost, modular prosthetic arm that’s meant to give people back everyday functions like gripping, lifting, and releasing objects. I helped build it as VividSense’s Head of Engineering, and in April 2026 it won first place at LaunchSB out of more than 40 teams.',
+      'DexArm is a low-cost, modular prosthetic arm that’s meant to give people back everyday functions like gripping, lifting, and releasing objects. I helped build it as VividSense’s Head of Engineering, and in April 2026 it won first place at LaunchSB out of 39 teams.',
     role: 'Head of Engineering, VividSense',
     team: 'VividSense',
     cover: photo(
@@ -580,7 +580,7 @@ export const projects: Project[] = [
       ),
     ],
     recognition: [
-      { title: 'LaunchSB, 1st place', scope: 'team', detail: 'Out of 40+ teams', date: 'Apr 2026' },
+      { title: 'LaunchSB, 1st place', scope: 'team', detail: 'Out of 39 teams', date: 'Apr 2026' },
     ],
     technologies: ['C++', 'Arduino', 'Servo control'],
     links: [
@@ -600,7 +600,7 @@ export const projects: Project[] = [
     dates: '2024–25',
     start: '2024-12',
     summary:
-      'SurroundScanner is a pair of glasses with ultrasonic sensors that detect nearby obstacles and alert the wearer through audio, so people with visual impairments have a low-cost way to navigate. I helped build it at VividSense, and it placed second at LaunchSB in April 2025 out of more than 40 teams.',
+      'SurroundScanner is a pair of glasses with ultrasonic sensors that detect nearby obstacles and alert the wearer through audio, so people with visual impairments have a low-cost way to navigate. I helped build it at VividSense, and it placed second at LaunchSB in April 2025 out of 42 teams.',
     role: 'Head of Engineering, VividSense',
     team: 'VividSense',
     cover: photo(
@@ -613,7 +613,7 @@ export const projects: Project[] = [
       },
     ),
     recognition: [
-      { title: 'LaunchSB, 2nd place', scope: 'team', detail: 'Out of 40+ teams', date: 'Apr 2025' },
+      { title: 'LaunchSB, 2nd place', scope: 'team', detail: 'Out of 42 teams', date: 'Apr 2025' },
     ],
     technologies: ['C++', 'Arduino', 'Ultrasonic sensing', '3D printing'],
     links: [
@@ -1464,7 +1464,7 @@ export const projects: Project[] = [
     depth: 'case-study',
     dates: 'Oct 2024 – present',
     start: '2024-10',
-    status: 'Accepted as an MIT URTC lightning talk in 2026',
+    status: 'Presented as a lightning talk at MIT URTC in 2026',
     summary:
       'The exhaust from biomass cookstoves carries formaldehyde and acetaldehyde. Aminosilica sorbents can capture both, but the filter only stays useful if you can regenerate the sorbent with heat, which is hard to supply in the places where these stoves are used. Rishabh Jitender and I modeled whether a thermoelectric generator (TEG) running off the stove’s own exhaust could provide that heat. Across 1,500 simulated cases, the filter captured close to 100% of the aldehydes, but none of the cases fully regenerated the bed.',
     role: 'Lead Author (2026 study); Sole Author (2025 preprint)',
@@ -1497,13 +1497,13 @@ export const projects: Project[] = [
       { value: '0 of 1,500', label: 'cases fully regenerated the bed', condition: 'so heat ended up being the limit' },
     ],
     recognition: [
-      { title: 'MIT URTC lightning talk, accepted', scope: 'team', detail: 'MIT Undergraduate Research Technology Conference', date: 'Sep 2026' },
+      { title: 'MIT URTC lightning talk', scope: 'team', detail: 'MIT Undergraduate Research Technology Conference', date: 'Oct 2026' },
     ],
     publications: [
       {
         title: 'Thermoelectric-Assisted Regeneration of Aminosilica Sorbents for Cookstove Aldehyde Capture',
-        status: 'conference-talk-accepted',
-        statusNote: 'Accepted as a lightning talk, with the slides published on Zenodo.',
+        status: 'conference-talk',
+        statusNote: 'Presented as a lightning talk, with the slides published on Zenodo.',
         venue: 'MIT Undergraduate Research Technology Conference (URTC)',
         date: '2026',
         authors: ['Samuel Asefa', 'Rishabh Jitender'],
@@ -1565,7 +1565,7 @@ export const projects: Project[] = [
               {
                 label: 'BeniFlow',
                 date: 'Apr 2024',
-                html: 'My first try at this problem was a device that redirects incomplete-combustion cooking pollutants away from households, and it placed 3rd out of 30+ teams at LaunchSB.',
+                html: 'My first try at this problem was a device that redirects incomplete-combustion cooking pollutants away from households, and it placed 3rd out of 30 teams at LaunchSB.',
               },
               {
                 label: 'First model',

@@ -100,10 +100,10 @@ export const teaching: Teaching[] = [
   {
     emoji: '✍️',
     move: 'write',
-    num: '10K+',
+    num: '12K+',
     unit: 'views',
     title: 'Robotics Writing',
     href: 'https://medium.com/@samuel-asefa',
-    text: 'I’ve written 20+ articles on Medium about robotics, control systems, and AI, which adds up to more than 25,000 words, and people have read them more than 2,200 times.',
+    text: 'I’ve written 30+ articles on Medium about robotics, control systems, and AI, which adds up to more than 27,500 words, and people have read them more than 2,850 times.',
   },
 ];

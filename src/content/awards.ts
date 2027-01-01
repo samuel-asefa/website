@@ -50,14 +50,14 @@ export const awards: Award[] = [
     ],
   },
   {
-    title: 'MIT URTC lightning talk (accepted)',
+    title: 'MIT URTC lightning talk',
     level: 'international',
     topic: 'research',
     issuer: 'MIT Undergraduate Research Technology Conference',
-    date: 'Sep 2026',
+    date: 'Oct 2026',
     scope: 'team',
     description: [
-      'Our study on using thermoelectric generators to help regenerate cookstove pollution filters was accepted for a lightning talk at the conference.',
+      'I gave a lightning talk at MIT about our study on using thermoelectric generators to help regenerate cookstove pollution filters.',
     ],
     project: 'cookstove-thermoelectric-regeneration',
   },
@@ -152,7 +152,7 @@ export const awards: Award[] = [
     issuer: 'SBHS XSTEM',
     date: 'Apr 2026',
     scope: 'team',
-    description: ['We won with VividSense’s DexArm, a low-cost prosthetic arm, out of <strong>more than 40 teams</strong>.'],
+    description: ['We won with VividSense’s DexArm, a low-cost prosthetic arm, out of <strong>39 teams</strong>.'],
     project: 'dexarm',
   },
   {
@@ -253,7 +253,7 @@ export const awards: Award[] = [
     issuer: 'SBHS XSTEM',
     date: 'Apr 2025',
     scope: 'team',
-    description: ['We placed second out of <strong>more than 40 teams</strong> with VividSense’s SurroundScanner, a pair of glasses that helps people with visual impairments navigate.'],
+    description: ['We placed second out of <strong>42 teams</strong> with VividSense’s SurroundScanner, a pair of glasses that helps people with visual impairments navigate.'],
     project: 'surroundscanner',
   },
   {
@@ -279,7 +279,7 @@ export const awards: Award[] = [
     date: 'Apr 2024',
     scope: 'team',
     description: [
-      'We placed third out of <strong>more than 30 teams</strong> with BeniFlow, a device that redirects cooking pollutants from incomplete combustion away from households.',
+      'We placed third out of <strong>30 teams</strong> with BeniFlow, a device that redirects cooking pollutants from incomplete combustion away from households.',
     ],
     project: 'cookstove-thermoelectric-regeneration',
   },

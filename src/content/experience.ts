@@ -18,7 +18,7 @@ export const experience: ExperienceItem[] = [
     points: [
       'I lead the build, CAD, and testing for our competition robot, which went through more than 10 major design iterations last season.',
       'I teach workshops for 26 builders across our 6 teams, using 130+ slides and 10 interactive CAD projects.',
-      'I also made a 7-part <a href="https://www.youtube.com/@samuel-asefa">CAD series on YouTube</a>, which has gotten 12,500+ impressions, 1,450+ views, and 38 hours of watch time.',
+      'I also made a 7-part <a href="https://www.youtube.com/@samuel-asefa">CAD series on YouTube</a>, which has gotten 14,100+ impressions, 1,800+ views, and 43 hours of watch time.',
       'We went 25–10 in qualification matches during my 11th grade season (a 71.4% win rate), and since 10th grade we’ve won the Excellence Award out of 36 teams and two Amaze Awards out of 56 and 65 teams.',
     ],
     href: 'https://sbrobotics.vercel.app/',
@@ -78,7 +78,7 @@ export const experience: ExperienceItem[] = [
       { title: 'Captain of Build Events', years: '2025–27' },
     ],
     points: [
-      'I lead more than 5 build events and manage over $1,000 worth of materials and devices.',
+      'I lead 6+ build events and manage over $1,000 worth of materials and devices.',
       'I helped the team go from winning 7 engineering medals in a year to winning 11 (+57%).',
     ],
     href: 'https://sbscioly.github.io/',
@@ -125,8 +125,8 @@ export const experience: ExperienceItem[] = [
     kind: 'leadership',
     commitment: '2–3 hours a week, 52 weeks a year',
     points: [
-      'I’ve published 20+ articles about robotics, control systems, and AI, which adds up to more than 25,000 words.',
-      'Together they’ve gotten 10,000+ views, 2,200+ reads, and 400+ reactions.',
+      'I’ve published 30+ articles about robotics, control systems, and AI, which adds up to more than 27,500 words.',
+      'Together they’ve gotten 12,000+ views, 2,850+ reads, and 675+ reactions.',
     ],
     href: 'https://medium.com/@samuel-asefa',
   },
