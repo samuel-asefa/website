@@ -407,6 +407,38 @@
   border-radius: 8px;
 }
 
+/* The whole field, so you can follow the route from start to finish. */
+.panel--roboroute .cutout {
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s var(--ease);
+}
+
+.panel--roboroute:hover .cutout {
+  transform: scale(1.03);
+}
+
+@media (min-width: 641px) {
+  .panel--roboroute .art {
+    inset: 0 0 0 auto;
+    width: 54%;
+  }
+
+  .panel--roboroute .cutout {
+    position: absolute;
+    inset: 4% 3% 2% 0;
+    width: 97%;
+    height: 94%;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 640px) {
+  .panel--roboroute .cutout {
+    max-width: 92%;
+  }
+}
+
 /* The other way around from the panel above it, with the whole top of the page showing. */
 @media (min-width: 641px) {
   .panel--sciolytics {
@@ -627,11 +659,20 @@
   object-fit: contain;
 }
 
-.study .cutout {
+.study .cutout,
+.study .media {
   transition: transform 0.7s var(--ease);
 }
 
-.study:not(.study--lead):hover .cutout {
+.study:not(.study--lead) .media {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.study:not(.study--lead):hover .cutout,
+.study:not(.study--lead):hover .media {
   transform: scale(1.035);
 }
 

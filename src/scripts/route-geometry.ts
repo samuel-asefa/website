@@ -2,7 +2,7 @@
  * Geometry for the RoboRoute sketch. Pure functions shared by the build-time
  * render (static SVG) and the browser (interactive version).
  *
- * Coordinates follow RoboRoute: inches on a 144 in square field, origin at
+ * Coordinates work like RoboRoute’s: inches on a 144 in square field, origin at
  * the center, +y toward the far wall. Headings are degrees clockwise from +y.
  */
 export interface Pt {
@@ -69,7 +69,7 @@ export const plan = (pts: Pt[]): Plan => {
 const f2 = (n: number) => n.toFixed(2);
 const f1 = (n: number) => n.toFixed(1);
 
-/** The same command format RoboRoute exports for LemLib. */
+/** LemLib commands: a setPose for the start, then a moveToPose for each waypoint. */
 export const codeLines = (pts: Pt[], p: Plan = plan(pts)): string[] => {
   if (!pts.length) return [];
   const lines = [`chassis.setPose(${f2(pts[0].x)}, ${f2(pts[0].y)}, ${f1(p.headings[0])});`];

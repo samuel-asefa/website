@@ -627,29 +627,39 @@ export const projects: Project[] = [
   {
     slug: 'roboroute',
     title: 'RoboRoute',
-    line: 'I made this web app for planning a VEX robot’s autonomous route, where you click points on a to-scale field and it writes the LemLib code for you.',
+    line: 'I made this web app for planning a VEX robot’s autonomous route. You lay it out on a 3D field, watch a simulation of your robot drive it, and copy the code into your program.',
     category: 'software',
     field: 'green',
+    cutout: {
+      src: '/images/cutouts/cutout-roboroute-field.webp',
+      alt: 'RoboRoute’s 3D model of the Override field, with a green route curving around the center goal and Team 750W’s robot driving along it.',
+      scale: 0.86,
+      floats: true,
+    },
     tags: ['Robotics', 'Web app'],
     depth: 'case-study',
-    dates: 'Dec 2024 – May 2026',
+    dates: 'Dec 2024 – present',
     start: '2024-12',
-    status: 'Live, version 3.0',
+    status: 'Live, version 4.1',
     summary:
-      'When a VEX team plans its autonomous routine, it has to turn a strategy into coordinates and headings on the field, and then turn those into code. I made RoboRoute so you can do all of that in the browser by placing waypoints on a to-scale field, setting the robot’s heading at each one, and copying the <a href="https://github.com/LemLib/LemLib">LemLib</a> motion commands into your program.',
+      'A VEX match starts with 15 seconds where the robot has to drive itself, so every team has to turn its strategy into exact positions and headings on the field, and then turn those into code. I made RoboRoute so you can do all of that in the browser. You build the route step by step on a 3D model of the field, a simulation of your own robot drives it, and once you like it you copy the code for <a href="https://github.com/LemLib/LemLib">LemLib</a>, <a href="https://github.com/EZ-Robotics/EZ-Template">EZ-Template</a>, or <a href="https://github.com/JacksonAreaRobotics/JAR-Template">JAR-Template</a>. It’s free to use, and you don’t need an account.',
     role: 'Designer and Developer',
     team: 'Solo',
     cover: screenshot(
-      '/images/projects/roboroute/roboroute-editor.png',
-      'RoboRoute’s editor with the Override match field open: seven numbered waypoints joined by a green path across a top-down VEX field, beside panels with the LemLib code it wrote and the list of waypoints.',
+      '/images/projects/roboroute/roboroute-v4-planner.png',
+      'RoboRoute’s planner with a 3D Override field in the middle, the list of route steps on the left, the route’s time, distance, top speed, and points on the right, and a timeline of the robot’s speed along the bottom.',
       {
-        caption: 'Version 3.0 with the Override match field open. The code on the right updates as you place each waypoint.',
+        caption: 'Version 4.1 with an example Override route open, which takes 12.6 of the 15 seconds and scores 45 points in the simulation.',
+        narrow: {
+          src: '/images/projects/roboroute/roboroute-v4-phone.png',
+          alt: 'RoboRoute on a phone, with the 3D Override field and timeline above the list of route steps.',
+        },
       },
     ),
     facts: [
-      { value: '8', label: 'field presets', condition: 'match and skills layouts for four VEX seasons' },
-      { value: '144 in', label: 'square field, drawn to scale', condition: 'with coordinates from −72 to 72 in and the origin at the center' },
-      { value: 'v3.0', label: 'current version', condition: 'live on GitHub Pages' },
+      { value: '8', label: 'field layouts', condition: 'match and skills for four VEX seasons' },
+      { value: '5 ms', label: 'simulation step', condition: 'using your robot’s motors, gearing, weight, and tire grip' },
+      { value: '3', label: 'libraries it writes code for', condition: 'LemLib, EZ-Template, and JAR-Template' },
     ],
     sections: {
       design: {
@@ -657,32 +667,88 @@ export const projects: Project[] = [
         blocks: [
           {
             type: 'text',
-            html: 'The field is modeled in inches, 144 on each side, with the origin at its center. Whenever you click, RoboRoute converts that spot on the canvas from pixels to inches, so the coordinates you export are real field coordinates. The canvas is 800 px across for 144 in, which works out to about 5.56 px per inch, and the y-axis is flipped.',
+            html: 'RoboRoute uses the same coordinates as LemLib, which are in inches from the center of the field with headings measured clockwise from the +y direction, so the numbers on the screen are the same ones that end up in your code. It has the match and skills layouts for Override, Push Back, High Stakes, and Over Under with all of the starting game pieces in place, and you can also start with an empty field or upload your own picture.',
           },
           {
             type: 'text',
-            html: 'Each waypoint stores <code>x</code>, <code>y</code>, and a heading measured clockwise from the field’s +y direction, which you can change with the scroll wheel or type in yourself. When you export, you get one <code>chassis.setPose()</code> for the starting point and then a <code>chassis.moveToPose(x, y, θ, timeout)</code> for each waypoint.',
+            html: 'A route is a list of steps. The robot can drive straight to a point, drive to a pose, follow a Bézier curve, turn, swing, face a point, or wait, and it can run a mechanism like the intake while it’s still moving. When you’re done, you can mirror the route or move it to the other alliance instead of building it again.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+              '/images/projects/roboroute/roboroute-v4-code.png',
+              'RoboRoute with its code panel open, showing tabs for LemLib, EZ-Template, and JAR-Template and the LemLib function for the example route beside the 3D field.',
+              {
+                caption: 'The code panel with the LemLib version of the example route. It writes the drive commands and the code for each mechanism, and the notes on your steps become comments.',
+              },
+            ),
           },
           {
             type: 'list',
             items: [
-              'There are field presets for four games (Over Under, High Stakes, Push Back, and Override), each with match and skills layouts, and you can also start with an empty field or upload your own image.',
-              'You can add a point in the middle of a path and it takes the average of its neighbors’ headings, even when they wrap around 360°. You can also delete, trim, undo, and redo.',
-              'Routes save and load as JSON files, and there’s a sketch layer for drawing your strategy on the field.',
+              'You can load the odometry log from a real run, and RoboRoute draws where the robot actually went over the plan so you can see where it drifted, when, and by how much.',
+              'If your alliance partner has a route too, you can play both of them at once and it warns you if the two robots would collide.',
+              'A share link holds the whole route, so your teammates can open their own copy of it, and there’s a page you can print for your engineering notebook.',
+              'You can draw arrows, boxes, and labels on the field to explain a strategy, and type exact numbers for where they go.',
+              'After your first visit it opens without internet, which helps at competitions, and it also works on phones and tablets and has a dark mode.',
             ],
           },
         ],
       },
       process: {
-        title: 'What changed in version 3.0',
+        title: 'Simulating the robot',
         blocks: [
           {
             type: 'text',
-            html: 'Earlier versions let you choose between straight and Bézier paths, but version 3.0 only draws straight segments. Each line it exports is a <code>moveToPose</code> target, and LemLib’s controller already decides the curve the robot drives, so the planner only has to get the positions and headings right.',
+            html: 'Version 3 could draw a path, but it couldn’t tell you whether your robot would actually follow it. Now you enter your robot’s size, weight, motors, gearing, wheels, and PID gains, and it works out the motion every 5 ms using the torque a V5 motor can really give and how much the tires can grip. The steering comes from LemLib’s own motion algorithms running every 10 ms, so tuning matters on the screen like it does on the field. For example, if you take the D term out of the default turning gains, a 90° turn goes about 20° too far before it settles.',
           },
           {
             type: 'text',
-            html: 'I also redesigned the editor. The LemLib code now updates next to the field as you place each waypoint, you can pan and zoom around the field, and the sketchpad lets you move, resize, and recolor what you’ve drawn. The new fields for Override are in there too.',
+            html: 'It also checks every route for a wall or goal in the way, crossing the autonomous line, an illegal starting position, going over the time limit, and steps that time out or stop in the wrong place. For Override, it counts your points and keeps track of the three tasks for the autonomous win point.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+              '/images/projects/roboroute/roboroute-v4-checks.png',
+              'RoboRoute’s checks panel listing 45 points, a finished autonomous win point, and a red warning that the robot hits the left neutral goal, with that part of the path drawn in red on the 3D field.',
+              {
+                caption: 'This is the same route with one point moved over by 6 inches. RoboRoute found that the robot would now hit the left neutral goal at 9.0 seconds, and it drew that part of the path in red.',
+              },
+            ),
+          },
+        ],
+      },
+      evidence: {
+        title: 'How it got to version 4',
+        blocks: [
+          {
+            type: 'text',
+            html: 'The first version, from December 2024, was a small simulator where you typed in commands and watched the robot drive. For version 2.0 in May 2025, I made it so you could click a path onto the field, set the headings, and get LemLib code from it.',
+          },
+          {
+            type: 'text',
+            html: 'I redesigned the editor for version 3.0 in May 2026. The code updated next to the field as you placed each waypoint, you could pan and zoom around the field, and there was a sketchpad for drawing out a strategy. It also added the fields for Override.',
+          },
+          {
+            type: 'figures',
+            media: [
+              screenshot(
+                '/images/projects/roboroute/roboroute.png',
+                'Version 2 of RoboRoute, with a row of plain buttons above a flat High Stakes skills field and numbered points joined by thin green lines.',
+                { caption: 'Version 2.0, with a route for High Stakes skills.' },
+              ),
+              screenshot(
+                '/images/projects/roboroute/roboroute-editor.png',
+                'Version 3 of RoboRoute, with seven waypoints on a top-down Override field beside panels with the LemLib code and the list of waypoints.',
+                { caption: 'Version 3.0, with the Override match field.' },
+              ),
+            ],
+          },
+          {
+            type: 'text',
+            html: 'In December 2026, two years after the first version, I rebuilt all of it for version 4. That’s when it got the 3D field, the simulation, the route checks, and code for EZ-Template and JAR-Template, along with a <a href="https://roboroute.vercel.app/guide/">guide to planning an autonomous route</a> and pages with the coordinates for each season’s field. Files from version 3 still open in it, and links to the old site take you to the new one.',
           },
         ],
       },
@@ -692,16 +758,17 @@ export const projects: Project[] = [
           {
             type: 'list',
             items: [
-              'RoboRoute plans the path but doesn’t simulate the drivetrain, so you have to set the timeout on each move yourself (it starts at 1000 ms).',
-              'The code it writes is for LemLib’s chassis API, so a team that uses another motion library would have to translate the commands.',
+              'The simulation doesn’t know about things like a worn wheel, a low battery, or another robot pushing yours, so you still have to test every route on a real field.',
+              'It drives with LemLib’s algorithms, and EZ-Template and JAR-Template settle a little differently at the end of a move.',
+              'It only counts points for Override. Push Back, High Stakes, and Over Under get the time, wall, and collision checks.',
             ],
           },
         ],
       },
     },
-    technologies: ['JavaScript', 'HTML Canvas', 'CSS', 'LemLib'],
+    technologies: ['JavaScript', 'Three.js', 'HTML', 'CSS', 'LemLib', 'EZ-Template', 'JAR-Template'],
     links: [
-      { label: 'Open RoboRoute', href: 'https://samuel-asefa.github.io/RoboRoute/src/', kind: 'demo' },
+      { label: 'Open RoboRoute', href: 'https://roboroute.vercel.app/', kind: 'demo' },
       { label: 'Source', href: 'https://github.com/samuel-asefa/RoboRoute', kind: 'code' },
     ],
     related: ['push-back-robot'],
@@ -1066,46 +1133,40 @@ export const projects: Project[] = [
   {
     slug: 'adaptive-sensor-fusion',
     title: 'Adaptive Sensor Fusion for Autonomous Robots',
-    line: 'This pairs a Kalman filter with a small neural network that learns which sensors to trust, and in simulation it cut a robot’s position error by 66.2% compared with a standard EKF when its sensors were severely degraded.',
+    line: 'I trained a small neural network to decide how much a robot should trust each of its sensors. In the hardest simulated test, its position was off by 4.6 cm on average, compared with 10.6 cm for a standard Kalman filter.',
     category: 'research',
     field: 'sky',
-    cutout: {
-      src: '/images/cutouts/cutout-robot-paths.webp',
-      alt: 'A small two-wheeled robot on a gridded floor at the end of a loop, with a black line for its real path, a blue line that follows it closely, and a red line that drifts away.',
-      scale: 0.86,
-      floats: true,
-    },
     tags: ['Robotics', 'Machine learning', 'Simulation'],
     depth: 'case-study',
     dates: 'May 2026 – present',
     start: '2026-05',
-    status: 'Preprint (working paper)',
+    status: 'Preprint and live 3D demo',
     summary:
-      'Low-cost robots figure out where they are using sensors that fail in pretty ordinary ways, like a wheel slipping or a camera losing its view. I paired an Extended Kalman Filter (EKF) with a small neural network that estimates how much to trust each sensor at every step. In 500 simulated Monte Carlo trials under severe sensor degradation, it reduced localization RMSE by 66.2% compared with a standard EKF.',
+      'Low-cost robots figure out where they are using sensors that fail in pretty ordinary ways, like a wheel slipping or a camera losing its view. I paired an Extended Kalman Filter (EKF) with a small neural network that decides how much to trust each sensor at every step, and I built a <a href="https://samuel-asefa.github.io/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots/">3D version that runs in your browser</a>, where you can break the sensors yourself and see how lost the robot gets. This version continues the original project from my résumé and college applications, and the <a href="#context">next section</a> explains what changed.',
     role: 'First Author (I wrote the simulation, training, and figure code)',
     team: 'With Rohan Kunala',
     mentor: MENTORS.arav,
     commitment: '2–4 hours a week',
     collaborators: ['Rohan Kunala', 'Arav Pyati'],
-    cover: figure(
-      '/images/projects/adaptive-sensor-fusion/fig_rmse_comparison.png',
-      'Bar chart titled Average Localization Error by Scenario. Localization RMSE in centimeters for dead reckoning, standard EKF, adaptive EKF, and ML adaptive fusion under normal, moderate, and severe conditions. The standard EKF bar rises to about 740 cm under severe conditions with a very large error bar; the others stay near 250 cm or below.',
+    cover: render(
+      '/images/projects/adaptive-sensor-fusion/sensor-fusion-robot.png',
+      'A small two-wheeled robot on a green gridded floor in the project’s 3D lab. An orange line follows the robot’s real path closely, a blue line drifts to one side and ends at a see-through blue robot, and a gray line leads to a see-through gray robot more than a meter away.',
       {
+        focus: '0% 50%',
         caption:
-          'Average localization error for four methods at three levels of sensor degradation. In the severe case, the standard EKF averaged 743.6 cm while our method averaged 251.7 cm.',
-        source: 'Figure from the preprint',
+          'The robot in the 3D lab after 20 seconds of slipping wheels and a drifting gyro. The blue robot is where a standard Kalman filter thinks it is, the gray one goes by the wheels and gyro alone, and the orange line is the new network, which is off by less than 1 cm here.',
       },
     ),
     facts: [
-      { value: '66.2%', label: 'lower RMSE than a standard EKF', condition: 'under severe degradation in simulation (743.6 → 251.7 cm)' },
-      { value: '500', label: 'Monte Carlo trials', condition: 'across three degradation levels' },
-      { value: '4', label: 'sensors it weighs', condition: 'the wheel encoder, IMU, ultrasonic sensor, and camera' },
+      { value: '57%', label: 'lower error than a standard Kalman filter', condition: 'in the hardest simulated test (10.6 → 4.6 cm)' },
+      { value: '3,500', label: 'simulated test runs', condition: '500 in each of seven tests, all kept out of training' },
+      { value: '4', label: 'sensors it weighs', condition: 'the wheel encoders, gyro, sonar, and camera' },
     ],
     publications: [
       {
         title: 'Adaptive Sensor Fusion Using Machine Learning for Robust Localization in Low-Cost Autonomous Robots',
         status: 'preprint',
-        statusNote: 'Working paper, version 1.',
+        statusNote: 'Working paper, version 1, which covers the original version of the project.',
         venue: 'Cambridge Open Engage',
         date: '31 Aug 2026',
         authors: ['Samuel Asefa', 'Rohan Kunala', 'Arav Pyati'],
@@ -1115,11 +1176,30 @@ export const projects: Project[] = [
     ],
     sections: {
       context: {
-        title: 'The problem',
+        title: 'How this continues the original project',
         blocks: [
           {
             type: 'text',
-            html: 'Wheel encoders slip, IMUs drift, ultrasonic sensors bounce off reflective surfaces, and cameras lose track in poor light or when something blocks the view. A standard EKF weights each sensor with fixed noise covariances, so when a sensor starts failing, the filter keeps trusting it as much as it did before.',
+            html: 'If you came here from my résumé or from the Additional Information section of my college application, the project described there is the original version of this one. I started it in May 2026 with Rohan Kunala and our mentor, Arav Pyati. I built a network that scored the encoder, IMU, ultrasonic, and camera readings inside an EKF, and compared it with dead reckoning, a fixed EKF, and an adaptive EKF. It reported 66.2% lower error than the fixed EKF under severe noise, and the preprint above is about that version.',
+          },
+          {
+            type: 'text',
+            html: 'In October I went back through all of the code and found mistakes in how the filters used the wheel, gyro, and sonar readings. They had made every filter look much worse than it really was, so the 66.2% and the other numbers from that version don’t hold up anymore. Once I fixed them and ran everything again, the fixed EKF was off by 10.3 cm in the severe test instead of 743.6 cm, and my original network did worse than it at 15.5 cm.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: figure(
+              '/images/projects/adaptive-sensor-fusion/sensor-fusion-corrected-original.png',
+              'Bar chart titled Average Localization Error by Scenario, in centimeters. Under normal, moderate, and severe conditions, dead reckoning is off by 14.6, 28.7, and 46.9, the standard EKF by 1.7, 3.9, and 10.3, the adaptive EKF by 1.8, 5.3, and 13.4, and the original network by 1.8, 5.1, and 15.5.',
+              {
+                caption: 'The original comparison after I fixed the code. “ML Adaptive Fusion” is my original network, and the standard EKF did better than it in all three tests.',
+              },
+            ),
+          },
+          {
+            type: 'text',
+            html: 'The current version picks up from there. It has the same four sensors and the same idea of letting a network decide how much to trust each one, but I changed how the network learns, and now it does beat the EKF. I also wrote up <a href="https://github.com/samuel-asefa/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots/blob/main/RESEARCH_CORRECTIONS.md">every mistake and how I fixed it</a>.',
           },
         ],
       },
@@ -1128,11 +1208,22 @@ export const projects: Project[] = [
         blocks: [
           {
             type: 'text',
-            html: 'A lightweight network (<code>ConfidenceNet</code> in the code) predicts a confidence for each of the four sensors, and those confidences scale the measurement covariances before every EKF update. When the network doesn’t trust a sensor, that sensor gets a larger covariance and moves the estimate less. I trained it on 100,000 samples from a robot simulator written in Python.',
+            html: 'The robot has wheel encoders, a gyro, a sonar sensor, and a camera, and all of them are a little wrong. The EKF mixes their readings into one position 20 times a second, but it has to know how much to trust each sensor, and a standard one uses fixed settings. When a wheel starts slipping or the lights go out, it keeps trusting that sensor as much as it did before.',
           },
           {
             type: 'text',
-            html: 'I compared it with dead reckoning, a conventional EKF, and an innovation-based adaptive EKF, which adjusts its covariances from the filter’s own residuals and doesn’t use a learned model.',
+            html: 'The network reads 12 numbers from the sensors and the filter at every step and changes those settings as the robot drives. My original network learned by scoring each reading on its own. The new one has the same layer sizes, but I trained it on whole drives by sending the position error back through all 250 steps of the filter in PyTorch, so it learns from what its choices do later on.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+              '/images/projects/adaptive-sensor-fusion/sensor-fusion-lab.png',
+              'The 3D lab, with switches for slipping wheels, gyro drift, bad echoes, and lights on the left, the robot driving a loop in a walled room in the middle, and each method’s error on the right.',
+              {
+                caption: 'The <a href="https://samuel-asefa.github.io/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots/lab/">3D lab</a>, where you can break each sensor and watch how far off every method gets. In this run the wheels are slipping and the gyro is drifting, and the standard Kalman filter is off by 16 cm while the new network is off by 0.6 cm.',
+              },
+            ),
           },
         ],
       },
@@ -1141,29 +1232,58 @@ export const projects: Project[] = [
         blocks: [
           {
             type: 'text',
-            html: 'The picture at the top of this page is one simulated run. The black line is the path the robot really took, the red line is where dead reckoning thought it was from the wheel encoder and gyro alone, and the blue line is our fusion of all four sensors.',
+            html: 'I tested every method on the same sensor readings in seven situations, with 500 runs each that I didn’t use for training or tuning. In the hardest one, the wheels slip, the gyro drifts, and then the camera goes blind. The new network was off by 4.6 cm on average there, compared with 10.6 cm for the standard Kalman filter and 16.1 cm for my original network, and it had the lowest error in six of the seven tests.',
           },
           {
-            type: 'figures',
-            media: [
-              figure('/images/projects/adaptive-sensor-fusion/fig_camera_failure_error.png', 'Line chart of position error in meters over 15 seconds for standard EKF, adaptive EKF, and proposed ML fusion, with a shaded camera-failure window from 5 to 12 seconds.', {
-                caption: 'One run where the camera fails from 5 to 12 s (shaded). The three filters stay close together during the failure, with our fusion slightly lowest at 12 s, and after the camera comes back the adaptive EKF recovers the furthest.',
-              }),
-              figure('/images/projects/adaptive-sensor-fusion/fig_wheel_slip_error.png', 'Line chart of position error in meters over 15 seconds for standard EKF and proposed ML fusion, with a shaded wheel-slip window from 5 to 10 seconds.', {
-                caption: 'One run with wheel slip from 5 to 10 s, where our fusion’s error stays slightly above the standard EKF’s the whole time.',
-              }),
-            ],
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+              '/images/projects/adaptive-sensor-fusion/sensor-fusion-results.png',
+              'Bar chart of average error in the hardest test. Wheels and gyro 48.1 cm, Kalman filter 10.6, self-adjusting filter 13.7, old network 16.1, filter with camera rule 12.0, tuned Kalman filter 5.9, and new network 4.6.',
+              {
+                caption: 'Average error for each method in the hardest test. The new network was closer than the standard Kalman filter in 98% of the runs.',
+              },
+            ),
           },
           {
-            type: 'figures',
-            media: [
-              figure('/images/projects/adaptive-sensor-fusion/fig_camera_failure_confidence.png', 'Line chart of predicted confidence from 0 to 1 for encoder, IMU, ultrasonic, and camera over 15 seconds, with the failure window shaded.', {
-                caption: 'How much the network trusts each sensor during the camera-failure run. Its confidence in the encoder stays near 1, its confidence in the IMU rises and falls inside the window, and its confidence in the camera is already near zero from about 2 s, before the failure begins.',
-              }),
-              figure('/images/projects/adaptive-sensor-fusion/fig_training_curves.png', 'Log-scale line chart of training and validation mean squared error over 30 epochs; both fall steeply then flatten.', {
-                caption: 'Training and validation loss over 30 epochs, measured as MSE on a log scale.',
-              }),
-            ],
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+              '/images/projects/adaptive-sensor-fusion/sensor-fusion-500-runs.png',
+              'Four robots on a dark floor, each surrounded by 500 colored dots. The gray dots for wheels and gyro are spread out the most, the blue and yellow ones are in long streaks, and the orange ones for the new network are packed tightly around the robot.',
+              {
+                caption: 'The hardest test run 500 times. Each dot is where one run thought the robot was, and the orange ones belong to the new network.',
+              },
+            ),
+          },
+          {
+            type: 'text',
+            html: 'Most of the difference comes from the gyro. Each gyro reading is only slightly wrong, so my original network kept using it, but over a whole drive those small errors turn the robot the wrong way. The new network learned to mostly ignore it. It also worked out how much worse the camera gets when it can see fewer markers, and I never gave it the formula for that.',
+          },
+          {
+            type: 'figure',
+            media: figure(
+              '/images/projects/adaptive-sensor-fusion/sensor-fusion-camera.png',
+              'Line chart of camera error against how many points the camera can see. The new network’s line stays close to the dotted line for the real formula, while the old network’s line is too low when few points are visible.',
+              {
+                caption: 'How much camera error each network expects, next to the simulator’s real formula. The new network stays within about a centimeter of it.',
+              },
+            ),
+          },
+          {
+            type: 'text',
+            html: 'I also let each method steer the robot around a loop for two minutes while the gyro drifted, so a bad guess would take it off course. The robot hit a wall in 183 of 200 drives with the standard Kalman filter and in 14 with the new network.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: figure(
+              '/images/projects/adaptive-sensor-fusion/sensor-fusion-steering.png',
+              'Six grids of 200 squares, with a filled square for each drive that hit a wall. Wheels and gyro 198, Kalman filter 183, self-adjusting filter 199, old network 197, tuned Kalman filter 102, and new network 14.',
+              {
+                caption: 'Each square is one drive with a drifting gyro, and the filled ones hit a wall.',
+              },
+            ),
           },
         ],
       },
@@ -1173,22 +1293,21 @@ export const projects: Project[] = [
           {
             type: 'list',
             items: [
-              'All of these results come from simulation, and we haven’t reported any tests on a physical robot.',
-              'The 66.2% improvement is over a conventional EKF under severe degradation, and we found no statistically significant difference between our method and the innovation-based adaptive EKF.',
-              'In some single runs, including the two above, the learned weighting isn’t the best filter the whole way through.',
+              'All of these results come from simulation, and I haven’t run this on a physical robot yet.',
+              'A good part of the improvement comes from better settings. Tuning four fixed numbers the same way, without a network, already gets the Kalman filter down to 5.9 cm in the hardest test.',
+              'When the camera is the only thing that fails, no method clearly wins.',
+              'None of the filters I compared estimate the gyro’s drift, which is the usual fix and would be harder to beat.',
+              'The network only knows this robot’s sensors, so I’d have to train it again for a robot with a better gyro.',
             ],
           },
         ],
       },
     },
-    technologies: ['Python', 'PyTorch', 'NumPy', 'Extended Kalman filter'],
+    technologies: ['Python', 'PyTorch', 'NumPy', 'Extended Kalman filter', 'JavaScript', 'Three.js'],
     links: [
-      { label: 'Preprint', href: 'https://doi.org/10.33774/coe-2026-n3z2n', kind: 'paper', note: 'working paper' },
-      {
-        label: 'Simulation and training code',
-        href: 'https://github.com/samuel-asefa/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots',
-        kind: 'code',
-      },
+      { label: 'Interactive 3D version', href: 'https://samuel-asefa.github.io/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots/', kind: 'demo' },
+      { label: 'Preprint on the original version', href: 'https://doi.org/10.33774/coe-2026-n3z2n', kind: 'paper', note: 'working paper' },
+      { label: 'Simulation and training code', href: 'https://github.com/samuel-asefa/Adaptive-Sensor-Fusion-Using-Machine-Learning-for-Robust-Localization-in-Low-Cost-Autonomous-Robots', kind: 'code' },
     ],
     related: ['push-back-robot', 'hybrid-flow-reconstruction'],
   },

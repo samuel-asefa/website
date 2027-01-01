@@ -66,7 +66,7 @@ export const img = (m: Media, o: ImgOptions): string => {
     [
       info ? `--ph:${info.color}` : '',
       cropped && ratio ? `aspect-ratio:${ratio}` : '',
-      cropped && m.focus ? `object-position:${m.focus}` : '',
+      (cropped || m.kind === 'render') && m.focus ? `object-position:${m.focus}` : '',
       m.narrow?.focus ? `--narrow-focus:${m.narrow.focus}` : '',
     ],
     ';',

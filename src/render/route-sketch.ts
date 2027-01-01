@@ -75,7 +75,7 @@ export const routeSketch = (): string => {
       <button type="button" class="button button--small" data-rs-remove>Remove last</button>
       <button type="button" class="button button--small button--quiet" data-rs-reset>Reset</button>
     </div>
-    <p class="rs-code-label">Same command format RoboRoute exports for LemLib</p>
+    <p class="rs-code-label">LemLib commands for this route</p>
     <pre class="rs-code"><code data-rs-code>${esc(codeLines(pts, p).join('\n'))}</code></pre>
     <p class="rs-status visually-hidden" role="status" aria-live="polite" data-rs-status></p>
   </div>

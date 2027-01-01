@@ -114,7 +114,7 @@ const study = (slug: string, sizes: string, cls = ''): string => {
   const p = must(slug);
   const href = projectPageUrl(p);
   return `<article class="study ${cls}">
-  <a class="study-art${cls ? '' : ` field-${p.field ?? 'mist'}`}" href="${href}" tabindex="-1" aria-hidden="true">${cutout(p.cutout?.src ?? '', '', { sizes })}</a>
+  <a class="study-art${cls ? '' : ` field-${p.field ?? 'mist'}`}" href="${href}" tabindex="-1" aria-hidden="true">${p.cutout ? cutout(p.cutout.src, '', { sizes }) : p.cover ? img({ ...p.cover, alt: '' }, { sizes, crop: false }) : ''}</a>
   <div class="study-text">
     <h3><a href="${href}">${esc(p.title)}</a></h3>
     <p>${esc(p.line)}</p>

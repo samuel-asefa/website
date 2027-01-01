@@ -71,7 +71,7 @@ const block = (b: Block, group: string): string => {
       return `<figure class="fig fig--diagram">${diagrams[b.id] ?? ''}<figcaption><span class="fig-label">Diagram</span> ${rich(b.caption)}</figcaption></figure>`;
     case 'demo':
       return `<div class="demo-card">
-  <p class="demo-note">This is a simplified version of RoboRoute that works out the distance, heading, and turn between waypoints on a 144-inch field and writes them in RoboRoute’s export format. The headings here follow each segment, and it doesn’t simulate a robot. <a href="https://samuel-asefa.github.io/RoboRoute/src/" target="_blank" rel="noopener">Open the full tool</a>.</p>
+  <p class="demo-note">This is a small version of RoboRoute that works out the distance, heading, and turn between waypoints on a 144-inch field and writes them as LemLib commands. The headings here follow each segment, and only the <a href="https://roboroute.vercel.app/" target="_blank" rel="noopener">full app</a> simulates the robot.</p>
   ${routeSketch()}
 </div>`;
   }
