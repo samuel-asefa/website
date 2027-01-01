@@ -78,7 +78,7 @@ ${pageHero({
       description:
         'Software, hardware, and research projects by Samuel Asefa, including RoboRoute, the NDVI mapping payload, and preprints on sensor fusion and flow prediction.',
       path: '/projects.html',
-      image: '/images/projects/roboroute/roboroute-v4-planner.png',
+      image: '/images/projects/roboroute/roboroute-v4-home.png',
       nav: 'projects',
       field: 'orange',
     },

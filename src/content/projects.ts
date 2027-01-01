@@ -630,12 +630,6 @@ export const projects: Project[] = [
     line: 'I made this web app for planning a VEX robot’s autonomous route. You lay it out on a 3D field, watch a simulation of your robot drive it, and copy the code into your program.',
     category: 'software',
     field: 'green',
-    cutout: {
-      src: '/images/cutouts/cutout-roboroute-field.webp',
-      alt: 'RoboRoute’s 3D model of the Override field, with a green route curving around the center goal and Team 750W’s robot driving along it.',
-      scale: 0.86,
-      floats: true,
-    },
     tags: ['Robotics', 'Web app'],
     depth: 'case-study',
     dates: 'Dec 2024 – present',
@@ -646,15 +640,9 @@ export const projects: Project[] = [
     role: 'Designer and Developer',
     team: 'Solo',
     cover: screenshot(
-      '/images/projects/roboroute/roboroute-v4-planner.png',
-      'RoboRoute’s planner with a 3D Override field in the middle, the list of route steps on the left, the route’s time, distance, top speed, and points on the right, and a timeline of the robot’s speed along the bottom.',
-      {
-        caption: 'Version 4.1 with an example Override route open, which takes 12.6 of the 15 seconds and scores 45 points in the simulation.',
-        narrow: {
-          src: '/images/projects/roboroute/roboroute-v4-phone.png',
-          alt: 'RoboRoute on a phone, with the 3D Override field and timeline above the list of route steps.',
-        },
-      },
+      '/images/projects/roboroute/roboroute-v4-home.png',
+      'The RoboRoute home page, with the headline “Plan your VEX auton in 3D” beside a 3D Override field where a robot is driving along a green route.',
+      { caption: 'The RoboRoute home page, where the robot drives an example route on this season’s field.' },
     ),
     facts: [
       { value: '8', label: 'field layouts', condition: 'match and skills for four VEX seasons' },
@@ -668,6 +656,21 @@ export const projects: Project[] = [
           {
             type: 'text',
             html: 'RoboRoute uses the same coordinates as LemLib, which are in inches from the center of the field with headings measured clockwise from the +y direction, so the numbers on the screen are the same ones that end up in your code. It has the match and skills layouts for Override, Push Back, High Stakes, and Over Under with all of the starting game pieces in place, and you can also start with an empty field or upload your own picture.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+              '/images/projects/roboroute/roboroute-v4-planner.png',
+              'RoboRoute’s planner with a 3D Override field in the middle, the list of route steps on the left, the route’s time, distance, top speed, and points on the right, and a timeline of the robot’s speed along the bottom.',
+              {
+                caption: 'Version 4.1 with an example Override route open, which takes 12.6 of the 15 seconds and scores 45 points in the simulation.',
+                narrow: {
+                  src: '/images/projects/roboroute/roboroute-v4-phone.png',
+                  alt: 'RoboRoute on a phone, with the 3D Override field and timeline above the list of route steps.',
+                },
+              },
+            ),
           },
           {
             type: 'text',
@@ -830,29 +833,163 @@ export const projects: Project[] = [
   {
     slug: 'circuitspace',
     title: 'CircuitSpace',
-    line: 'I made this schematic editor for rocket electronics, and it checks your wiring for mistakes and keeps track of power and mass while you design.',
+    line: 'I made this web app for designing a model rocket’s electronics. You build the circuit in 3D while it checks your wiring for mistakes, and then you can put it inside a rocket and simulate the launch.',
     category: 'software',
     field: 'orange',
     tags: ['Aerospace', 'Web app'],
-    depth: 'overview',
-    dates: 'Jun 2025 – 2026',
+    depth: 'case-study',
+    dates: 'Jun 2025 – present',
     start: '2025-06',
-    status: 'Live',
+    status: 'Live, version 2.0',
     summary:
-      'CircuitSpace is a design tool for low-voltage rocket and payload electronics. You wire up components from a library of 57 parts on a schematic canvas, and it runs 30 electrical rule checks for problems like floating inputs, I²C address collisions, overloaded regulators, and power budgets that are over the limit. It also tracks voltage, current, power, and battery runtime, ranks your parts by mass against the budget you set, and exports BOMs, netlists, reports, and schematics.',
+      'The electronics in a model rocket have to fit inside a narrow tube, run off one small battery, and stay light enough for the rocket to reach its target altitude. CircuitSpace lets you work all of that out before you build anything. You place real parts on a 3D board, it connects and checks the wiring, and then you can fit the board inside your rocket and simulate the flight. I made it for student teams in the <a href="https://rocketrychallenge.org/">American Rocketry Challenge</a> (ARC), so it also checks your design against the 2027 contest rules. It’s free to use.',
     role: 'Designer and Developer',
     team: 'Solo',
     cover: screenshot(
-      '/images/projects/circuitspace/circuitspace-workspace.png',
-      'The CircuitSpace workspace with a new project named Rocket Altimeter: the parts library on the left, an empty schematic grid in the center, a panel for problems, power, mass, and parts below it, and the project summary on the right.',
-      { caption: 'A new project in CircuitSpace, with the parts library on the left and the project summary on the right.' },
+      '/images/projects/circuitspace/circuitspace-v2-home.png',
+      'The CircuitSpace home page, with the headline “Design and test your rocket’s electronics in 3D” beside a model rocket pulled apart to show the eggs, circuit, and parachute inside.',
+      { caption: 'The CircuitSpace home page, with a rocket opened up to show the eggs, electronics, and parachute inside.' },
     ),
-    technologies: ['TypeScript', 'React', 'Zustand', 'SVG'],
-    links: [
-      { label: 'Open CircuitSpace', href: 'https://circuitspace.vercel.app', kind: 'demo' },
-      { label: 'Source', href: 'https://github.com/samuel-asefa/CircuitSpace', kind: 'code' },
+    facts: [
+      { value: '73', label: 'parts in the library', condition: 'all drawn in 3D at their real size' },
+      { value: '43', label: 'automatic checks', condition: 'for the circuit, the rocket, and the 2027 ARC rules' },
+      { value: '43', label: 'motors you can fly', condition: 'all approved for ARC 2027' },
     ],
-    related: ['ndvi-payload'],
+    sections: {
+      design: {
+        title: 'How it works',
+        blocks: [
+          {
+            type: 'text',
+            html: 'You start with an empty board or one of eight templates, like a flight recorder, a GPS tracker, or an airbrake. When you add a part, CircuitSpace connects its power, ground, and data wires for you, and you can move or redraw any of them. Then you can turn on the power to see what runs, how much current each part uses, and how long the battery will last.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+              '/images/projects/circuitspace/circuitspace-v2-build.png',
+              'CircuitSpace with a wired flight recorder on a wooden board in the middle and two eggs behind it, the parts library on the left, and the battery life and current for each part on the right.',
+              { caption: 'Version 2.0 with the flight recorder template open and its power turned on. It weighs 36.1 g, and the battery would last about 5.8 hours.' },
+            ),
+          },
+          {
+            type: 'text',
+            html: 'It also draws a standard schematic while you build. The schematic and the 3D view are the same design, so you can edit either one and the other one updates.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+              '/images/projects/circuitspace/circuitspace-v2-schematic.png',
+              'The schematic view in CircuitSpace, with a battery, switch, and regulator wired to a microcontroller, a barometer, a motion sensor, and a microSD logger, and a list of 36 passed checks on the right.',
+              { caption: 'The schematic for the same flight recorder, which passes all 36 of the checks that apply to it.' },
+            ),
+          },
+          {
+            type: 'text',
+            html: 'The checks look for things like missing connections, short circuits, two parts with the same I²C address, overloaded regulators, and a battery that won’t last long enough. Each one explains what’s wrong in plain language and shows you the part, and it can often fix the problem with one click.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+              '/images/projects/circuitspace/circuitspace-v2-checks.png',
+              'The flight recorder in CircuitSpace with five problems listed in red on the right, and the two eggs behind the board looking worried.',
+              { caption: 'The same circuit without the wire that comes out of the regulator. CircuitSpace found that the microcontroller, both sensors, and the microSD logger had all lost power, and even the eggs look worried.' },
+            ),
+          },
+        ],
+      },
+      process: {
+        title: 'From the board to the launch',
+        blocks: [
+          {
+            type: 'text',
+            html: 'In ARC, your rocket has to carry eggs and bring them back without a crack, and your score depends on how close you get to a target altitude and flight time. That’s why the eggs are in there. Once the circuit works, you can set the size of the tubes, nose cone, and fins around it and watch the mass, center of gravity, center of pressure, and stability change.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+              '/images/projects/circuitspace/circuitspace-v2-rocket.png',
+              'A see-through rocket in CircuitSpace with two eggs, the electronics, and a parachute inside, next to its mass and stability.',
+              { caption: 'The flight recorder inside a rocket, which comes to 616 g at liftoff and is 34 g under the limit.' },
+            ),
+          },
+          {
+            type: 'text',
+            html: 'The flight simulator uses the motor, drag, wind, temperature, and field elevation you choose. It can also find the ballast, ejection delay, and parachute size that get you closest to your target, and it can fly all 43 motors in your rocket to rank them.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+              '/images/projects/circuitspace/circuitspace-v2-flight.png',
+              'A simulated rocket coming down under an orange and white parachute over a green field, with its predicted score, altitude, and flight time on the right.',
+              { caption: 'A simulated flight that reaches 800 ft and lands after 38.3 seconds, which would be a perfect score.' },
+            ),
+          },
+          {
+            type: 'list',
+            items: [
+              'Your team can share designs, leave notes on parts, and edit the same design at the same time.',
+              'You can send someone a link to a design, and they can open it, turn it on, and fly it without an account.',
+              'You can export a PDF to bring to the workshop, with the schematic, a list of wires to cut, the parts, and a launch checklist.',
+              'There are three guided tutorials for people who’ve never built a circuit, and the first one starts with just a battery, a switch, and an LED.',
+            ],
+          },
+        ],
+      },
+      evidence: {
+        title: 'How it got to version 2',
+        blocks: [
+          {
+            type: 'text',
+            html: 'The first CircuitSpace, from June 2025, was a single web page with six parts. You dragged them onto a canvas and connected the pins, and it added up the mass and told you which pins you’d missed.',
+          },
+          {
+            type: 'text',
+            html: 'In August 2026 I rebuilt it in TypeScript and React as a full schematic editor. That version grew to 57 parts and 30 electrical checks, and it kept track of power, battery life, and mass while you worked.',
+          },
+          {
+            type: 'figures',
+            media: [
+              screenshot(
+                '/images/projects/circuitspace/circuitspace-2025.png',
+                'The 2025 version of CircuitSpace, with a battery, a switch, an altimeter, and a servo connected by straight wires on a dark canvas.',
+                { caption: 'The 2025 version, with four of its six parts wired together.' },
+              ),
+              screenshot(
+                '/images/projects/circuitspace/circuitspace-workspace.png',
+                'Version 1 of CircuitSpace, with the parts library on the left, an empty schematic grid in the center, and the project summary on the right.',
+                { caption: 'Version 1, with a new project open.' },
+              ),
+            ],
+          },
+          {
+            type: 'text',
+            html: 'A schematic can’t tell you if the parts will fit in the rocket or how their weight will change the flight, so in December 2026 I rebuilt it again in 3D. Version 2.0 added the rocket, the flight simulator, the ARC rules, accounts, and teams.',
+          },
+        ],
+      },
+      reflection: {
+        title: 'Limits',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'The circuit math is for when everything is running steadily, so it doesn’t include electrical noise or what happens in the moment you switch it on.',
+              'Some of the numbers are estimates, like the mass of an empty motor casing, and each part says whether its numbers came from the manufacturer. You should still weigh your own parts.',
+              'The flight simulation is two-dimensional, and it helps you plan a launch but doesn’t replace test flights.',
+              'I left out igniters and ejection charges on purpose to keep it safe for students, so the altimeters in it only record the flight.',
+            ],
+          },
+        ],
+      },
+    },
+    technologies: ['TypeScript', 'React', 'Three.js', 'Firebase', 'Zustand'],
+    links: [{ label: 'Open CircuitSpace', href: 'https://circuitspace.vercel.app', kind: 'demo' }],
+    related: ['rocketry-airbrakes', 'ndvi-payload'],
   },
   {
     slug: 'amharicquest',

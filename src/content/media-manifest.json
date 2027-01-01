@@ -380,23 +380,6 @@
     "mtime": 1798504982550.5723,
     "bytes": 54126
   },
-  "/images/cutouts/cutout-roboroute-field.webp": {
-    "w": 2368,
-    "h": 1738,
-    "color": "#080808",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1800,
-      2368
-    ],
-    "base": "/media/cutout-roboroute-field-webp",
-    "share": "/media/share/cutout-roboroute-field-webp.jpg",
-    "mtime": 1798584467534.6394,
-    "bytes": 347526
-  },
   "/images/cutouts/cutout-robot-push-back.webp": {
     "w": 1791,
     "h": 1845,
@@ -1158,6 +1141,125 @@
     "mtime": 1794064560000,
     "bytes": 197290
   },
+  "/images/projects/circuitspace/circuitspace-2025.png": {
+    "w": 2880,
+    "h": 1720,
+    "color": "#181818",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/circuitspace-2025-png",
+    "share": "/media/share/circuitspace-2025-png.jpg",
+    "mtime": 1798777041493.9941,
+    "bytes": 693487
+  },
+  "/images/projects/circuitspace/circuitspace-v2-build.png": {
+    "w": 2880,
+    "h": 1720,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/circuitspace-v2-build-png",
+    "share": "/media/share/circuitspace-v2-build-png.jpg",
+    "mtime": 1798777039077.3958,
+    "bytes": 1626060
+  },
+  "/images/projects/circuitspace/circuitspace-v2-checks.png": {
+    "w": 2880,
+    "h": 1720,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/circuitspace-v2-checks-png",
+    "share": "/media/share/circuitspace-v2-checks-png.jpg",
+    "mtime": 1798777040650.8179,
+    "bytes": 1448168
+  },
+  "/images/projects/circuitspace/circuitspace-v2-flight.png": {
+    "w": 2880,
+    "h": 1720,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/circuitspace-v2-flight-png",
+    "share": "/media/share/circuitspace-v2-flight-png.jpg",
+    "mtime": 1798777039639.0479,
+    "bytes": 1004013
+  },
+  "/images/projects/circuitspace/circuitspace-v2-home.png": {
+    "w": 2880,
+    "h": 1665,
+    "color": "#186848",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/circuitspace-v2-home-png",
+    "share": "/media/share/circuitspace-v2-home-png.jpg",
+    "mtime": 1798777476226.1152,
+    "bytes": 2011376
+  },
+  "/images/projects/circuitspace/circuitspace-v2-rocket.png": {
+    "w": 2880,
+    "h": 1720,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/circuitspace-v2-rocket-png",
+    "share": "/media/share/circuitspace-v2-rocket-png.jpg",
+    "mtime": 1798777039350.132,
+    "bytes": 794182
+  },
+  "/images/projects/circuitspace/circuitspace-v2-schematic.png": {
+    "w": 2880,
+    "h": 1720,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/circuitspace-v2-schematic-png",
+    "share": "/media/share/circuitspace-v2-schematic-png.jpg",
+    "mtime": 1798777040023.2266,
+    "bytes": 673194
+  },
   "/images/projects/circuitspace/circuitspace-workspace.png": {
     "w": 2880,
     "h": 1800,
@@ -1668,6 +1770,23 @@
     "share": "/media/share/roboroute-v4-code-png.jpg",
     "mtime": 1798584460855.5664,
     "bytes": 1046943
+  },
+  "/images/projects/roboroute/roboroute-v4-home.png": {
+    "w": 2880,
+    "h": 1665,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/roboroute-v4-home-png",
+    "share": "/media/share/roboroute-v4-home-png.jpg",
+    "mtime": 1798777474903.9211,
+    "bytes": 1620151
   },
   "/images/projects/roboroute/roboroute-v4-phone.png": {
     "w": 1170,
