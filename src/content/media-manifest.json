@@ -289,9 +289,9 @@
     "mtime": 1798500333245.8286,
     "bytes": 397158
   },
-  "/images/cutouts/cutout-cookstove-setup.webp": {
-    "w": 2263,
-    "h": 1177,
+  "/images/cutouts/cutout-calm-collar.webp": {
+    "w": 2203,
+    "h": 1098,
     "color": "#080808",
     "widths": [
       160,
@@ -299,12 +299,28 @@
       800,
       1200,
       1800,
-      2263
+      2203
     ],
-    "base": "/media/cutout-cookstove-setup-webp",
-    "share": "/media/share/cutout-cookstove-setup-webp.jpg",
-    "mtime": 1798516283343.8037,
-    "bytes": 141144
+    "base": "/media/cutout-calm-collar-webp",
+    "share": "/media/share/cutout-calm-collar-webp.jpg",
+    "mtime": 1798848550078.863,
+    "bytes": 444750
+  },
+  "/images/cutouts/cutout-cookstove-filter.webp": {
+    "w": 1684,
+    "h": 2837,
+    "color": "#080808",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1684
+    ],
+    "base": "/media/cutout-cookstove-filter-webp",
+    "share": "/media/share/cutout-cookstove-filter-webp.jpg",
+    "mtime": 1798848662831.636,
+    "bytes": 613524
   },
   "/images/cutouts/cutout-fin-can.webp": {
     "w": 1257,
@@ -321,22 +337,6 @@
     "share": "/media/share/cutout-fin-can-webp.jpg",
     "mtime": 1798500332079.5881,
     "bytes": 71386
-  },
-  "/images/cutouts/cutout-flow-field.webp": {
-    "w": 1608,
-    "h": 890,
-    "color": "#080808",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1608
-    ],
-    "base": "/media/cutout-flow-field-webp",
-    "share": "/media/share/cutout-flow-field-webp.jpg",
-    "mtime": 1798514106317.202,
-    "bytes": 58998
   },
   "/images/cutouts/cutout-medal.webp": {
     "w": 778,
@@ -1277,6 +1277,121 @@
     "mtime": 1798507419162.115,
     "bytes": 283981
   },
+  "/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-2000-runs.png": {
+    "w": 1359,
+    "h": 656,
+    "color": "#183838",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1359
+    ],
+    "base": "/media/cookstove-filter-2000-runs-png",
+    "share": "/media/share/cookstove-filter-2000-runs-png.jpg",
+    "mtime": 1798848546440.7139,
+    "bytes": 28678
+  },
+  "/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-bake-temperature.png": {
+    "w": 1078,
+    "h": 1120,
+    "color": "#e8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1078
+    ],
+    "base": "/media/cookstove-filter-bake-temperature-png",
+    "share": "/media/share/cookstove-filter-bake-temperature-png.jpg",
+    "mtime": 1798848546406.0537,
+    "bytes": 43320
+  },
+  "/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-grip-map.png": {
+    "w": 1278,
+    "h": 1202,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1278
+    ],
+    "base": "/media/cookstove-filter-grip-map-png",
+    "share": "/media/share/cookstove-filter-grip-map-png.jpg",
+    "mtime": 1798848546714.22,
+    "bytes": 229364
+  },
+  "/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-hood-or-room.png": {
+    "w": 2212,
+    "h": 873,
+    "color": "#e8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2212
+    ],
+    "base": "/media/cookstove-filter-hood-or-room-png",
+    "share": "/media/share/cookstove-filter-hood-or-room-png.jpg",
+    "mtime": 1798848546803.134,
+    "bytes": 63253
+  },
+  "/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-kitchen.png": {
+    "w": 2600,
+    "h": 1625,
+    "color": "#188878",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/cookstove-filter-kitchen-png",
+    "share": "/media/share/cookstove-filter-kitchen-png.jpg",
+    "mtime": 1798848545384.3083,
+    "bytes": 1705463
+  },
+  "/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-lab.png": {
+    "w": 2600,
+    "h": 1625,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/cookstove-filter-lab-png",
+    "share": "/media/share/cookstove-filter-lab-png.jpg",
+    "mtime": 1798848546130.747,
+    "bytes": 2059099
+  },
+  "/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-parts.png": {
+    "w": 2200,
+    "h": 1858,
+    "color": "#186878",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2200
+    ],
+    "base": "/media/cookstove-filter-parts-png",
+    "share": "/media/share/cookstove-filter-parts-png.jpg",
+    "mtime": 1798848546373.3894,
+    "bytes": 951563
+  },
   "/images/projects/cookstove-thermoelectric-regeneration/teg-comsol-temperature-field.png": {
     "w": 903,
     "h": 493,
@@ -1291,23 +1406,6 @@
     "share": "/media/share/teg-comsol-temperature-field-png.jpg",
     "mtime": 1766469788807.5557,
     "bytes": 84385
-  },
-  "/images/projects/cookstove-thermoelectric-regeneration/teg-cycle-traces-urtc.jpg": {
-    "w": 1936,
-    "h": 2048,
-    "color": "#f8f8f8",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1800,
-      1936
-    ],
-    "base": "/media/teg-cycle-traces-urtc-jpg",
-    "share": "/media/share/teg-cycle-traces-urtc-jpg.jpg",
-    "mtime": 1793906653850.3167,
-    "bytes": 175076
   },
   "/images/projects/cookstove-thermoelectric-regeneration/teg-system-concept-urtc.jpg": {
     "w": 2048,
@@ -1325,36 +1423,6 @@
     "share": "/media/share/teg-system-concept-urtc-jpg.jpg",
     "mtime": 1793906653847.783,
     "bytes": 153335
-  },
-  "/images/projects/cookstove-thermoelectric-regeneration/teg_sweep_histograms.png": {
-    "w": 1024,
-    "h": 814,
-    "color": "#f8f8f8",
-    "widths": [
-      160,
-      480,
-      800,
-      1024
-    ],
-    "base": "/media/teg-sweep-histograms-png",
-    "share": "/media/share/teg-sweep-histograms-png.jpg",
-    "mtime": 1793476267745.9316,
-    "bytes": 102393
-  },
-  "/images/projects/cookstove-thermoelectric-regeneration/teg_thermal_response.jpg": {
-    "w": 1024,
-    "h": 820,
-    "color": "#f8f8f8",
-    "widths": [
-      160,
-      480,
-      800,
-      1024
-    ],
-    "base": "/media/teg-thermal-response-jpg",
-    "share": "/media/share/teg-thermal-response-jpg.jpg",
-    "mtime": 1793476267743.7834,
-    "bytes": 67624
   },
   "/images/projects/dexarm/dexarm.jpg": {
     "w": 1260,
@@ -1437,6 +1505,123 @@
     "mtime": 1793504093406.0461,
     "bytes": 1199635
   },
+  "/images/projects/hybrid-flow-reconstruction/calm-collar-bare-rocket.png": {
+    "w": 2600,
+    "h": 1625,
+    "color": "#687868",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/calm-collar-bare-rocket-png",
+    "share": "/media/share/calm-collar-bare-rocket-png.jpg",
+    "mtime": 1798848547750.4155,
+    "bytes": 1605554
+  },
+  "/images/projects/hybrid-flow-reconstruction/calm-collar-lab.png": {
+    "w": 2600,
+    "h": 1625,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/calm-collar-lab-png",
+    "share": "/media/share/calm-collar-lab-png.jpg",
+    "mtime": 1798848548228.444,
+    "bytes": 2014192
+  },
+  "/images/projects/hybrid-flow-reconstruction/calm-collar-parts.png": {
+    "w": 2016,
+    "h": 1640,
+    "color": "#d8e8e8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2016
+    ],
+    "base": "/media/calm-collar-parts-png",
+    "share": "/media/share/calm-collar-parts-png.jpg",
+    "mtime": 1798848548487.2332,
+    "bytes": 113836
+  },
+  "/images/projects/hybrid-flow-reconstruction/calm-collar-rocket.png": {
+    "w": 2600,
+    "h": 1625,
+    "color": "#687868",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/calm-collar-rocket-png",
+    "share": "/media/share/calm-collar-rocket-png.jpg",
+    "mtime": 1798848547278.1245,
+    "bytes": 1628147
+  },
+  "/images/projects/hybrid-flow-reconstruction/calm-collar-sensing.png": {
+    "w": 989,
+    "h": 566,
+    "color": "#183858",
+    "widths": [
+      160,
+      480,
+      800,
+      989
+    ],
+    "base": "/media/calm-collar-sensing-png",
+    "share": "/media/share/calm-collar-sensing-png.jpg",
+    "mtime": 1798848548318.864,
+    "bytes": 34102
+  },
+  "/images/projects/hybrid-flow-reconstruction/calm-collar-shaking.png": {
+    "w": 2384,
+    "h": 638,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2384
+    ],
+    "base": "/media/calm-collar-shaking-png",
+    "share": "/media/share/calm-collar-shaking-png.jpg",
+    "mtime": 1798848548291.1887,
+    "bytes": 67496
+  },
+  "/images/projects/hybrid-flow-reconstruction/calm-collar-solver-check.png": {
+    "w": 2002,
+    "h": 799,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2002
+    ],
+    "base": "/media/calm-collar-solver-check-png",
+    "share": "/media/share/calm-collar-solver-check-png.jpg",
+    "mtime": 1798848638266.8438,
+    "bytes": 45256
+  },
   "/images/projects/hybrid-flow-reconstruction/hybrid_architecture.png": {
     "w": 3754,
     "h": 1324,
@@ -1470,23 +1655,6 @@
     "share": "/media/share/hybrid-reconstruction-example-png.jpg",
     "mtime": 1786076652739.1436,
     "bytes": 188395
-  },
-  "/images/projects/hybrid-flow-reconstruction/sensor_layout_example.png": {
-    "w": 1954,
-    "h": 1174,
-    "color": "#f8f8f8",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1800,
-      1954
-    ],
-    "base": "/media/sensor-layout-example-png",
-    "share": "/media/share/sensor-layout-example-png.jpg",
-    "mtime": 1786076652710.6653,
-    "bytes": 105697
   },
   "/images/projects/life-expectancy-model/life-expectancy-prediction-model.jpg": {
     "w": 3456,

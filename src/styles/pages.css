@@ -159,7 +159,7 @@
 
 .about-art--robot { --th: 92%; --b: 0; }
 .about-art--arm { --th: 145%; --b: -56%; }
-.about-art--thermal { --th: 74%; --b: 13%; }
+.about-art--thermal { --th: 94%; --b: 3%; }
 
 .about-art span {
   position: absolute;

@@ -1450,51 +1450,39 @@ export const projects: Project[] = [
   },
   {
     slug: 'cookstove-thermoelectric-regeneration',
-    title: 'Thermoelectric-Assisted Amine Regeneration for Cookstove Pollution Capture',
-    line: 'We studied whether a cookstove’s own waste heat could keep its pollution filter working. In our model the filter captured nearly all of the aldehydes, but one thermoelectric generator couldn’t supply enough heat to fully regenerate it.',
+    title: 'Cookstove Filter That Runs on Stove Heat',
+    line: 'I designed a filter that catches formaldehyde from wood smoke and uses the stove’s own heat to run its fan and bake itself clean. In my main simulation, it cuts the formaldehyde a stove adds to a kitchen by about a third.',
     category: 'research',
     field: 'ink',
     cutout: {
-      src: '/images/cutouts/cutout-cookstove-setup.webp',
-      alt: '3D model of the setup on a white base. Red exhaust lines run from a wood cookstove with a pot on it, under a thermoelectric module with a blue heat sink, and into a tray of sorbent beads with a heater loop over them, and blue lines come out the other side.',
-      scale: 0.7,
+      src: '/images/cutouts/cutout-cookstove-filter.webp',
+      alt: '3D model of the filter next to a wood stove. Smoke with pink dots for formaldehyde rises from a pot into a yellow hood, and a steel duct carries it down to a yellow drum filled with pellets that sits against the stove.',
+      scale: 0.96,
       floats: true,
     },
     tags: ['Energy', 'Chemical engineering', 'Simulation'],
     depth: 'case-study',
     dates: 'Oct 2024 – present',
     start: '2024-10',
-    status: 'Presented as a lightning talk at MIT URTC in 2026',
+    status: 'MIT URTC talk and live 3D demo',
     summary:
-      'The exhaust from biomass cookstoves carries formaldehyde and acetaldehyde. Aminosilica sorbents can capture both, but the filter only stays useful if you can regenerate the sorbent with heat, which is hard to supply in the places where these stoves are used. Rishabh Jitender and I modeled whether a thermoelectric generator (TEG) running off the stove’s own exhaust could provide that heat. Across 1,500 simulated cases, the filter captured close to 100% of the aldehydes, but none of the cases fully regenerated the bed.',
-    role: 'Lead Author (2026 study); Sole Author (2025 preprint)',
+      'Wood smoke carries formaldehyde, and silica pellets coated with amines can catch it, but the pellets fill up and need heat before they’ll let it go. Rishabh Jitender and I first studied whether thermoelectric modules on the stove could make enough electricity to supply that heat, which I presented at MIT URTC. They couldn’t, so I redesigned the filter to let the stove bake the pellets directly and have the thermoelectrics only run a fan. You can <a href="https://samuel-asefa.github.io/Thermoelectric-Assisted-Regeneration-of-Aminosilica-Sorbents-for-Cookstove-Aldehyde-Capture/">take it apart in 3D</a> in your browser, and the <a href="#context">next section</a> explains how it continues the original project.',
+    role: 'Lead Author (MIT URTC talk); Sole Author (2025 preprint)',
     mentor: MENTORS.rishabh,
     commitment: '2–4 hours a week, 20 weeks a year',
     collaborators: ['Rishabh Jitender'],
     cover: render(
-      '/images/projects/cookstove-thermoelectric-regeneration/teg-comsol-temperature-field.png',
-      'A 3D COMSOL view of a thin layered stack colored by temperature in kelvin: a cooler blue block sits on top, and the layers beneath grade through green and yellow to a red band, with a color bar marked at 473 K.',
+      '/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-kitchen.png',
+      'A 3D kitchen with teal walls. A yellow hood hangs over a pot on a lit wood stove and catches most of the smoke, which has pink dots in it, and a steel duct leads from the hood down to a yellow drum beside the stove.',
       {
         caption:
-          'The temperature field from my first model, which I built in COMSOL Multiphysics in December 2025. It makes different assumptions from the 2026 study, so their numbers can’t be compared directly.',
-        source: '2025 COMSOL Multiphysics model',
+          'The filter in a small kitchen, from the project’s 3D site. The pink dots are formaldehyde, which you can’t see in real smoke.',
       },
     ),
-    gallery: [
-      figure(
-        '/images/projects/cookstove-thermoelectric-regeneration/teg-cycle-traces-urtc.jpg',
-        'Four stacked time-series panels over 180 minutes of repeated adsorption and regeneration: outlet concentration ratio near zero, average sorbent loading climbing in steps, mean bed temperature rising from 25.0 to about 26.2 °C, and TEG power switching between about 0.027 W and zero.',
-        {
-          caption:
-            'Three hours of repeated cycles. The outlet concentration (a) stays at essentially zero, but the average sorbent loading (b) climbs with every adsorption step and barely falls during regeneration, while the TEG’s power (d) sits near 0.027 W.',
-          source: 'Figure 5, MIT URTC slides',
-        },
-      ),
-    ],
     facts: [
-      { value: '≈100%', label: 'of the aldehydes captured', condition: 'in all 1,500 simulated cases' },
-      { value: '0.002–0.152 W', label: 'from a single TEG module', condition: 'depending on the case' },
-      { value: '0 of 1,500', label: 'cases fully regenerated the bed', condition: 'so heat ended up being the limit' },
+      { value: '35%', label: 'less formaldehyde added to the kitchen', condition: 'in the main simulation, with a median of 15% when the inputs are random' },
+      { value: '157 °C', label: 'hottest the stove bakes the pellets', condition: 'and formaldehyde lets go at around 130 °C' },
+      { value: '4.5 W', label: 'from four thermoelectric modules', condition: 'which is enough to run the fan' },
     ],
     recognition: [
       { title: 'MIT URTC lightning talk', scope: 'team', detail: 'MIT Undergraduate Research Technology Conference', date: 'Oct 2026' },
@@ -1503,7 +1491,7 @@ export const projects: Project[] = [
       {
         title: 'Thermoelectric-Assisted Regeneration of Aminosilica Sorbents for Cookstove Aldehyde Capture',
         status: 'conference-talk',
-        statusNote: 'Presented as a lightning talk, with the slides published on Zenodo.',
+        statusNote: 'Presented as a lightning talk, with the slides published on Zenodo. It covers the original version of the project.',
         venue: 'MIT Undergraduate Research Technology Conference (URTC)',
         date: '2026',
         authors: ['Samuel Asefa', 'Rishabh Jitender'],
@@ -1513,7 +1501,7 @@ export const projects: Project[] = [
       {
         title: 'Thermoelectric Powered Regeneration of Incomplete Combustion Cooking Pollutant Capturing Amines',
         status: 'preprint',
-        statusNote: 'Working paper, version 1, based on an earlier model with different assumptions.',
+        statusNote: 'Working paper, version 1, based on my first model from 2025.',
         venue: 'Cambridge Open Engage',
         date: '1 Dec 2025',
         authors: ['Samuel Asefa'],
@@ -1523,36 +1511,58 @@ export const projects: Project[] = [
     ],
     sections: {
       context: {
-        title: 'The question',
+        title: 'How this continues the original project',
         blocks: [
           {
             type: 'text',
-            html: 'Amine sites on the sorbent bind to aldehydes, but there are only so many of them, and clearing them again takes heat that’s hard to add in low-resource cooking settings. The stove itself is already hot, though, so we wanted to know whether a thermoelectric generator could harvest enough of its waste heat to regenerate the sorbent without any outside power.',
+            html: 'If you came here from my résumé or from my MIT talk, the study described there is the original version of this one. We wanted to know if thermoelectric modules running off a stove’s waste heat could power a small heater that cleans the filter, without any outside electricity. Across 1,500 simulated cases, the filter captured close to 100% of the formaldehyde and acetaldehyde, a single module made between 0.002 and 0.152 W, and we concluded that the energy for cleaning the filter was the main limit.',
           },
-        ],
-      },
-      design: {
-        title: 'The model',
-        blocks: [
           {
             type: 'figure',
             size: 'wide',
             media: figure('/images/projects/cookstove-thermoelectric-regeneration/teg-system-concept-urtc.jpg', 'Four-panel schematic. (a) Stack: cookstove exhaust, TEG module (Bi2Te3), resistive heater, amine-functionalized porous sorbent bed with gas flow. (b) Imine-formation reactions for formaldehyde and acetaldehyde, and thermal regeneration. (c) One-dimensional computational domain with convection and axial dispersion. (d) Cycle timeline: adsorption, heating, desorption, cooling.', {
-              caption: 'The system concept (a), the capture and regeneration chemistry (b), the 1D domain we modeled (c), and one full cycle (d).',
+              caption: 'The original design, with the system (a), the capture and regeneration chemistry (b), the 1D domain we modeled (c), and one full cycle (d).',
               source: 'Figure 1, MIT URTC slides',
             }),
           },
           {
             type: 'text',
-            html: 'The picture at the top of this page is a 3D drawing of how the parts fit together, though it isn’t to scale. The red lines are hot exhaust from the stove, which heats the bottom of the TEG and then passes through the bed of sorbent beads, while the blue heat sink keeps the top of the TEG cooler. The black loop over the beads is the heater that the TEG powers, and the beads are more orange where the exhaust comes in because that end of the bed fills up first.',
+            html: 'Since then I went back through the model and found that the limit was much worse than we had reported. Every one of the 1,500 designs was assumed to warm up by 80 °C, but when I checked the energy each one actually had, the best of them could only warm its filter by 7.5 °C. I had also made the smoke about 1,000 times too strong because of a unit mistake, and I had the pellets letting go of formaldehyde at 105 °C when published tests say it takes about 130 °C.',
           },
           {
             type: 'text',
-            html: 'The filter works along three paths at once. Exhaust passes through a porous aminosilica bed (the gas path), hot exhaust on one side of the TEG and ambient cooling on the other create a temperature difference (the thermal path), and the TEG’s output drives a resistive heater during regeneration (the electrical path). The hard part is capturing pollutants and keeping the pressure drop low while still getting enough heat to reset the bed.',
+            html: 'That means the capture and cleaning numbers from that version don’t hold up anymore, but its main conclusion, that there isn’t enough electricity to clean the filter, turned out to be even more true than we thought. It’s what led me to the new design, and I wrote up <a href="https://github.com/samuel-asefa/Thermoelectric-Assisted-Regeneration-of-Aminosilica-Sorbents-for-Cookstove-Aldehyde-Capture/blob/main/STUDY.md#what-was-wrong-with-the-first-version">everything that was wrong with the first version</a> too.',
+          },
+        ],
+      },
+      design: {
+        title: 'How it works',
+        blocks: [
+          {
+            type: 'text',
+            html: 'A hood hangs 73 cm above the pot and pulls smoke down a duct into a drum full of pellets. The drum has two halves, so one half catches formaldehyde while the other half sits against the stove and bakes at up to 157 °C. Once a day you give the blue ring half a turn and they swap places, and the vapor that bakes off goes down a copper pipe and back into the fire.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot('/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-lab.png', 'The 3D lab with the drum opened up next to the lit stove. Sliders for the hood height, pellets, modules, and wood are on the left, and the results are on the right, with 35% less formaldehyde at the top.', {
+              caption: 'The <a href="https://samuel-asefa.github.io/Thermoelectric-Assisted-Regeneration-of-Aminosilica-Sorbents-for-Cookstove-Aldehyde-Capture/lab/">3D lab</a>, where you can look inside the drum and change the design. The orange pellets are the half that’s baking, and the pink ones are filling up with formaldehyde.',
+            }),
           },
           {
             type: 'text',
-            html: 'The model follows species transport through the packed bed as a 1D axial balance, with kinetic uptake and thermal desorption on the sorbent. It also covers the TEG’s temperature difference, voltage, and matched-load power, along with the pressure drop across the bed. We checked it for grid convergence and solver tolerance, and compared its TEG power and pressure-drop scaling with values from the literature.',
+            html: 'The thermoelectrics are still there, but they have a much smaller job now. An aluminum bar carries heat from the stove to four modules, which make 4.5 W, and that’s enough to move 37 liters of air every second with a fan. The height of the hood matters a lot too. If it’s too low, the air gets so hot that the pellets can’t hold on to anything, and if it’s too high, most of the smoke goes around it.',
+          },
+          {
+            type: 'text',
+            html: 'I wrote the model in Python. It follows the smoke rising off the fire, the balance between the fan and the modules, the formaldehyde and acetaldehyde competing for the same spots on the pellets, and the heat in the half that’s baking, and it repeats 3 hours of catching and 3 hours of baking until the days look the same. I searched through 12,000 designs to pick this one.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: render('/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-parts.png', 'The filter pulled apart in the air, with the fan, thermoelectric modules, and fan box at the top, the two curved pellet cartridges, divider, and slotted housing in the middle, and the blue turn ring and base at the bottom.', {
+              caption: 'Everything in the box. The <a href="https://github.com/samuel-asefa/Thermoelectric-Assisted-Regeneration-of-Aminosilica-Sorbents-for-Cookstove-Aldehyde-Capture/tree/main/hardware">parts list, 3D models, and flat patterns</a> come straight from the simulation.',
+            }),
           },
         ],
       },
@@ -1570,146 +1580,68 @@ export const projects: Project[] = [
               {
                 label: 'First model',
                 date: 'Dec 2025',
-                html: 'I built a COMSOL Multiphysics model of TEG-powered regeneration for amine sorbents that capture carbon monoxide and VOCs. It reported up to 2.8 W from a TEG array across a 220 K temperature difference, with surface concentrations dropping by 87.6% (CO) and 81.3% (VOC) within a six-minute regeneration window and less than 4% capacity loss over 50 simulated cycles.',
+                html: 'I built a COMSOL Multiphysics model of TEG-powered regeneration for amine sorbents that capture carbon monoxide and VOCs. It used a TEG array across a fixed 220 K temperature difference and reported up to 2.8 W, which is why its numbers can’t be compared with the later ones.',
               },
               {
-                label: 'Second model',
-                date: '2026',
-                html: 'Rishabh Jitender and I narrowed the chemistry down to formaldehyde and acetaldehyde on aminosilica sorbents, modeled a single TEG module, and ran the model on 1,500 random sets of operating parameters.',
+                label: 'MIT URTC study',
+                date: 'Oct 2026',
+                html: 'Rishabh Jitender and I narrowed the chemistry down to formaldehyde and acetaldehyde on aminosilica sorbents, modeled a single TEG module, and ran 1,500 random sets of operating parameters. I presented it as a lightning talk at MIT.',
+              },
+              {
+                label: 'New design',
+                date: 'Jan 2027',
+                html: 'I checked the energy in the MIT version, found that electricity could never clean the filter, and redesigned it so the stove’s heat does it directly.',
               },
             ],
           },
           {
-            type: 'note',
-            title: 'About the two models',
-            html: 'The first model uses a TEG array across a fixed 220 K difference, while the second uses a single module across a whole range of designs, so their power numbers shouldn’t be compared with each other.',
+            type: 'figure',
+            media: render('/images/projects/cookstove-thermoelectric-regeneration/teg-comsol-temperature-field.png', 'A 3D COMSOL view of a thin layered stack colored by temperature in kelvin: a cooler blue block sits on top, and the layers beneath grade through green and yellow to a red band, with a color bar marked at 473 K.', {
+              caption: 'The temperature field from my first model, which I built in COMSOL Multiphysics in December 2025.',
+              source: '2025 COMSOL Multiphysics model',
+            }),
           },
         ],
       },
       evidence: {
-        title: 'What we found',
+        title: 'Results in simulation',
         blocks: [
           {
             type: 'text',
-            html: 'Both aldehydes stayed below breakthrough during the adsorption window in every design we sampled, so the bed never ran out of capacity and the energy for regeneration ended up being the limit. A single module produced 0.002–0.152 W across the 1,500 cases, and none of them fully regenerated the whole bed.',
+            html: 'The stove’s heat is what makes cleaning the filter possible. The best of the original designs would have only gotten to about 33 °C, and even the 4.5 W from the new one would only warm the pellets by about 4 °C. With the stove baking them directly they get to 157 °C, which releases 99.9% of what they caught in the main simulation.',
+          },
+          {
+            type: 'figure',
+            media: screenshot('/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-bake-temperature.png', 'Three bars of bake temperature with a line at 130 °C, where formaldehyde lets go. The first version’s best design reaches 33 °C, the new design on electricity 29 °C, and the new design on stove heat 157 °C.', {
+              caption: 'How hot the pellets get in each version. They have to get past 130 °C to let go of formaldehyde.',
+            }),
+          },
+          {
+            type: 'text',
+            html: 'In the main simulation, the formaldehyde that the stove adds to the kitchen goes from 1.5 to 1.0 mg/m³, which is a 35% cut. I don’t know a lot of the inputs exactly, like how hot the stove walls are or how much wood gets burned, so I also ran it 2,000 times with random values for 13 of them. Half of those runs cut it by more than 15%, and 9 in 10 were between 2% and 48%.',
           },
           {
             type: 'figure',
             size: 'wide',
-            media: figure('/images/projects/cookstove-thermoelectric-regeneration/teg_thermal_response.jpg', 'Four panels. (a) Heat map of bed temperature over position and time, ranging only from 25.000 to 25.022 °C. (b) TEG matched-load power rising with temperature difference to about 6 W at 300 K. (c) Mean bed temperature rising linearly by about 0.023 °C over six minutes. (d) Regeneration completeness versus regeneration temperature for 5- and 10-minute windows, approaching 100% only near 140 °C.', {
-              caption: 'In this run the bed only warms by about 0.02 °C over six minutes (a, c), while regeneration doesn’t get close to complete until about 140 °C (d). The TEG’s matched-load power grows with the temperature difference across the module (b).',
-              source: 'Figure 4, MIT URTC slides',
+            media: screenshot('/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-2000-runs.png', 'Histogram of how much formaldehyde was cut in each run, from no change to 80%. Half the runs are to the left of a line at 15%, and the bars get shorter all the way to the right.', {
+              caption: 'How much formaldehyde the filter cut in each of the 2,000 runs.',
             }),
+          },
+          {
+            type: 'text',
+            html: 'Most of that spread comes from how tightly the pellets hold on to formaldehyde when there’s only a little of it in the air. I couldn’t find anyone who has measured it at levels this low, so it’s the first thing to test in a lab. If the grip turns out to be weak, the same box does better just standing in the room without a hood, because the air there is cooler.',
           },
           {
             type: 'figure',
-            media: figure('/images/projects/cookstove-thermoelectric-regeneration/teg_sweep_histograms.png', 'Four histograms. (a) Formaldehyde capture efficiency, all at 1.000. (b) TEG power in watts, median 0.027, 5th percentile 0.015, 95th percentile 0.046. (c) Regeneration completeness from 0 to 1, median 0.237, with peaks at both ends. (d) Pressure drop, all at 16.432 Pa.', {
-              caption: 'Across the plotted designs, capture efficiency is 1.000 at the 5th, 50th, and 95th percentiles (a) and the median TEG power is 0.027 W (b), while regeneration completeness spreads from 0 to 1 with a median of 0.237 (c).',
+            media: screenshot('/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-grip-map.png', 'Color map of the formaldehyde cut for every hood height, from 0.4 to 1.3 m above the pot, and every grip from weak to strong. The cut is close to zero on the weak side and highest with a strong grip and a fairly low hood, and a dot marks the main case at 73 cm and 35%.', {
+              caption: 'Every combination of hood height and grip, where yellow means a bigger cut. The dot is my main case, and the dashed line is where the cut gets to 20%.',
             }),
-          },
-        ],
-      },
-      reflection: {
-        title: 'What I’d change next',
-        blocks: [
-          {
-            type: 'list',
-            ordered: true,
-            items: [
-              'I’d heat only the active part of the sorbent, since the current model treats the whole bed as one thermal mass.',
-              'I’d get a bigger usable temperature difference, either by rejecting more heat on the cold side or by using several TEG modules.',
-              'I’d bring the pressure drop down with a lower superficial velocity, larger particles, and higher porosity.',
-            ],
-          },
-          {
-            type: 'text',
-            html: 'Everything so far has been computational, so the next step is a small prototype with sensors on it, where we can use measured temperature, VOC, and pressure-drop data to correct the model.',
-          },
-        ],
-      },
-    },
-    technologies: ['Python', 'Numerical modeling', 'COMSOL Multiphysics (2025 model)'],
-    links: [
-      { label: 'Lightning-talk slides', href: '/images/projects/cookstove-thermoelectric-regeneration/thermoelectric-mit-urtc-presentation.pdf', kind: 'slides' },
-      { label: 'Slides on Zenodo', href: 'https://doi.org/10.5281/zenodo.23328194', kind: 'slides' },
-      {
-        label: 'Model code',
-        href: 'https://github.com/samuel-asefa/Thermoelectric-Assisted-Regeneration-of-Aminosilica-Sorbents-for-Cookstove-Aldehyde-Capture',
-        kind: 'code',
-      },
-      { label: '2025 preprint', href: 'https://doi.org/10.33774/coe-2025-mj9mb', kind: 'paper', note: 'working paper' },
-    ],
-    related: ['adaptive-sensor-fusion'],
-  },
-  {
-    slug: 'hybrid-flow-reconstruction',
-    title: 'Hybrid DeepONet-SHRED-ROM for Flow Field Prediction',
-    line: 'This neural network predicts 2D flow around shapes it hasn’t seen before using readings from only 12 sensors, with a mean relative L₂ error of 0.047.',
-    category: 'research',
-    field: 'navy',
-    cutout: {
-      src: '/images/cutouts/cutout-flow-field.webp',
-      alt: 'A predicted flow field drawn as a surface, with orange peaks where the flow is fast, blue dips where it’s slow, and 12 pins where the sensors are.',
-      scale: 0.88,
-      floats: true,
-    },
-    tags: ['Fluid dynamics', 'Machine learning'],
-    depth: 'overview',
-    dates: 'May 2026 – present',
-    start: '2026-05',
-    status: 'Preprint (working paper, v2)',
-    summary:
-      'High-fidelity flow simulations take too long to rerun for every small change in geometry. Our model reads a 30-step history from 12 sparse velocity sensors with a SHRED-style LSTM encoder, conditions a DeepONet on the geometry and flow parameters, and predicts velocity and speed anywhere in the domain. On 20 geometries it never saw in training, its mean relative L₂ error was 0.047, with a median of 0.045.',
-    role: 'Co-Author (second of three)',
-    team: 'With Rohan Kunala',
-    mentor: MENTORS.irenov,
-    commitment: '2–4 hours a week',
-    collaborators: ['Rohan Kunala', 'Irenov Joel'],
-    cover: figure(
-      '/images/projects/hybrid-flow-reconstruction/hybrid_reconstruction_example.png',
-      'Three heat maps side by side for unseen test geometry 0 at time step 60: target speed field, hybrid prediction, and absolute error, with 12 sensor locations marked as white dots. Relative L2 error 0.0477.',
-      {
-        caption:
-          'One geometry the model hadn’t seen, at time step 60, with the target speed field, the model’s prediction, and the absolute error side by side. The white dots are the 12 sensors, and the relative L₂ error for this frame is 0.0477.',
-        source: 'Figure from the preprint',
-      },
-    ),
-    facts: [
-      { value: '0.047', label: 'mean relative L₂ error', condition: 'on 20 unseen geometries, over all valid time steps' },
-      { value: '12', label: 'sparse sensors', condition: 'with a 30-step history from each one' },
-    ],
-    publications: [
-      {
-        title: 'Hybrid DeepONet–SHRED-ROM Framework for Rapid Prediction of Flow Fields Across Geometry Variations',
-        status: 'preprint',
-        statusNote: 'Working paper, version 2 (v1 posted 20 Jul 2026).',
-        venue: 'Cambridge Open Engage',
-        date: '4 Sep 2026',
-        authors: ['Rohan Kunala', 'Samuel Asefa', 'Irenov Joel'],
-        href: 'https://doi.org/10.33774/coe-2026-6h7gp-v2',
-        doi: '10.33774/coe-2026-6h7gp-v2',
-      },
-    ],
-    sections: {
-      design: {
-        title: 'How the model is built',
-        blocks: [
-          {
-            type: 'text',
-            html: 'The picture at the top of this page is one of the model’s predictions drawn as a surface. The orange peaks are where the flow is fastest, the blue dips are where it’s slowest, and the pins mark the only 12 spots where the model gets a reading.',
           },
           {
             type: 'figure',
             size: 'wide',
-            media: figure('/images/projects/hybrid-flow-reconstruction/hybrid_architecture.png', 'Block diagram. Top row: 12 sensors by 30 time steps, position-aware sensor encoder, SHRED-style LSTM encoder, temporal latent z_T. Bottom row: geometry and flow parameters, geometry encoder, geometry latent z_G. Both latents feed a fusion block and DeepONet branch coefficients; query coordinates pass through Fourier features and the DeepONet trunk; outputs are u, v, and s.', {
-              caption: 'The sensor history and the geometry are encoded separately, fused into the DeepONet branch, and evaluated at any query point by the trunk. The model predicts the velocity components and the speed together, and it keeps the predicted speed consistent with the magnitude of the predicted velocity.',
-              source: 'Figure from the preprint',
-            }),
-          },
-          {
-            type: 'figure',
-            media: figure('/images/projects/hybrid-flow-reconstruction/sensor_layout_example.png', 'Heat map of speed magnitude for an unseen finite-core vortex-wake field over x from 0 to 4 and y from −1 to 1, with 12 numbered sensor positions.', {
-              caption: 'The 12 sensor positions over a vortex-wake field the model hadn’t seen. The dataset varies the obstacle’s position, size, and aspect ratio, along with the shedding frequency and vortex strength.',
+            media: screenshot('/images/projects/cookstove-thermoelectric-regeneration/cookstove-filter-hood-or-room.png', 'Bar chart of the formaldehyde cut with the hood and standing in the room. Weak grip: 4% and 17%. Middle: 35% and 22%. Strong grip: 49% and 22%.', {
+              caption: 'The filter with its hood compared with the same box standing in the room.',
             }),
           },
         ],
@@ -1720,17 +1652,210 @@ export const projects: Project[] = [
           {
             type: 'list',
             items: [
-              'So far we’ve only tested it on a single parameterized vortex-wake dataset in two dimensions.',
+              'Nothing has been built yet, so all of these results come from simulation.',
+              'It doesn’t make smoke safe. The air would still be far over the World Health Organization’s limit of 0.1 mg/m³, and carbon monoxide and most fine soot go right past it, so a chimney or a cleaner stove is better where that’s possible.',
+              'Steam, grease, soot, and pellets wearing out aren’t in the main simulation, and they’d all make it worse. When I checked pellets with only 60% of their capacity left, the cut went from 35% to 25%.',
+              'I read some of the published values in search excerpts and still have to check them against the full papers.',
             ],
+          },
+          {
+            type: 'text',
+            html: 'The next step is measuring how tightly the pellets hold formaldehyde at 1 to 5 parts per million, because that could rule the whole idea out before anyone spends money on building it.',
           },
         ],
       },
     },
-    technologies: ['Python', 'PyTorch', 'DeepONet', 'LSTM'],
+    technologies: ['Python', 'Numerical modeling', 'JavaScript', 'Three.js', 'COMSOL Multiphysics (2025 model)'],
     links: [
-      { label: 'Preprint', href: 'https://doi.org/10.33774/coe-2026-6h7gp-v2', kind: 'paper', note: 'working paper' },
+      { label: 'Interactive 3D version', href: 'https://samuel-asefa.github.io/Thermoelectric-Assisted-Regeneration-of-Aminosilica-Sorbents-for-Cookstove-Aldehyde-Capture/', kind: 'demo' },
+      { label: 'Lightning-talk slides', href: '/images/projects/cookstove-thermoelectric-regeneration/thermoelectric-mit-urtc-presentation.pdf', kind: 'slides', note: 'original version' },
+      { label: 'Simulation code and hardware files', href: 'https://github.com/samuel-asefa/Thermoelectric-Assisted-Regeneration-of-Aminosilica-Sorbents-for-Cookstove-Aldehyde-Capture', kind: 'code' },
+      { label: 'Slides on Zenodo', href: 'https://doi.org/10.5281/zenodo.23328194', kind: 'slides', note: 'original version' },
+      { label: '2025 preprint', href: 'https://doi.org/10.33774/coe-2025-mj9mb', kind: 'paper', note: 'working paper' },
     ],
-    related: ['adaptive-sensor-fusion'],
+    related: ['hybrid-flow-reconstruction', 'adaptive-sensor-fusion'],
+  },
+  {
+    slug: 'hybrid-flow-reconstruction',
+    title: 'Calm Collar for Towers That Shake in the Wind',
+    line: 'I simulated a collar that clamps onto a tower, feels the wind through 12 pressure sensors, and spins two rods to calm the air behind it. A small neural network runs it, and it took away 92% of the shaking in flows it had never seen.',
+    category: 'research',
+    field: 'navy',
+    cutout: {
+      src: '/images/cutouts/cutout-calm-collar.webp',
+      alt: '3D model of the collar on a piece of pipe, with two dark rods held behind it by orange rings. The air coming off the pipe is drawn as an orange and pale blue ribbon that curls into swirls.',
+      scale: 0.96,
+      floats: true,
+    },
+    tags: ['Fluid dynamics', 'Machine learning', 'Simulation'],
+    depth: 'case-study',
+    dates: 'May 2026 – present',
+    start: '2026-05',
+    status: 'Preprint and live 3D demo',
+    summary:
+      'When wind blows past something tall and round, like a rocket or a chimney, swirls of air peel off one side and then the other, and each one tugs it sideways. Two small rods spinning behind the tower can keep those swirls from forming, but only if they’re actually on the sheltered side. I designed a collar that figures out where the wind is coming from using only the pressure on its own skin, and a <a href="https://samuel-asefa.github.io/ParameterizedFlowSurrogate/">3D version that runs in your browser</a> lets you turn the wind and see if it keeps up. It continues a project on reconstructing airflow from a few sensors, and the <a href="#context">next section</a> explains what changed.',
+    role: 'Second of three authors on the preprint; I built the current version',
+    team: 'With Rohan Kunala',
+    mentor: MENTORS.irenov,
+    commitment: '2–4 hours a week',
+    collaborators: ['Rohan Kunala', 'Irenov Joel'],
+    cover: render(
+      '/images/projects/hybrid-flow-reconstruction/calm-collar-rocket.png',
+      'A white rocket on a launch pad next to a rust-colored service tower, with the collar clamped around it about two thirds of the way up. The air behind it is drawn as an orange and pale blue ribbon that stays nearly straight.',
+      {
+        caption:
+          'The collar on a rocket in the 3D wind lab after it has calmed the air down. The swirls behind it have stretched out into a nearly straight ribbon.',
+      },
+    ),
+    facts: [
+      { value: '92%', label: 'less shaking than a bare tower', condition: 'on average, in 18 simulated flows it never trained on' },
+      { value: '12', label: 'pressure sensors', condition: 'all on the collar’s own skin' },
+      { value: '1.0°', label: 'average error in the wind’s direction', condition: 'from noisy readings in 36 test flows' },
+    ],
+    publications: [
+      {
+        title: 'Hybrid DeepONet–SHRED-ROM Framework for Rapid Prediction of Flow Fields Across Geometry Variations',
+        status: 'preprint',
+        statusNote: 'Working paper, version 2 (v1 posted 20 Jul 2026), which covers the original version of the project.',
+        venue: 'Cambridge Open Engage',
+        date: '4 Sep 2026',
+        authors: ['Rohan Kunala', 'Samuel Asefa', 'Irenov Joel'],
+        href: 'https://doi.org/10.33774/coe-2026-6h7gp-v2',
+        doi: '10.33774/coe-2026-6h7gp-v2',
+      },
+    ],
+    sections: {
+      context: {
+        title: 'How this continues the original project',
+        blocks: [
+          {
+            type: 'text',
+            html: 'If you came here from my résumé, the project described there is the original version of this one, which I worked on with Rohan Kunala and our mentor, Irenov Joel. Flow simulations take too long to rerun for every small change in shape, so we trained a neural network to fill in a whole 2D flow from 12 velocity sensors. It read the last 30 steps from each sensor with a SHRED-style LSTM, combined that with the shape of the obstacle in a DeepONet, and predicted the velocity and speed at any point.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: figure('/images/projects/hybrid-flow-reconstruction/hybrid_architecture.png', 'Block diagram. Top row: 12 sensors by 30 time steps, position-aware sensor encoder, SHRED-style LSTM encoder, temporal latent z_T. Bottom row: geometry and flow parameters, geometry encoder, geometry latent z_G. Both latents feed a fusion block and DeepONet branch coefficients; query coordinates pass through Fourier features and the DeepONet trunk; outputs are u, v, and s.', {
+              caption: 'The original network. The sensor history and the geometry are encoded separately, fused into the DeepONet branch, and evaluated at any point by the trunk.',
+              source: 'Figure from the preprint',
+            }),
+          },
+          {
+            type: 'text',
+            html: 'On 20 shapes it never saw in training, its mean relative L₂ error was 0.047, with a median of 0.045. The problem is where the flows came from. I had written a formula that placed the swirls by hand, and the network was trained and tested on that, so those numbers show how well it learned my formula and don’t say much about real air. Its 12 sensors were also floating in the air behind the obstacle, where you couldn’t mount them on anything.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: figure('/images/projects/hybrid-flow-reconstruction/hybrid_reconstruction_example.png', 'Three heat maps side by side for unseen test geometry 0 at time step 60: target speed field, hybrid prediction, and absolute error, with 12 sensor locations marked as white dots. Relative L2 error 0.0477.', {
+              caption: 'One of the original test flows, with the target speed, the network’s prediction, and the error side by side. The white dots are the 12 sensors.',
+              source: 'Figure from the preprint',
+            }),
+          },
+          {
+            type: 'text',
+            html: 'The current version keeps the main idea, which is a network that works out a whole flow from 12 sensors and their recent history. This time I wrote a solver for the real flow equations, checked it against published measurements, and only used sensors you could bolt on. I also gave the network something useful to do with what it senses.',
+          },
+        ],
+      },
+      design: {
+        title: 'How it works',
+        blocks: [
+          {
+            type: 'text',
+            html: 'Those swirls get dangerous when their rhythm matches the way a tower likes to sway, because the motion can build up. It happens to steel chimneys, wind turbine towers, and pipes under the sea, and <a href="https://ntrs.nasa.gov/citations/20100024482">NASA studied it for the Ares I-X rocket</a>, which got a damper at the launch pad.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: render('/images/projects/hybrid-flow-reconstruction/calm-collar-bare-rocket.png', 'The same white rocket on the launch pad without the collar. Separate orange and pale blue swirls trail away behind it, alternating from one side to the other.', {
+              caption: 'The same rocket without the collar. The orange swirls spin one way and the pale ones spin the other, and they keep pulling it from side to side.',
+            }),
+          },
+          {
+            type: 'text',
+            html: 'The collar has 12 small holes around it that measure pressure. An LSTM network in PyTorch reads the last few moments from all 12 and works out three things, which are what the air behind the tower looks like, which way the wind is blowing, and how hard the tower is shaking. A simple rule takes it from there. The collar turns until the rods are behind the tower, spins them faster while it’s still shaking, and slows them down once it’s calm.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot('/images/projects/hybrid-flow-reconstruction/calm-collar-lab.png', 'The wind lab, with the collar on a rocket. Controls for the wind and the collar are on the left, the real air behind the rocket is in the middle with the network’s picture of it floating above as a grid, and the shaking and the collar’s guesses are on the right.', {
+              caption: 'The <a href="https://samuel-asefa.github.io/ParameterizedFlowSurrogate/lab/">wind lab</a>, where you can change the wind and break the sensors. The grid floating on top is what the network thinks the air looks like, and the sheet below it is the real flow. Here the wind had turned 30°, and the collar had already worked out that it was 2° away from facing it.',
+            }),
+          },
+          {
+            type: 'text',
+            html: 'I wrote the flow solver in C with the lattice Boltzmann method. Before using it for anything, I compared how often swirls leave a plain cylinder with measurements that Williamson published in 1989, and the biggest gap was 4.9%.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot('/images/projects/hybrid-flow-reconstruction/calm-collar-solver-check.png', 'Line chart of shedding rate against Reynolds number from 60 to 180. Six orange dots from my solver sit on or just above the curve of measured values.', {
+              caption: 'How often swirls leave a plain cylinder. The line is Williamson’s measurements, and the dots are my solver.',
+            }),
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: render('/images/projects/hybrid-flow-reconstruction/calm-collar-parts.png', 'The collar pulled apart around a gray pipe, with orange rings, cream half-shells for the skin, black clamps and gears, and a motor pod.', {
+              caption: 'The collar sized for a 3-inch pipe, so it can be printed and tested on a bench. The <a href="https://github.com/samuel-asefa/ParameterizedFlowSurrogate/tree/main/site/stl">printable parts</a> are in the repository.',
+            }),
+          },
+        ],
+      },
+      evidence: {
+        title: 'Results in simulation',
+        blocks: [
+          {
+            type: 'text',
+            html: 'I ran the collar in 18 flows it had never seen. Each one started with the collar facing 20 to 45° away from the wind, and then the wind swung another 20 to 40° halfway through. The collar took away 92% of the shaking and 35% of the drag compared with a bare tower, and it used 27% less power than leaving the rods on at full speed.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot('/images/projects/hybrid-flow-reconstruction/calm-collar-shaking.png', 'Bar chart of shaking. Bare tower 0.347, collar switched off 0.418, rods always on 0.275, and the collar running itself 0.026.', {
+              caption: 'Average shaking in the 18 flows, measured as the sideways force on the tower. A collar that’s switched off makes it worse, because the still rods get in the way of the wind.',
+            }),
+          },
+          {
+            type: 'text',
+            html: 'I tested the sensing by itself on 36 other flows, and gave every method the same noisy readings. The network missed 7.9% of the motion in the air behind the tower, compared with 23.5% for looking up the closest match in the training data and 26.6% for a straight-line fit. I also switched off random sensors during training, so with 3 of the 12 dead it still only misses 16.9%.',
+          },
+          {
+            type: 'figure',
+            media: screenshot('/images/projects/hybrid-flow-reconstruction/calm-collar-sensing.png', 'Bar chart of the share of the wake’s motion each method missed. Straight-line fit 26.6%, closest match in memory 23.5%, my network 7.9%, and the best any 24 patterns can do 2.1%.', {
+              caption: 'How much of the motion each method missed. The network draws the air with 24 fixed patterns, so 2.1% is the best it could possibly do.',
+            }),
+          },
+        ],
+      },
+      reflection: {
+        title: 'Limits',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'The simulated wind is slow and smooth, with Reynolds numbers from 60 to 200. Real towers are in the millions, where the air is turbulent, and I haven’t tested the collar there.',
+              'The solver is 2D, so it’s one flat slice of air at the height of the collar, and the tower is held still in it.',
+              'The rods use a lot of power at this speed, and a real collar would also have to estimate the wind speed.',
+              'The network does worst on flows that are already calm, and the hardest one missed 46% of the motion.',
+              'Nothing has been built yet, and I haven’t printed the parts or checked how strong they are.',
+            ],
+          },
+          {
+            type: 'text',
+            html: 'The next step is a small version on a pipe in a wind tunnel, with a force sensor under it.',
+          },
+        ],
+      },
+    },
+    technologies: ['Python', 'PyTorch', 'C', 'LSTM', 'Lattice Boltzmann', 'JavaScript', 'Three.js'],
+    links: [
+      { label: 'Interactive 3D version', href: 'https://samuel-asefa.github.io/ParameterizedFlowSurrogate/', kind: 'demo' },
+      { label: 'Preprint on the original version', href: 'https://doi.org/10.33774/coe-2026-6h7gp-v2', kind: 'paper', note: 'working paper' },
+      { label: 'Solver, network, and controller code', href: 'https://github.com/samuel-asefa/ParameterizedFlowSurrogate', kind: 'code' },
+    ],
+    related: ['adaptive-sensor-fusion', 'rocketry-airbrakes'],
   },
   {
     slug: 'life-expectancy-model',

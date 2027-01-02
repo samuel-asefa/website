@@ -754,6 +754,33 @@
   transform: scale(1.02);
 }
 
+/* The lead study shows a whole scene, which runs to the edges of the panel. */
+.study--scene {
+  align-items: stretch;
+}
+
+.study--scene .study-art {
+  min-height: 30rem;
+  padding: 0;
+}
+
+.study--scene .study-text {
+  align-self: center;
+  padding-left: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.study--scene .media {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.study--scene:hover .media {
+  transform: scale(1.02);
+}
+
 /* ── Teaching ─────────────────────────────────────────────── */
 .teach-grid {
   display: grid;

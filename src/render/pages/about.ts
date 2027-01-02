@@ -52,11 +52,11 @@ const PARTS: { art: string; field: string; cls: string; lead: string; html: stri
     html: `I’m a Co-Founder and Co-President of <a href="https://robozone.world/" target="_blank" rel="noopener">RoboZone</a>, where we teach students computer science, electronics, and robotics in hands-on workshops. I also co-founded <a href="https://turbotutors.org" target="_blank" rel="noopener">TurboTutors</a> and lead engineering at <a href="https://www.vividsenselabs.com/" target="_blank" rel="noopener">VividSense</a>, where we build low-cost assistive devices like <a href="/projects/dexarm.html">DexArm</a> and <a href="/projects/surroundscanner.html">SurroundScanner</a>.`,
   },
   {
-    art: '/images/cutouts/cutout-cookstove-setup.webp',
+    art: '/images/cutouts/cutout-cookstove-filter.webp',
     field: 'ink',
     cls: 'thermal',
     lead: 'As for research,',
-    html: `I work on computational studies with mentors from Cornell, Georgia Tech, and UT Austin. I’m first author of a preprint on <a href="/projects/adaptive-sensor-fusion.html">adaptive sensor fusion for low-cost robots</a> and a co-author of one on <a href="/projects/hybrid-flow-reconstruction.html">flow-field prediction</a>, and I presented my study on <a href="/projects/cookstove-thermoelectric-regeneration.html">thermoelectric filter regeneration</a> in a lightning talk at MIT URTC.`,
+    html: `I work on computational studies with mentors from Cornell, Georgia Tech, and UT Austin. I’m first author of a preprint on <a href="/projects/adaptive-sensor-fusion.html">adaptive sensor fusion for low-cost robots</a> and a co-author of one on <a href="/projects/hybrid-flow-reconstruction.html">predicting airflow from a few sensors</a>, and I presented my study on <a href="/projects/cookstove-thermoelectric-regeneration.html">thermoelectric filter regeneration</a> in a lightning talk at MIT URTC.`,
   },
   {
     art: '',

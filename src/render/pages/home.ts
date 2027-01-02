@@ -128,11 +128,12 @@ const panel = ({ slug, size, art }: (typeof FEATURED)[number]): string => {
 </article>`;
 };
 
-const study = (slug: string, sizes: string, cls = ''): string => {
+/** `scene` fills the picture side with the project's cover in place of its cutout. */
+const study = (slug: string, sizes: string, cls = '', scene = false): string => {
   const p = must(slug);
   const href = projectPageUrl(p);
   return `<article class="study ${cls}">
-  <a class="study-art${cls ? '' : ` field-${p.field ?? 'mist'}`}" href="${href}" tabindex="-1" aria-hidden="true">${p.cutout ? cutout(p.cutout.src, '', { sizes }) : p.cover ? img({ ...p.cover, alt: '' }, { sizes, crop: false }) : ''}</a>
+  <a class="study-art${cls ? '' : ` field-${p.field ?? 'mist'}`}" href="${href}" tabindex="-1" aria-hidden="true">${p.cutout && !scene ? cutout(p.cutout.src, '', { sizes }) : p.cover ? img({ ...p.cover, alt: '' }, { sizes, crop: false }) : ''}</a>
   <div class="study-text">
     <h3><a href="${href}">${esc(p.title)}</a></h3>
     <p>${esc(p.line)}</p>
@@ -190,7 +191,7 @@ export const renderHome = (): string => {
   <div class="wrap">
     ${sectionHeader({ title: 'Research', id: 'research-title', after: button('/projects.html?category=research', 'All Research', { primary: false }) })}
     <div class="studies">
-      ${study('cookstove-thermoelectric-regeneration', '(min-width: 900px) 620px, 90vw', 'study--lead field-ink')}
+      ${study('cookstove-thermoelectric-regeneration', '(min-width: 900px) 900px, 130vw', 'study--lead study--scene field-ink', true)}
       ${study('hybrid-flow-reconstruction', '(min-width: 900px) 600px, 92vw')}
       ${study('adaptive-sensor-fusion', '(min-width: 900px) 600px, 92vw')}
     </div>
