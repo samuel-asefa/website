@@ -876,7 +876,75 @@
     "mtime": 1798776394878.7876,
     "bytes": 98780
   },
-  "/images/projects/amharicquest/amharicquest-fidel-chart.webp": {
+  "/images/projects/amharicquest/amharicquest-calendar.webp": {
+    "w": 2016,
+    "h": 1260,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2016
+    ],
+    "base": "/media/amharicquest-calendar-webp",
+    "share": "/media/share/amharicquest-calendar-webp.jpg",
+    "mtime": 1798863705995.1924,
+    "bytes": 100482
+  },
+  "/images/projects/amharicquest/amharicquest-clock.webp": {
+    "w": 2016,
+    "h": 1260,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2016
+    ],
+    "base": "/media/amharicquest-clock-webp",
+    "share": "/media/share/amharicquest-clock-webp.jpg",
+    "mtime": 1798863705881.2566,
+    "bytes": 82422
+  },
+  "/images/projects/amharicquest/amharicquest-conversation.webp": {
+    "w": 2240,
+    "h": 1720,
+    "color": "#e8f8e8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2240
+    ],
+    "base": "/media/amharicquest-conversation-webp",
+    "share": "/media/share/amharicquest-conversation-webp.jpg",
+    "mtime": 1798863705708.3865,
+    "bytes": 81552
+  },
+  "/images/projects/amharicquest/amharicquest-games.webp": {
+    "w": 2240,
+    "h": 1400,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2240
+    ],
+    "base": "/media/amharicquest-games-webp",
+    "share": "/media/share/amharicquest-games-webp.jpg",
+    "mtime": 1798863785621.0562,
+    "bytes": 117440
+  },
+  "/images/projects/amharicquest/amharicquest-landing-dark.webp": {
     "w": 2880,
     "h": 1800,
     "color": "#181818",
@@ -888,62 +956,12 @@
       1800,
       2400
     ],
-    "base": "/media/amharicquest-fidel-chart-webp",
-    "share": "/media/share/amharicquest-fidel-chart-webp.jpg",
-    "mtime": 1794064546000,
-    "bytes": 112106
+    "base": "/media/amharicquest-landing-dark-webp",
+    "share": "/media/share/amharicquest-landing-dark-webp.jpg",
+    "mtime": 1798863704265.168,
+    "bytes": 127758
   },
-  "/images/projects/amharicquest/amharicquest-fidel-family.webp": {
-    "w": 1760,
-    "h": 1092,
-    "color": "#f8f8f8",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1760
-    ],
-    "base": "/media/amharicquest-fidel-family-webp",
-    "share": "/media/share/amharicquest-fidel-family-webp.jpg",
-    "mtime": 1794064736000,
-    "bytes": 93784
-  },
-  "/images/projects/amharicquest/amharicquest-fidel.webp": {
-    "w": 2880,
-    "h": 1800,
-    "color": "#f8f8e8",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1800,
-      2400
-    ],
-    "base": "/media/amharicquest-fidel-webp",
-    "share": "/media/share/amharicquest-fidel-webp.jpg",
-    "mtime": 1794064540000,
-    "bytes": 226018
-  },
-  "/images/projects/amharicquest/amharicquest-home-dark.webp": {
-    "w": 2880,
-    "h": 1800,
-    "color": "#181818",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1800,
-      2400
-    ],
-    "base": "/media/amharicquest-home-dark-webp",
-    "share": "/media/share/amharicquest-home-dark-webp.jpg",
-    "mtime": 1794064504000,
-    "bytes": 199778
-  },
-  "/images/projects/amharicquest/amharicquest-home.webp": {
+  "/images/projects/amharicquest/amharicquest-landing.webp": {
     "w": 2880,
     "h": 1800,
     "color": "#f8f8f8",
@@ -955,145 +973,173 @@
       1800,
       2400
     ],
-    "base": "/media/amharicquest-home-webp",
-    "share": "/media/share/amharicquest-home-webp.jpg",
-    "mtime": 1794064500000,
-    "bytes": 256368
+    "base": "/media/amharicquest-landing-webp",
+    "share": "/media/share/amharicquest-landing-webp.jpg",
+    "mtime": 1798863704036.6543,
+    "bytes": 145136
   },
-  "/images/projects/amharicquest/amharicquest-journey.webp": {
-    "w": 2880,
-    "h": 2760,
-    "color": "#f8f8e8",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1800,
-      2400
-    ],
-    "base": "/media/amharicquest-journey-webp",
-    "share": "/media/share/amharicquest-journey-webp.jpg",
-    "mtime": 1794064636000,
-    "bytes": 237236
-  },
-  "/images/projects/amharicquest/amharicquest-lesson-complete.webp": {
-    "w": 2880,
-    "h": 2160,
-    "color": "#f8f8e8",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1800,
-      2400
-    ],
-    "base": "/media/amharicquest-lesson-complete-webp",
-    "share": "/media/share/amharicquest-lesson-complete-webp.jpg",
-    "mtime": 1794064782000,
-    "bytes": 156016
-  },
-  "/images/projects/amharicquest/amharicquest-lesson-flashcard.webp": {
+  "/images/projects/amharicquest/amharicquest-lessons.webp": {
     "w": 2880,
     "h": 1800,
-    "color": "#f8f8e8",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1800,
-      2400
-    ],
-    "base": "/media/amharicquest-lesson-flashcard-webp",
-    "share": "/media/share/amharicquest-lesson-flashcard-webp.jpg",
-    "mtime": 1794064756000,
-    "bytes": 81158
-  },
-  "/images/projects/amharicquest/amharicquest-lesson-intro.webp": {
-    "w": 2880,
-    "h": 1800,
-    "color": "#f8f8e8",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1800,
-      2400
-    ],
-    "base": "/media/amharicquest-lesson-intro-webp",
-    "share": "/media/share/amharicquest-lesson-intro-webp.jpg",
-    "mtime": 1794064752000,
-    "bytes": 71370
-  },
-  "/images/projects/amharicquest/amharicquest-lesson-quiz.webp": {
-    "w": 2880,
-    "h": 1800,
-    "color": "#f8f8e8",
-    "widths": [
-      160,
-      480,
-      800,
-      1200,
-      1800,
-      2400
-    ],
-    "base": "/media/amharicquest-lesson-quiz-webp",
-    "share": "/media/share/amharicquest-lesson-quiz-webp.jpg",
-    "mtime": 1794064762000,
-    "bytes": 103060
-  },
-  "/images/projects/amharicquest/amharicquest-mobile-home.webp": {
-    "w": 1170,
-    "h": 2532,
     "color": "#f8f8f8",
     "widths": [
       160,
       480,
       800,
-      1170
+      1200,
+      1800,
+      2400
     ],
-    "base": "/media/amharicquest-mobile-home-webp",
-    "share": "/media/share/amharicquest-mobile-home-webp.jpg",
-    "mtime": 1794064674000,
-    "bytes": 168022
+    "base": "/media/amharicquest-lessons-webp",
+    "share": "/media/share/amharicquest-lessons-webp.jpg",
+    "mtime": 1798863704849.8186,
+    "bytes": 141588
   },
-  "/images/projects/amharicquest/amharicquest-mobile-journey.webp": {
-    "w": 1170,
-    "h": 2532,
-    "color": "#180808",
+  "/images/projects/amharicquest/amharicquest-letter-b.webp": {
+    "w": 2400,
+    "h": 1500,
+    "color": "#f8f8f8",
     "widths": [
       160,
       480,
       800,
-      1170
+      1200,
+      1800,
+      2400
     ],
-    "base": "/media/amharicquest-mobile-journey-webp",
-    "share": "/media/share/amharicquest-mobile-journey-webp.jpg",
-    "mtime": 1794064678000,
-    "bytes": 106520
+    "base": "/media/amharicquest-letter-b-webp",
+    "share": "/media/share/amharicquest-letter-b-webp.jpg",
+    "mtime": 1798863705293.5754,
+    "bytes": 65662
   },
-  "/images/projects/amharicquest/amharicquest-mobile-quiz.webp": {
-    "w": 1170,
-    "h": 2532,
-    "color": "#f8f8e8",
+  "/images/projects/amharicquest/amharicquest-letter-sets.webp": {
+    "w": 2880,
+    "h": 1800,
+    "color": "#f8f8f8",
     "widths": [
       160,
       480,
       800,
-      1170
+      1200,
+      1800,
+      2400
     ],
-    "base": "/media/amharicquest-mobile-quiz-webp",
-    "share": "/media/share/amharicquest-mobile-quiz-webp.jpg",
-    "mtime": 1794064686000,
-    "bytes": 111226
+    "base": "/media/amharicquest-letter-sets-webp",
+    "share": "/media/share/amharicquest-letter-sets-webp.jpg",
+    "mtime": 1798863705077.7993,
+    "bytes": 160084
+  },
+  "/images/projects/amharicquest/amharicquest-mistake.webp": {
+    "w": 2240,
+    "h": 1400,
+    "color": "#f8f8c8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2240
+    ],
+    "base": "/media/amharicquest-mistake-webp",
+    "share": "/media/share/amharicquest-mistake-webp.jpg",
+    "mtime": 1798863705478.697,
+    "bytes": 50382
+  },
+  "/images/projects/amharicquest/amharicquest-numbers.webp": {
+    "w": 2016,
+    "h": 1260,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2016
+    ],
+    "base": "/media/amharicquest-numbers-webp",
+    "share": "/media/share/amharicquest-numbers-webp.jpg",
+    "mtime": 1798863706093.868,
+    "bytes": 60696
+  },
+  "/images/projects/amharicquest/amharicquest-phone-conversation.webp": {
+    "w": 780,
+    "h": 1560,
+    "color": "#e8f8e8",
+    "widths": [
+      160,
+      480,
+      780
+    ],
+    "base": "/media/amharicquest-phone-conversation-webp",
+    "share": "/media/share/amharicquest-phone-conversation-webp.jpg",
+    "mtime": 1798863705771.6538,
+    "bytes": 65196
+  },
+  "/images/projects/amharicquest/amharicquest-phone-landing.webp": {
+    "w": 780,
+    "h": 1688,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      780
+    ],
+    "base": "/media/amharicquest-phone-landing-webp",
+    "share": "/media/share/amharicquest-phone-landing-webp.jpg",
+    "mtime": 1798863704333.873,
+    "bytes": 68362
+  },
+  "/images/projects/amharicquest/amharicquest-phone-letters.webp": {
+    "w": 780,
+    "h": 1688,
+    "color": "#e8f8e8",
+    "widths": [
+      160,
+      480,
+      780
+    ],
+    "base": "/media/amharicquest-phone-letters-webp",
+    "share": "/media/share/amharicquest-phone-letters-webp.jpg",
+    "mtime": 1798863705151.3855,
+    "bytes": 82320
+  },
+  "/images/projects/amharicquest/amharicquest-phone-today.webp": {
+    "w": 780,
+    "h": 1688,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      780
+    ],
+    "base": "/media/amharicquest-phone-today-webp",
+    "share": "/media/share/amharicquest-phone-today-webp.jpg",
+    "mtime": 1798863704634.2683,
+    "bytes": 62952
+  },
+  "/images/projects/amharicquest/amharicquest-popped-sounds.webp": {
+    "w": 2016,
+    "h": 1260,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2016
+    ],
+    "base": "/media/amharicquest-popped-sounds-webp",
+    "share": "/media/share/amharicquest-popped-sounds-webp.jpg",
+    "mtime": 1798863785717.3296,
+    "bytes": 48564
   },
   "/images/projects/amharicquest/amharicquest-practice.webp": {
     "w": 2880,
     "h": 1800,
-    "color": "#180808",
+    "color": "#f8f8f8",
     "widths": [
       160,
       480,
@@ -1104,12 +1150,12 @@
     ],
     "base": "/media/amharicquest-practice-webp",
     "share": "/media/share/amharicquest-practice-webp.jpg",
-    "mtime": 1794064554000,
-    "bytes": 132336
+    "mtime": 1798863706300.3508,
+    "bytes": 121922
   },
-  "/images/projects/amharicquest/amharicquest-profile.webp": {
+  "/images/projects/amharicquest/amharicquest-progress.webp": {
     "w": 2880,
-    "h": 3178,
+    "h": 1800,
     "color": "#f8f8f8",
     "widths": [
       160,
@@ -1119,15 +1165,32 @@
       1800,
       2400
     ],
-    "base": "/media/amharicquest-profile-webp",
-    "share": "/media/share/amharicquest-profile-webp.jpg",
-    "mtime": 1794064558000,
-    "bytes": 388764
+    "base": "/media/amharicquest-progress-webp",
+    "share": "/media/share/amharicquest-progress-webp.jpg",
+    "mtime": 1798863706695.221,
+    "bytes": 92156
   },
-  "/images/projects/amharicquest/amharicquest-signup.webp": {
+  "/images/projects/amharicquest/amharicquest-sentence.webp": {
+    "w": 2240,
+    "h": 1400,
+    "color": "#f8f8c8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2240
+    ],
+    "base": "/media/amharicquest-sentence-webp",
+    "share": "/media/share/amharicquest-sentence-webp.jpg",
+    "mtime": 1798863705567.5935,
+    "bytes": 26578
+  },
+  "/images/projects/amharicquest/amharicquest-today.webp": {
     "w": 2880,
     "h": 1800,
-    "color": "#f8f8e8",
+    "color": "#f8f8f8",
     "widths": [
       160,
       480,
@@ -1136,10 +1199,44 @@
       1800,
       2400
     ],
-    "base": "/media/amharicquest-signup-webp",
-    "share": "/media/share/amharicquest-signup-webp.jpg",
-    "mtime": 1794064560000,
-    "bytes": 197290
+    "base": "/media/amharicquest-today-webp",
+    "share": "/media/share/amharicquest-today-webp.jpg",
+    "mtime": 1798863704564.6343,
+    "bytes": 161298
+  },
+  "/images/projects/amharicquest/amharicquest-word-card.webp": {
+    "w": 2240,
+    "h": 1400,
+    "color": "#f8f8c8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2240
+    ],
+    "base": "/media/amharicquest-word-card-webp",
+    "share": "/media/share/amharicquest-word-card-webp.jpg",
+    "mtime": 1798863705379.5674,
+    "bytes": 20488
+  },
+  "/images/projects/amharicquest/amharicquest-word-list.webp": {
+    "w": 2880,
+    "h": 1800,
+    "color": "#f8f8f8",
+    "widths": [
+      160,
+      480,
+      800,
+      1200,
+      1800,
+      2400
+    ],
+    "base": "/media/amharicquest-word-list-webp",
+    "share": "/media/share/amharicquest-word-list-webp.jpg",
+    "mtime": 1798863706525.797,
+    "bytes": 163908
   },
   "/images/projects/circuitspace/circuitspace-2025.png": {
     "w": 2880,

@@ -63,7 +63,7 @@ const PARTS: { art: string; field: string; cls: string; lead: string; html: stri
     field: 'green',
     cls: 'fidel',
     lead: 'Away from engineering,',
-    html: `I’m really into geography and history. I won first place in Geographeud at the 2022 International Geography Bee, I like playing JetPunk and Sporcle quizzes, and I built <a href="/projects/amharicquest.html">AmharicQuest</a> to help people learn Amharic and its Fidel script.`,
+    html: `I’m really into geography and history. I won first place in Geographeud at the 2022 International Geography Bee, I like playing JetPunk and Sporcle quizzes, and I built <a href="/projects/amharicquest.html">AmharicQuest</a> to help people learn to read and speak Amharic.`,
   },
 ];
 

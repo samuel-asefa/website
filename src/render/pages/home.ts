@@ -71,7 +71,7 @@ const FEATURED: { slug: string; size: 'tall' | 'side' | 'wide' | 'half'; art?: {
   { slug: 'roboroute', size: 'wide' },
   { slug: 'sciolytics', size: 'wide' },
   { slug: 'dexarm', size: 'half' },
-  { slug: 'amharicquest', size: 'half' },
+  { slug: 'amharicquest', size: 'half', art: { src: '/images/projects/amharicquest/amharicquest-phone-landing.webp', alt: 'The AmharicQuest home page on a phone' } },
 ];
 
 const EXPLORE: { href: string; field: Field; art: string; title: string; text: string; cls: string }[] = [

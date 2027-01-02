@@ -508,13 +508,17 @@
   transform: scale(1.03);
 }
 
-.panel--amharicquest .art {
-  inset: 2.25rem auto auto 60%;
-  width: 78%;
+/* The app on a phone, running off the bottom edge below the letter. */
+.panel--amharicquest .cutout {
+  top: 2.25rem;
+  bottom: auto;
+  width: clamp(12rem, 72%, 14rem);
+  height: auto;
+  border-radius: 12px;
 }
 
-.panel--amharicquest:hover .media {
-  transform: translateX(-4%);
+.panel--amharicquest:hover .cutout {
+  transform: translateY(-3%);
 }
 
 @media (min-width: 1381px) {
@@ -620,8 +624,7 @@
     height: 62vw;
   }
 
-  .panel--wide .art,
-  .panel--amharicquest .art {
+  .panel--wide .art {
     inset: 0 auto auto var(--gutter);
     width: 100%;
   }
@@ -633,6 +636,16 @@
 
   .panel--half .cutout {
     height: 100%;
+  }
+
+  .panel--amharicquest .panel-art {
+    height: 92vw;
+  }
+
+  .panel--amharicquest .cutout {
+    top: 0;
+    width: 54vw;
+    height: auto;
   }
 }
 

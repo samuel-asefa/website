@@ -994,34 +994,39 @@ export const projects: Project[] = [
   {
     slug: 'amharicquest',
     title: 'AmharicQuest',
-    line: 'I made this app for learning Amharic, and it starts with the script, the Fidel, and builds up to words like greetings and colors.',
+    line: 'I made this app for learning to read and speak Amharic. It starts with the letters and builds up to sentences and whole conversations.',
     category: 'software',
-    field: 'yellow',
+    field: 'green',
     tags: ['Web app', 'Language'],
-    depth: 'overview',
-    dates: 'Jan 2025 – 2026',
+    depth: 'case-study',
+    dates: 'Jan 2025 – present',
     start: '2025-01',
-    status: 'Live',
+    status: 'Live, version 2.1',
     summary:
-      'AmharicQuest teaches Amharic starting with its script, the Fidel. You learn all 34 letter families in their seven vowel orders, which comes to 238 characters with romanization, and then work through 12 lessons that teach 67 words. There are quizzes and a speed round for practice, and the app keeps track of your streak, XP, and badges.',
+      'AmharicQuest is a free app that teaches Amharic from the very first letter. Its alphabet, the Fidel, has 34 letter families with seven vowel forms each, which comes to 238 letters, and you can learn them in short sets and write every one by hand. Then there are 25 lessons with 299 words and 100 sentences, 10 conversations you play a part in, and 14 guides to things like grammar, manners, coffee, and the Ethiopian clock.',
     role: 'Designer and Developer',
     team: 'Solo',
     cover: screenshot(
-      '/images/projects/amharicquest/amharicquest-home.webp',
-      'The AmharicQuest home screen in light mode. A green banner reads “Next stop: Harar” with Continue quest and View journey buttons, above tiles for the daily goal, an 8-day streak, level 4, and 30 of 67 words.',
+      '/images/projects/amharicquest/amharicquest-landing.webp',
+      'The AmharicQuest home page, with the headline “Learn to read and speak Amharic” over green highlands and a red sun. A card beside it shows the letter ቡ, bu, with its vowel mark in red and the seven forms of the letter underneath.',
       {
-        caption: 'The home screen shows your next stop on the journey, your daily goal, and your streak.',
+        caption: 'The AmharicQuest home page. The red part of the letter is its vowel.',
         narrow: {
-          src: '/images/projects/amharicquest/amharicquest-mobile-home.webp',
-          alt: 'The AmharicQuest home screen on a phone, with a green “Next stop: Harar” card, Continue quest and View journey buttons, daily goal and streak tiles, and a tab bar along the bottom.',
-          focus: '50% 17%',
+          src: '/images/projects/amharicquest/amharicquest-phone-landing.webp',
+          alt: 'The AmharicQuest home page on a phone, with the headline “Learn to read and speak Amharic,” Start learning and Read the guide buttons, and the letter ቡ with its vowel mark in red.',
+          focus: '50% 0%',
         },
       },
     ),
-    technologies: ['TypeScript', 'Firebase'],
+    facts: [
+      { value: '299', label: 'words across 25 lessons', condition: 'with 100 sentences to build' },
+      { value: '238', label: 'letters you can write by hand', condition: 'in 34 families with seven forms each' },
+      { value: '10', label: 'conversations to play through', condition: 'from meeting someone to seeing a doctor' },
+    ],
+    technologies: ['TypeScript', 'Next.js', 'React', 'Tailwind CSS', 'Firebase', 'Python'],
     links: [
       { label: 'Open AmharicQuest', href: 'https://amharicquest.vercel.app/', kind: 'demo' },
-      { label: 'Source', href: 'https://github.com/samuel-asefa/AmharicQuest', kind: 'code' },
+      { label: 'Source', href: 'https://github.com/amharicquest/AmharicQuest', kind: 'code' },
     ],
     sections: {
       design: {
@@ -1029,122 +1034,161 @@ export const projects: Project[] = [
         blocks: [
           {
             type: 'text',
-            html: 'The course is set up as a trip across Ethiopia, where each of the 12 stops is a city with a short lesson on one topic, like greetings in Addis Ababa or colors in Harar.',
+            html: 'Every Amharic letter is a consonant with a vowel built in, so once you know a letter’s basic shape, you can learn the small change that each of the seven vowels makes to it. AmharicQuest shows that change in color. You can open any letter to see its seven forms and some words that use it, and then practice writing it yourself.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+                '/images/projects/amharicquest/amharicquest-letter-b.webp',
+                'The letter b in AmharicQuest. The form ቡ, bu, is large on a green card with its vowel mark in yellow, above its seven forms and the words for coffee, train, and Wednesday. On the right, the same letter is partly written by hand on a pad that says 60% filled in.',
+                { caption: 'Writing the letter ቡ, which is the first letter in the word for coffee. The app checks how much of the shape you’ve filled in and how much went outside of it.' },
+              ),
+          },
+          {
+            type: 'text',
+            html: 'There are seven short sets of letters, and I put them in an order that lets you read real words as early as possible. After the first four families you can already read ሰላም, which means hello. You don’t have to finish the alphabet before you start the lessons either, because every word is also written in English letters.',
           },
           {
             type: 'figures',
             media: [
               screenshot(
-                '/images/projects/amharicquest/amharicquest-journey.webp',
-                'The journey map in light mode. Unit 1, First Steps, is complete with four gold stops (Addis Ababa, Bahir Dar, Gondar, and Lalibela), and in Unit 2 the green Harar stop is marked Up next above a Start lesson card.',
-                {
-                  caption: 'On the journey map, finished stops turn gold and the next one is marked Up next.',
-                  ratio: '16 / 10',
-                  focus: 'top',
-                  narrow: {
-                    src: '/images/projects/amharicquest/amharicquest-mobile-journey.webp',
-                    alt: 'The journey map on a phone in dark mode, showing Unit 2, Everyday Life. Jimma is done, Harar is marked Up next, and Hawassa and Arba Minch are still locked.',
-                  },
-                },
+                '/images/projects/amharicquest/amharicquest-letter-sets.webp',
+                'The Letters page, with two of seven sets finished. Cards below show the letters in each set, starting with Enough for hello and Mother and father.',
+                { caption: 'The letter sets, which each tell you how many words you’ll be able to read.', narrow: { src: '/images/projects/amharicquest/amharicquest-phone-letters.webp', alt: 'The Letters page on a phone, with two of seven sets finished and the first set, Enough for hello, marked done.', focus: 'top' }, ratio: '16 / 10', focus: 'top' },
               ),
               screenshot(
-                '/images/projects/amharicquest/amharicquest-lesson-intro.webp',
-                'The start screen for stop 6, Harar, on the topic Colors. It lists 6 words, 10 challenges, and +45 XP, shows the six color words in Amharic, and has a Let’s go button.',
-                { caption: 'Each lesson opens with the words you’re about to learn.' },
+                '/images/projects/amharicquest/amharicquest-today.webp',
+                'The home screen for someone partway through the course. It greets them in Amharic with the Ethiopian date, and shows lesson 6, Food and coffee, next to a daily goal and eight days in a row.',
+                { caption: 'Once you’ve started, the home screen shows your next lesson, your daily goal, and the date in Ethiopia.', narrow: { src: '/images/projects/amharicquest/amharicquest-phone-today.webp', alt: 'The home screen on a phone, with a good evening greeting in Amharic and lesson 6, Food and coffee, ready to start.', focus: 'top' }, ratio: '16 / 10', focus: 'top' },
               ),
             ],
           },
           {
             type: 'text',
-            html: 'A lesson starts with flashcards for the new words and then quizzes you on them, and at the end you see the XP you earned, your accuracy, and your best combo.',
+            html: 'The 25 lessons are grouped into six units, from greeting people to saying what hurts. Each one gives you a tip about how the language works and about a dozen new words, and then it asks you about them in a few different ways until you’re building whole sentences. If you miss something, it shows you the word letter by letter, and you get that question once more before the lesson ends.',
           },
           {
             type: 'figures',
             media: [
               screenshot(
-                '/images/projects/amharicquest/amharicquest-lesson-flashcard.webp',
-                'A flashcard for new word 1 of 6. The green card shows the meaning, Red, with the Fidel letters ቀ and ይ that spell ቀይ (Qey), above Flip and Next buttons.',
-                { caption: 'Flashcards come first, and each one breaks the word into its Fidel letters.' },
+                '/images/projects/amharicquest/amharicquest-lessons.webp',
+                'The Lessons page, with 5 of 25 lessons finished. The first unit, First words, lists Say hello, Ask anything, People, and Family, which are all checked off.',
+                { caption: 'The lessons, which you can take in order or skip around in.', ratio: '16 / 10', focus: 'top' },
               ),
               screenshot(
-                '/images/projects/amharicquest/amharicquest-lesson-quiz.webp',
-                'A quiz question asking what ጥቁር (Tiqur) means. Black is selected and marked correct, and a green bar along the bottom says “Spot on!”',
-                {
-                  caption: 'Quiz questions go both ways, from Amharic to English and back.',
-                  narrow: {
-                    src: '/images/projects/amharicquest/amharicquest-mobile-quiz.webp',
-                    alt: 'A quiz question on a phone asking how to say Father in Amharic. The answer አባት (Abat) is marked correct, and a green bar along the bottom says “Well done!”',
-                  },
-                },
+                '/images/projects/amharicquest/amharicquest-word-card.webp',
+                'The back of a word card in the food and coffee lesson. It says Coffee, with the letters ቡ, bu, and ና, na, underneath.',
+                { caption: 'The back of a word card, with the sound of each letter.' },
               ),
               screenshot(
-                '/images/projects/amharicquest/amharicquest-lesson-complete.webp',
-                'The Lesson complete screen with a gold crown, 55 XP earned, 100% accuracy, a best combo of 10, a notice for reaching level 5, and the six words learned.',
-                { caption: 'The results screen after a lesson with no mistakes.', ratio: '16 / 10', focus: 'top' },
+                '/images/projects/amharicquest/amharicquest-mistake.webp',
+                'A question asking what እንጀራ, injera, means. Tea is marked wrong in red and Injera is marked right in green, and a panel below spells the word letter by letter and says it’s the soft, sour flatbread that is plate, spoon and meal.',
+                { caption: 'After a wrong answer, you see the word broken down and a note about it.' },
+              ),
+              screenshot(
+                '/images/projects/amharicquest/amharicquest-sentence.webp',
+                'A question that says Build the sentence, I want coffee. The Amharic word for coffee is in place, and three other word tiles are left to choose from.',
+                { caption: 'Building “I want coffee” out of Amharic words.' },
               ),
             ],
           },
           {
             type: 'text',
-            html: 'The Fidel section teaches the script itself. Every character is a consonant plus a vowel, so once you know the 34 base shapes and the seven ways each one changes, you can read all 238 characters. You can study one letter family at a time or search the full chart.',
+            html: 'In the conversations, someone says a line and you pick what to say back, like when you’re ordering coffee, stopping a taxi, or getting a seller to bring their price down. Amharic changes depending on whether you’re speaking to a man or a woman, so you can switch which one you are, and the words that change are underlined in red.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+                '/images/projects/amharicquest/amharicquest-conversation.webp',
+                'A conversation at the market. The seller asks what you want, you ask for tomatoes, and she asks how many kilos. Below it says Say “Two kilos. What’s the price?” with three Amharic replies to pick from.',
+                { caption: 'Buying tomatoes at the market.', narrow: { src: '/images/projects/amharicquest/amharicquest-phone-conversation.webp', alt: 'The market conversation on a phone. The seller asks how many kilos, and there are three Amharic replies to pick from.' } },
+              ),
+          },
+          {
+            type: 'text',
+            html: 'The guides are for everything a lesson can’t fit. In Ethiopia the day starts counting at sunrise, so noon is six o’clock, and the year has twelve months of 30 days plus a short thirteenth one at the end. You can turn the clock, look up your birthday on the Ethiopian calendar, or type in any number to see how it’s said and how it’s written in the old Ge’ez numerals.',
           },
           {
             type: 'figures',
             media: [
               screenshot(
-                '/images/projects/amharicquest/amharicquest-fidel.webp',
-                'The Fidel page. A dark panel titled “One consonant, seven vowels” shows the letter ለ in each of its seven forms, above cards for the seven vowel orders.',
-                { caption: 'The Fidel page shows how one consonant changes shape for each vowel.' },
+                '/images/projects/amharicquest/amharicquest-clock.webp',
+                'The guide to telling time. A yellow clock with Ethiopian hours around a smaller regular clock is set to 12:00 p.m., and it says that in Ethiopia it is 6 o’clock.',
+                { caption: 'The clock, set to noon.' },
               ),
               screenshot(
-                '/images/projects/amharicquest/amharicquest-fidel-family.webp',
-                'The sh family card, showing ሸ in all seven vowel orders (shä, shu, shi, sha, she, shə, and sho) with an example sound for each, and a Drill the Fidel button.',
-                { caption: 'Opening a family shows all seven forms with a sound for each one.' },
+                '/images/projects/amharicquest/amharicquest-calendar.webp',
+                'The guide to the calendar. It shows today as ታኅሣሥ 23, 2019, with thirteen small tiles for the months and a place to type in a birthday.',
+                { caption: 'January 1, 2027 is in the year 2019 on the Ethiopian calendar.' },
               ),
               screenshot(
-                '/images/projects/amharicquest/amharicquest-fidel-chart.webp',
-                'The full Fidel chart in dark mode, a grid with a row for each consonant sound and a column for each of the seven vowels, with the romanization under every character.',
-                { caption: 'The full chart, which you can search by sound or by pasting in a character.' },
+                '/images/projects/amharicquest/amharicquest-popped-sounds.webp',
+                'The guide to the popped sounds, with a table of five plain consonants, the popped version of each one, and a word that uses it.',
+                { caption: 'Five sounds that English doesn’t have, next to the ones they’re closest to.' },
+              ),
+              screenshot(
+                '/images/projects/amharicquest/amharicquest-numbers.webp',
+                'The guide to numbers, with 125 split into its three Amharic words, meto, haya, and amist, and written in Ge’ez numerals below.',
+                { caption: 'The number 125 in words and in Ge’ez numerals.' },
               ),
             ],
           },
           {
             type: 'text',
-            html: 'Practice has four modes, from matching meanings to a 60-second speed round that mixes everything. Your profile tracks your streak, XP, level, and badges, along with a chart of the last two weeks.',
+            html: 'To help you remember words, the app brings them back after one day, then three, then a week, and a word you get wrong comes back the next day. You can also practice by reading, spelling, matching letters to their sounds, or racing the clock for a minute, and there’s a list of all 299 words that you can search in English, in Amharic, or by how they sound.',
           },
           {
             type: 'figures',
             media: [
               screenshot(
                 '/images/projects/amharicquest/amharicquest-practice.webp',
-                'The Practice page in dark mode. Stats for accuracy, best combo, and best sprint sit above four modes (Meaning match, Say it in Amharic, Fidel drill, and Speed round), with Speed round selected.',
-                { caption: 'The practice page with its four modes.' },
+                'The Practice page, with a yellow card that says 12 words to review and a Review now button.',
+                { caption: 'The practice page, with the words that are due for review today.', ratio: '16 / 10', focus: 'top' },
               ),
               screenshot(
-                '/images/projects/amharicquest/amharicquest-profile.webp',
-                'The profile page for a guest learner at level 4, with cards for an 8-day streak, 660 XP, 30 words, 5 lessons, 88% accuracy, and a best combo of 17, then a two-week activity chart and a grid of badges.',
-                { caption: 'The profile, with stats, recent activity, and badges.', ratio: '16 / 10', focus: 'top' },
+                '/images/projects/amharicquest/amharicquest-games.webp',
+                'The five practice games on colored cards: Read it, Say it, Spell it, Letters, and Speed round, each with a small example.',
+                { caption: 'The practice games.' },
+              ),
+              screenshot(
+                '/images/projects/amharicquest/amharicquest-word-list.webp',
+                'The word list, with a search box, buttons for topics like greetings, food, and animals, and cards for each word.',
+                { caption: 'The word list, sorted by topic.', ratio: '16 / 10', focus: 'top' },
+              ),
+              screenshot(
+                '/images/projects/amharicquest/amharicquest-progress.webp',
+                'The progress page for a learner at level 5, with eight days in a row, 61 of 299 words, 5 of 25 lessons, 12 letters written, and a bar chart of the last two weeks.',
+                { caption: 'The progress page.', ratio: '16 / 10', focus: 'top' },
               ),
             ],
+          },
+        ],
+      },
+      process: {
+        title: 'How I built it',
+        blocks: [
+          {
+            type: 'text',
+            html: 'My previous version had 12 lessons and 67 words, and it was mostly flashcards and quizzes. For version 2, I rebuilt the course and the design around getting to real sentences and conversations, and I used green, yellow, and red for the whole app. The logo is a compass shaped like a Q.',
+          },
+          {
+            type: 'figure',
+            size: 'wide',
+            media: screenshot(
+                '/images/projects/amharicquest/amharicquest-landing-dark.webp',
+                'The AmharicQuest home page in dark mode, with dark red highlands under an orange sun and the letter ቡ in white with its vowel mark in red.',
+                { caption: 'The home page in dark mode.' },
+              ),
           },
           {
             type: 'text',
-            html: 'You can use AmharicQuest as a guest, which saves your progress on your device, or sign up for an account, and there’s a dark theme if you prefer that.',
+            html: 'The red vowel marks took the most figuring out, because the letters in a font don’t come in separate pieces. I wrote a Python script that lays each form over the plain version of its letter to find what was added. Some letters change shape in other ways, like growing a longer leg or getting a ring, so for those a separate list tells the script where to look. It stops if any letter is left without a mark.',
           },
           {
-            type: 'figures',
-            media: [
-              screenshot(
-                '/images/projects/amharicquest/amharicquest-signup.webp',
-                'The sign-up page. A form for name, email, and password sits beside a green panel that reads “Learn to read Amharic,” with a list of features and counts of 34 letter families, 238 characters, 12 journey stops, and 67 words.',
-                { caption: 'The sign-up page, where you can also keep going as a guest.' },
-              ),
-              screenshot(
-                '/images/projects/amharicquest/amharicquest-home-dark.webp',
-                'The home screen in dark mode, with the same green “Next stop: Harar” banner and stat tiles on a near-black background.',
-                { caption: 'The home screen in dark mode.' },
-              ),
-            ],
+            type: 'text',
+            html: 'Since a mistake in a language app would teach people the wrong thing, I also wrote a check that goes through the whole course before I publish it. It makes sure every letter is one the alphabet chart explains, that no word is missing a translation or left out of the lessons, and that the calendar is right for every day from 1990 through 2059.',
           },
         ],
       },
